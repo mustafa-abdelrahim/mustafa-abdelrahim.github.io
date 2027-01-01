@@ -1,10 +1,27 @@
-/* Service worker: network-first for pages so a new deploy always wins,
-   cache-first-with-refresh for static files. No page is ever locked to an
-   old version: install skips waiting and activate claims open clients. */
-var CACHE = 'sadaqah-v1';
+/* Service worker for صدقة جارية.
+   Pages are network-first, so a new deploy always wins and no visitor is
+   ever locked to an old version. Pages are precached so an installed app
+   can open any section offline. */
+var CACHE = 'sadaqah-v2';
 
-self.addEventListener('install', function () {
-  self.skipWaiting();
+var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/'];
+var ASSETS = [
+  '/assets/style.css?v=10',
+  '/assets/app.js?v=10',
+  '/assets/pwa.js?v=10',
+  '/assets/fonts.css',
+  '/manifest.json',
+  '/assets/icons/icon-192.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil((async function () {
+    var c = await caches.open(CACHE);
+    await Promise.all(PAGES.concat(ASSETS).map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', function (event) {
@@ -29,11 +46,11 @@ self.addEventListener('fetch', function (event) {
         var fresh = await fetch(req);
         if (fresh && fresh.ok) {
           var c = await caches.open(CACHE);
-          c.put('/', fresh.clone());
+          c.put(req, fresh.clone());
         }
         return fresh;
       } catch (e) {
-        var cached = await caches.match('/');
+        var cached = await caches.match(req) || await caches.match(url.pathname) || await caches.match('/');
         if (cached) return cached;
         return new Response(
           '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +

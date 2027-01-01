@@ -52,6 +52,7 @@
   ];
 
   function renderHourlyDua() {
+    if (!$("#hourly-dua")) return;
     var idx = Math.floor(Date.now() / 3600000) % HOURLY.length;
     var d = HOURLY[idx];
     $("#hourly-dua").textContent = d.t;
@@ -63,6 +64,7 @@
 
   function renderDuas() {
     var wrap = $("#duas-list");
+    if (!wrap) return;
     DUAS.forEach(function (d) {
       var el = document.createElement("article");
       el.className = "dua-item";
@@ -95,7 +97,7 @@
 
   function loadQuran() {
     if (quranPromise) return quranPromise;
-    quranPromise = fetch("data/quran.json", { cache: "force-cache" })
+    quranPromise = fetch("/data/quran.json", { cache: "force-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("quran " + r.status);
         return r.json();
@@ -196,6 +198,7 @@
   });
 
   function initQuran() {
+    if (!$("#ayahs")) return;
     $$(".tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
         $$(".tab").forEach(function (t) {
@@ -688,7 +691,7 @@
   /* ---------- قارئ الجزء ---------- */
   function loadJuz(n) {
     if (juzCache[n]) return Promise.resolve(juzCache[n]);
-    return fetch("data/juz/" + docId(n) + ".json", { cache: "force-cache" })
+    return fetch("/data/juz/" + docId(n) + ".json", { cache: "force-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("juz " + r.status);
         return r.json();
@@ -822,6 +825,7 @@
 
   function initKhatma() {
     var grid = $("#juz-grid");
+    if (!grid) return;
     grid.addEventListener("click", function (e) {
       var el = e.target.closest(".juz");
       if (!el) return;
@@ -906,6 +910,7 @@
    * ------------------------------------------------------------------ */
   function initTasbih() {
     var countEl = $("#count");
+    if (!countEl) return;
     var noteEl = $("#tasbih-note");
     var total = 0, session = 0, target = 33;
     try {
@@ -1042,6 +1047,7 @@
 
   function initShare() {
     var statusEl = $("#share-status");
+    if (!$("#card-canvas")) return;
 
     drawCard();
 
@@ -1188,8 +1194,8 @@
     if (lazyLoaded[name]) return;
     lazyLoaded[name] = true;
     var conf = {
-      adhkar: { url: "data/adhkar.json", box: "#adhkar-body", render: renderAdhkar, label: "الأذكار" },
-      hadith: { url: "data/hadith.json", box: "#hadith-body", render: renderHadith, label: "الأحاديث" }
+      adhkar: { url: "/data/adhkar.json", box: "#adhkar-body", render: renderAdhkar, label: "الأذكار" },
+      hadith: { url: "/data/hadith.json", box: "#hadith-body", render: renderHadith, label: "الأحاديث" }
     }[name];
     loadJSON(conf.url, function (data) { conf.render(data); }, function () {
       var box = $(conf.box);
@@ -1215,24 +1221,30 @@
       });
     }
 
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { loadLazy(en.target.id); io.unobserve(en.target); }
-        });
-      }, { rootMargin: "500px 0px" });
-      targets.forEach(function (t) { io.observe(t); });
-    } else {
-      targets.forEach(function (t) { loadLazy(t.id); });
-    }
-
-    $$('.nav a[href="#adhkar"], .nav a[href="#hadith"]').forEach(function (a) {
-      a.addEventListener("click", function () { loadLazy(a.getAttribute("href").slice(1)); });
-    });
+    targets.forEach(function (t) { loadLazy(t.id); });
   }
 
   /* ------------------------------------------------------------------ */
+  var PAGE_BY_HASH = {
+    "#quran": "/quran/", "#duas": "/duas/", "#adhkar": "/adhkar/",
+    "#hadith": "/hadith/", "#khatma": "/khatma/", "#tasbih": "/tasbih/",
+    "#share": "/share/"
+  };
+
   function init() {
+    if (document.body.getAttribute("data-page") === "home") {
+      var target = PAGE_BY_HASH[location.hash];
+      if (target) { location.replace(target); return; }
+    }
+    var current = $(".nav a.is-current");
+    var navEl = $(".nav");
+    if (current && current.scrollIntoView) {
+      try {
+        if (navEl) navEl.style.scrollBehavior = "auto";
+        current.scrollIntoView({ inline: "nearest", block: "nearest" });
+        if (navEl) navEl.style.scrollBehavior = "";
+      } catch (e) {}
+    }
     renderHourlyDua();
     renderDuas();
     initQuran();
