@@ -829,6 +829,7 @@ body.sheet-open{overflow:hidden}
 .drawer-close{
   position:absolute;
   top:8px;left:8px;
+  z-index:3;
   width:36px;height:36px;
   display:grid;place-items:center;
   border:0;background:none;color:var(--muted);
@@ -838,6 +839,7 @@ body.sheet-open{overflow:hidden}
 .drawer-close:active{background:rgba(184,145,47,.14)}
 .drawer-close:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 
+.drawer .ornament{pointer-events:none}
 .drawer-identity{
   text-align:center;
   padding:10px 0 14px;
