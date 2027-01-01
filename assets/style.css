@@ -1866,3 +1866,17 @@ html[data-theme="dark"] .story-play.is-playing{background:var(--fill);color:var(
   text-align:center;
 }
 .story-resume[hidden]{display:none}
+
+/* ---------- خواطر الشعراوي ---------- */
+.kh-group .story-body{padding-top:0}
+.kh-ep{
+  padding:12px 2px;
+  border-top:1px solid var(--gold-line);
+}
+.kh-ep:first-child{border-top:0}
+.kh-ep-head{display:flex;align-items:baseline;gap:8px}
+.kh-ep-n{font-size:.74rem;color:var(--gold);min-width:1.4em}
+.kh-ep-t{flex:1 1 auto;font-size:.94rem;color:var(--ink)}
+.kh-ep-dur{font-size:.74rem;color:var(--muted);white-space:nowrap}
+.kh-ep .story-actions{margin-top:8px}
+.kh-ep .story-seek{margin-top:8px}
