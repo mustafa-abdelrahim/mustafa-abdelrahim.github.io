@@ -122,7 +122,7 @@
 
       ctx.fillStyle = "#6d7b73";
       ctx.font = '400 26px "Tajawal", sans-serif';
-      ctx.fillText("صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم", W / 2, H - (story ? 210 : 150));
+      ctx.fillText("صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم", W / 2, H - (story ? 210 : 150));
 
       ctx.fillStyle = "rgba(109,123,115,.75)";
       ctx.font = '400 22px "Tajawal", sans-serif';
@@ -280,7 +280,7 @@
           navigator.share({
             files: [file],
             title: "آية من القرآن الكريم",
-            text: "سورة " + v.surahName + " · صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم"
+            text: "سورة " + v.surahName + " · صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم"
           }).catch(function () {});
         } else {
           status.textContent = "المشاركة مش مدعومة هنا. احفظ الصورة وابعتها من المعرض.";

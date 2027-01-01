@@ -1951,3 +1951,7 @@ html[data-theme="dark"] .sheet .mushaf{box-shadow:none;border-color:var(--gold)}
 .sheet-sub{overflow-wrap:anywhere}
 .sheet-close{border-radius:2px}
 .sheet-foot .primary,.sheet-foot .ghost{border-radius:2px}
+
+/* ---------- دعاء البداية: أسطر ثابتة من غير كسر كلمة ---------- */
+.opening-dua{text-wrap:balance}
+.opening-dua .dua-line{display:block}

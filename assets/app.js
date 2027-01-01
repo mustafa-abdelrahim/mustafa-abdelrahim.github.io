@@ -1,4 +1,4 @@
-/* صدقة جارية — مصطفى أحمد موسى عبد الرحيم */
+/* صدقة جارية — مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم */
 (function () {
   "use strict";
 
@@ -1213,13 +1213,14 @@
       // الاسم
       ctx.fillStyle = "#0f3d2e";
       ctx.font = '400 76px "Amiri Quran", serif';
-      ctx.fillText("مصطفى أحمد موسى", W / 2, 348);
-      ctx.fillText("عبد الرحيم", W / 2, 452);
+      ctx.font = '400 58px "Amiri Quran", serif';
+      ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W / 2, 330);
+      ctx.fillText("وشيرين محمد موسى عبد الرحيم", W / 2, 415);
 
       // السطر
       ctx.fillStyle = "#b8912f";
       ctx.font = '500 40px "Tajawal", sans-serif';
-      ctx.fillText("صدقة جارية على روحه", W / 2, 532);
+      ctx.fillText("صدقة جارية على روحهما", W / 2, 532);
 
       // فاصل
       ctx.strokeStyle = "rgba(184,145,47,.55)";
@@ -1248,7 +1249,7 @@
       // دعاء
       ctx.fillStyle = "#b8912f";
       ctx.font = '400 46px "Amiri Quran", serif';
-      ctx.fillText("اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ", W / 2, 1128);
+      ctx.fillText("اللَّهُمَّ اغْفِرْ لَهُمَا وَارْحَمْهُمَا", W / 2, 1128);
 
       // الرابط
       ctx.fillStyle = "#0f3d2e";
@@ -1290,17 +1291,17 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           navigator.share({
             files: [file],
-            title: "صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم",
-            text: "اللهم اغفر له وارحمه — " + CARD_URL
+            title: "صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم",
+            text: "اللهم اغفر لهما وارحمهما — " + CARD_URL
           }).catch(function () {});
         } else if (navigator.share) {
           navigator.share({
-            title: "صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم",
-            text: "اللهم اغفر له وارحمه — " + CARD_URL,
+            title: "صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم",
+            text: "اللهم اغفر لهما وارحمهما — " + CARD_URL,
             url: CARD_URL
           }).catch(function () {});
         } else {
-          window.open("https://wa.me/?text=" + encodeURIComponent("اللهم اغفر له وارحمه — " + CARD_URL), "_blank");
+          window.open("https://wa.me/?text=" + encodeURIComponent("اللهم اغفر لهما وارحمهما — " + CARD_URL), "_blank");
         }
       }, "image/png");
     });

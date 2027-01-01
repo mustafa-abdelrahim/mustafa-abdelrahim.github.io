@@ -39,13 +39,13 @@
     if (shown || isStandalone() || readDismissed()) return;
     shown = true;
     if (kind === 'ios') {
-      title.textContent = 'ثبّت «مصطفى» على الشاشة الرئيسية';
+      title.textContent = 'ثبّت «مصطفى وشيرين» على الشاشة الرئيسية';
       sub.innerHTML = 'اضغط زر المشاركة' +
         ' <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 13v6h12v-6" stroke-linecap="round"/></svg>' +
         ' ثم اختر «إضافة إلى الشاشة الرئيسية».';
       if (go) go.hidden = true;
     } else {
-      title.textContent = 'ثبّت «مصطفى» على شاشتك';
+      title.textContent = 'ثبّت «مصطفى وشيرين» على شاشتك';
       sub.textContent = 'يفتح كتطبيق مستقل، بدون شريط المتصفح.';
       if (go) go.hidden = false;
     }

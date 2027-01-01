@@ -34,21 +34,22 @@
     for(var i=0;i<8;i++){var a=Math.PI/4*i,r=i%2===0?26:11,x=Math.cos(a)*r,y=Math.sin(a)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.closePath(); ctx.stroke(); ctx.restore();
 
-    ctx.fillStyle="#0f3d2e"; ctx.font='400 62px "Amiri Quran", serif';
-    ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W/2, 262);
+    ctx.fillStyle="#0f3d2e"; ctx.font='400 52px "Amiri Quran", serif';
+    ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W/2, 232);
+    ctx.fillText("وشيرين محمد موسى عبد الرحيم", W/2, 298);
 
     ctx.fillStyle="#b8912f"; ctx.font='500 32px "Tajawal", sans-serif';
-    ctx.fillText("صدقة جارية على روحه", W/2, 330);
+    ctx.fillText("صدقة جارية على روحهما", W/2, 360);
 
     ctx.strokeStyle="rgba(184,145,47,.55)"; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.moveTo(W/2-140,372); ctx.lineTo(W/2+140,372); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W/2-140,396); ctx.lineTo(W/2+140,396); ctx.stroke();
 
     ctx.fillStyle="#1a5540"; ctx.font='400 40px "Amiri Quran", serif';
-    ctx.fillText("يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً", W/2, 452);
+    ctx.fillText("يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً", W/2, 470);
 
     ctx.fillStyle="#6d7b73"; ctx.font='400 24px "Tajawal", sans-serif';
     ctx.direction="ltr";
-    ctx.fillText("mustafa-abdelrahim.github.io", W/2, 545);
+    ctx.fillText("mustafa-abdelrahim.github.io", W/2, 556);
   });
   document.getElementById("dl").addEventListener("click", function(){
     var a=document.createElement("a");
