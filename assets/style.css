@@ -1774,12 +1774,3 @@ html[data-theme="dark"] .sheet-foot{
 html[data-theme="dark"] .story-play,html[data-theme="dark"] .story-dl{background:rgba(255,255,255,.05);color:var(--ink)}
 html[data-theme="dark"] .story-play.is-playing{background:var(--fill);color:var(--fill-ink)}
 
-/* عدّاد الزيارات */
-.visits{
-  max-width:720px;
-  margin:10px auto 0;
-  padding:0 22px;
-  text-align:center;
-  font-size:.76rem;
-  color:var(--muted);
-}
