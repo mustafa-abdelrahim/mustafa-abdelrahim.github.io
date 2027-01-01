@@ -707,3 +707,49 @@ body.sheet-open{overflow:hidden}
   line-height:2.15;color:var(--green);white-space:pre-line;
 }
 .hadith .h-meta{margin:12px 0 0;font-size:.77rem;color:var(--muted);line-height:1.9}
+
+/* ---------- install bar (add to home screen) ---------- */
+.install-bar{
+  position:fixed;
+  inset-inline:10px;
+  bottom:10px;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px 13px;
+  background:var(--card);
+  border:1px solid var(--gold-line);
+  border-radius:18px;
+  box-shadow:0 12px 34px -18px rgba(15,61,46,.5);
+  font-size:.95rem;
+  line-height:1.5;
+  opacity:0;
+  transform:translateY(140%);
+  transition:transform .34s ease, opacity .34s ease;
+  pointer-events:none;
+}
+.install-bar[hidden]{display:none}
+.install-bar.on{opacity:1;transform:none;pointer-events:auto}
+.install-star{
+  flex:0 0 auto;width:36px;height:36px;border-radius:11px;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+}
+.install-star svg{width:19px;height:19px;fill:none;stroke:var(--gold-soft);stroke-width:1.9;stroke-linejoin:round}
+.install-copy{flex:1 1 auto;min-width:0}
+.install-title{margin:0;font-weight:700;color:var(--green);font-size:.95rem;line-height:1.4}
+.install-sub{margin:2px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6}
+.install-sub .share{width:13px;height:13px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.9}
+.install-go{
+  flex:0 0 auto;border:0;background:var(--green);color:#fff;
+  font-family:inherit;font-size:.84rem;font-weight:700;
+  padding:8px 15px;border-radius:999px;cursor:pointer;
+}
+.install-go[hidden]{display:none}
+.install-x{
+  flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:.95rem;line-height:1;padding:7px 5px;
+  cursor:pointer;border-radius:8px;
+}
+.install-x:hover{color:var(--ink)}
+@media (display-mode:standalone){.install-bar{display:none!important}}
