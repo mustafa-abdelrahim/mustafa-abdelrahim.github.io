@@ -1685,3 +1685,41 @@ html[data-theme="dark"] .lessons-cta-ico{background:rgba(255,255,255,.07)}
 .reciter-select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 html[data-theme="dark"] .reciter-row{background:rgba(255,255,255,.03)}
 html[data-theme="dark"] .reciter-select{background:rgba(0,0,0,.25);color:var(--ink)}
+
+/* ---------- قصص القرآن والأنبياء ---------- */
+.story-tabs{display:flex;gap:8px;margin:0 0 16px}
+.story-tabs .tab{flex:1}
+.story-list{display:grid;gap:10px}
+.story{
+  background:var(--card);
+  border:1px solid var(--gold-line);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.story summary{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 15px;cursor:pointer;list-style:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.story summary::-webkit-details-marker{display:none}
+.story summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.story-n{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--gold-line);color:var(--gold);
+  font-size:.75rem;line-height:1;
+}
+.story-t{flex:1 1 auto;font-size:.95rem;color:var(--ink);line-height:1.55}
+.story[open] summary{border-bottom:1px solid var(--gold-line)}
+.story-body{padding:14px 16px 16px}
+.story-text{margin:0;font-size:.93rem;line-height:1.95;color:var(--ink)}
+.story-ref{margin:12px 0 0;font-size:.76rem;color:var(--muted)}
+.story-lesson{
+  margin:10px 0 0;padding:10px 12px;
+  border-radius:10px;background:rgba(184,145,47,.08);
+  font-size:.86rem;line-height:1.8;color:var(--green);
+}
+.story-lesson-label{color:var(--gold);font-weight:600}
+html[data-theme="dark"] .story{background:rgba(255,255,255,.03);box-shadow:none}
+html[data-theme="dark"] .story-lesson{background:rgba(216,178,94,.12)}
