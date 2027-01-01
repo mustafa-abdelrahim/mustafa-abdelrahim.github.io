@@ -1726,6 +1726,32 @@
     } catch (e) {}
   }
 
+  /* عدّاد الزيارات: عدّ بسيط لكل جلسة، من غير معرّفات ولا تتبّع */
+  function initVisits() {
+    var el = document.getElementById("visits");
+    if (!el) return;
+    var docPath = DOC_ROOT + "/visits";
+    var fresh = false;
+    try { fresh = sessionStorage.getItem("sadaqah-visit") !== "1"; } catch (e) { fresh = false; }
+    var p = Promise.resolve();
+    if (fresh) {
+      try { sessionStorage.setItem("sadaqah-visit", "1"); } catch (e) {}
+      p = fsCommit([{ transform: { document: docPath, fieldTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] } }])
+        .catch(function () {});
+    }
+    p.then(function () {
+      return fetch(docPath + "?key=" + FS_KEY + "&mask.fieldPaths=n", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var v = d && d.fields && d.fields.n && d.fields.n.integerValue;
+          if (!v) return;
+          var n = Number(v);
+          el.textContent = "عدد الزيارات: " + (isFinite(n) ? n.toLocaleString("ar-EG") : v);
+          el.hidden = false;
+        });
+    }).catch(function () {});
+  }
+
   function init() {
     if (document.body.getAttribute("data-page") === "home") {
       var target = PAGE_BY_HASH[location.hash];
@@ -1733,6 +1759,7 @@
     }
     markNav();
     centerNav();
+    initVisits();
     if (window.addEventListener) {
       window.addEventListener("load", centerNav);
       if (document.fonts && document.fonts.ready) {
