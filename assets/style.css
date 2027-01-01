@@ -593,7 +593,10 @@ body.sheet-open{overflow:hidden}
   max-width:720px;
   width:100%;
   margin:0 auto;
+  display:flex;
+  flex-direction:column;
 }
+.sheet-body .mushaf{flex:1 1 auto}
 
 .surah-head{
   font-family:var(--font-quran);
