@@ -1418,3 +1418,19 @@ html[data-theme="dark"] .section-title::after{
 .card{padding:clamp(20px,5.2vw,28px)}
 body{line-height:1.9}
 .hero-home .opening-dua{max-width:30ch}
+
+/* ---------- المسافة بين صفحات القائمة والإعدادات ---------- */
+.drawer-rest{
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:32px;
+  padding:10px 0;
+  color:var(--gold);
+  opacity:.6;
+  pointer-events:none;
+}
+.drawer-rest-line{flex:1 1 auto;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line))}
+.drawer-rest-line:last-child{background:linear-gradient(90deg,var(--gold-line),transparent)}

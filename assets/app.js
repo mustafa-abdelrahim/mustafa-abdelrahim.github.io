@@ -1501,6 +1501,32 @@
     setInterval(checkReminder, 60000);
   }
 
+  /* القسم الحالي: بيتحدد من عنوان الصفحة نفسها، ولو الصفحة مش من الأقسام مفيش قسم بيتظلل */
+  function navKey(p) {
+    p = String(p || "/").split("#")[0].split("?")[0];
+    if (p.slice(-11) === "/index.html") p = p.slice(0, -11);
+    if (p.slice(-1) !== "/") p += "/";
+    return p.toLowerCase();
+  }
+
+  function markNav() {
+    var here = navKey(location.pathname);
+    var links = $$(".nav a");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var href = a.getAttribute("href") || "";
+      var key;
+      try { key = navKey(new URL(href, location.href).pathname); } catch (e) { key = navKey(href); }
+      if (key === here) {
+        a.classList.add("is-current");
+        a.setAttribute("aria-current", "page");
+      } else {
+        a.classList.remove("is-current");
+        a.removeAttribute("aria-current");
+      }
+    }
+  }
+
   /* القسم الحالي يفضل ظاهر في شريط الأقسام، حتى بعد ما الخطوط تتحمّل */
   function centerNav() {
     var current = $(".nav a.is-current");
@@ -1518,6 +1544,7 @@
       var target = PAGE_BY_HASH[location.hash];
       if (target) { location.replace(target); return; }
     }
+    markNav();
     centerNav();
     if (window.addEventListener) {
       window.addEventListener("load", centerNav);
