@@ -149,7 +149,7 @@
     var sel = $("#reciter");
     if (!sel || !reciters || !reciters.length) return;
     sel.innerHTML = "";
-    [["مرتل", "تلاوات مرتّلة"], ["مجود", "تلاوات مجوّدة"]].forEach(function (pair) {
+    [["مرتل", "تلاوات مرتّلة"], ["مجود", "تلاوات مجوّدة"], ["معلم", "المصحف المعلّم"]].forEach(function (pair) {
       var list = reciters.filter(function (r) { return r.type === pair[0]; });
       if (!list.length) return;
       var og = document.createElement("optgroup");
