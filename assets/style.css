@@ -606,14 +606,64 @@ body.sheet-open{overflow:hidden}
 }
 .surah-head:first-child{margin-top:12px}
 
-.juz-ayah{
+/* ---------- صفحة مصحف: الآيات متصلة في سطور مضبوطة ---------- */
+.mushaf{
   font-family:var(--font-quran);
-  font-size:clamp(1.2rem,4.9vw,1.45rem);
-  line-height:2.3;
-  margin:0;
-  padding:6px 0;
+  font-size:clamp(1.14rem,4.6vw,1.38rem);
+  line-height:2.2;
   color:var(--ink);
-  text-align:right;
+  text-align:justify;
+  text-align-last:center;
+  text-justify:inter-word;
+  padding:20px 16px 22px;
+  border:1px solid var(--gold-line);
+  border-radius:18px;
+  background:linear-gradient(180deg,var(--card) 0%,var(--card-2,var(--cream-2)) 100%);
+  box-shadow:inset 0 0 0 5px var(--card), inset 0 0 0 6px rgba(184,145,47,.18), 0 1px 2px rgba(15,61,46,.04);
+}
+.mushaf .surah-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:0;
+  margin:22px 0 12px;
+  padding:0;
+  font-size:clamp(1rem,3.6vw,1.15rem);
+}
+.mushaf .surah-head:first-child{margin-top:0}
+.mushaf .surah-head::before,.mushaf .surah-head::after{
+  content:"";
+  flex:1 1 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-line));
+}
+.mushaf .surah-head::after{background:linear-gradient(90deg,var(--gold-line),transparent)}
+.m-ayah{color:var(--ink)}
+.m-end{
+  display:inline-block;
+  min-width:1.5em;
+  height:1.5em;
+  line-height:1.5em;
+  margin:0 .18em;
+  padding:0 .1em;
+  font-family:var(--font-quran);
+  font-size:.58em;
+  text-align:center;
+  color:var(--gold);
+  vertical-align:.28em;
+  border-radius:50%;
+  border:1px solid rgba(184,145,47,.6);
+  background:transparent;
+  box-shadow:inset 0 0 0 2px var(--card), inset 0 0 0 3px rgba(184,145,47,.22);
+}
+html[data-theme="dark"] .mushaf{
+  background:linear-gradient(180deg,rgba(255,255,255,.035) 0%,rgba(255,255,255,.015) 100%);
+  box-shadow:inset 0 0 0 5px rgba(0,0,0,.25), inset 0 0 0 6px rgba(184,145,47,.2);
+}
+html[data-theme="dark"] .m-end{box-shadow:inset 0 0 0 2px rgba(0,0,0,.45), inset 0 0 0 3px rgba(184,145,47,.2)}
+@media (max-width:560px){
+  .sheet-body{padding:8px 12px 20px}
+  .mushaf{padding:16px 12px 18px;line-height:2.15}
 }
 
 .sheet-foot{

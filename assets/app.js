@@ -701,28 +701,32 @@
 
   function renderJuzBody(data) {
     var body = $("#sheet-body");
-    var frag = document.createDocumentFragment();
+    var page = document.createElement("div");
+    page.className = "mushaf";
     data.items.forEach(function (it) {
       if (it.k === "s") {
         var h = document.createElement("div");
         h.className = "surah-head";
         h.textContent = "سورة " + it.name;
-        frag.appendChild(h);
-      } else {
-        var row = document.createElement("p");
-        row.className = "juz-ayah";
-        var txt = document.createElement("span");
-        txt.textContent = it.t + " ";
-        var num = document.createElement("span");
-        num.className = "ayah-num";
-        num.textContent = ar(it.n);
-        row.appendChild(txt);
-        row.appendChild(num);
-        frag.appendChild(row);
+        page.appendChild(h);
+        return;
       }
+      var a = document.createElement("span");
+      a.className = "m-ayah";
+      a.setAttribute("data-s", it.s);
+      a.setAttribute("data-n", it.n);
+      a.textContent = it.t;
+      page.appendChild(a);
+      var end = document.createElement("span");
+      end.className = "m-end";
+      end.setAttribute("role", "img");
+      end.setAttribute("aria-label", "آية " + ar(it.n));
+      end.textContent = ar(it.n);
+      page.appendChild(end);
+      page.appendChild(document.createTextNode(" "));
     });
     body.innerHTML = "";
-    body.appendChild(frag);
+    body.appendChild(page);
     body.scrollTop = 0;
   }
 
