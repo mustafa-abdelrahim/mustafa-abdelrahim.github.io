@@ -1585,3 +1585,4 @@ html[data-theme="dark"] .index-search{background:rgba(0,0,0,.25);color:var(--ink
   .index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .quran-tools{gap:8px}
 }
+html[data-theme="dark"] .reader .mushaf{background:transparent;box-shadow:none;border:0}
