@@ -1,7 +1,9 @@
 /* الدروس الصوتية: السلسلة بتتفتح لما تتطلب، والتسجيل بيتحمّل لما يتشغّل.
-   الصوت نفسه مستضاف على أرشيف الإنترنت، فمفيش ملفات صوت في الموقع. */
+   الصوت نفسه مستضاف على أرشيف الإنترنت، فمفيش ملفات صوت في الموقع.
+   زرار التحميل بينزّل الملف على التليفون باسم الدرس، وبعدها يتسمع من غير نت. */
 (function () {
   var AR = "٠١٢٣٤٥٦٧٨٩";
+  var DL_LIMIT = 60 * 1024 * 1024; /* أكبر من كده بنفتح الملف في تاب جديد بدل ما نحمّله في الذاكرة */
   var body = document.getElementById("lessons-body");
   if (!body) return;
 
@@ -17,6 +19,12 @@
     return num(r) + " د";
   }
 
+  function size(b) {
+    if (!b) return "";
+    var mb = b / 1048576;
+    return num(Math.round(mb)) + " ميجا";
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -24,23 +32,8 @@
     return n;
   }
 
-  function chev() {
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "16");
-    svg.setAttribute("height", "16");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("class", "series-chev");
-    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", "M6 9.5l6 6 6-6");
-    svg.appendChild(p);
-    return svg;
-  }
+  var CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
+  var DL_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
 
   var playing = null; /* الـ audio اللي شغّال دلوقتي */
 
@@ -56,8 +49,82 @@
     playing = null;
   }
 
+  function fileName(t) {
+    var name = String(t || "درس").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+    return name + ".mp3";
+  }
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 60000);
+  }
+
+  function download(lesson, btn) {
+    if (btn.disabled) return;
+    var name = fileName(lesson.t);
+
+    /* الملفات الكبيرة: بنفتحها في تاب جديد، والمتصفح بيحفظها من غير ما نحمّلها في ذاكرة الصفحة */
+    if (lesson.b && lesson.b > DL_LIMIT) {
+      window.open(lesson.u, "_blank", "noopener");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.classList.add("is-busy");
+    btn.textContent = "…";
+
+    fetch(lesson.u, { mode: "cors", cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        var total = +r.headers.get("content-length") || lesson.b || 0;
+        if (!r.body || !r.body.getReader) {
+          return r.blob().then(function (b) { saveBlob(b, name); });
+        }
+        var reader = r.body.getReader(), chunks = [], got = 0;
+        return (function pump() {
+          return reader.read().then(function (res) {
+            if (res.done) {
+              saveBlob(new Blob(chunks, { type: "audio/mpeg" }), name);
+              return;
+            }
+            chunks.push(res.value);
+            got += res.value.length;
+            if (total) btn.textContent = num(Math.floor(got / total * 100)) + "٪";
+            return pump();
+          });
+        })();
+      })
+      .then(function () {
+        btn.classList.remove("is-busy");
+        btn.textContent = "تم";
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.innerHTML = DL_ICON;
+        }, 2200);
+      })
+      .catch(function () {
+        btn.classList.remove("is-busy");
+        btn.textContent = "تعذّر";
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.innerHTML = DL_ICON;
+        }, 2600);
+      });
+  }
+
   function lessonRow(lesson, index) {
     var li = el("li", "lesson");
+    var row = el("div", "lesson-row");
 
     var btn = el("button", "lesson-btn");
     btn.type = "button";
@@ -65,6 +132,12 @@
     btn.appendChild(el("span", "lesson-name", lesson.t || ("الدرس " + num(index + 1))));
     var d = dur(lesson.m);
     if (d) btn.appendChild(el("span", "lesson-dur", d));
+
+    var dl = el("button", "lesson-dl");
+    dl.type = "button";
+    dl.innerHTML = DL_ICON;
+    dl.setAttribute("aria-label", "تحميل الدرس");
+    dl.title = "تحميل الدرس" + (lesson.b ? " (" + size(lesson.b) + ")" : "");
 
     var box = el("div", "lesson-audio");
     box.hidden = true;
@@ -97,7 +170,11 @@
       }
     });
 
-    li.appendChild(btn);
+    dl.addEventListener("click", function () { download(lesson, dl); });
+
+    row.appendChild(btn);
+    row.appendChild(dl);
+    li.appendChild(row);
     li.appendChild(box);
     return li;
   }
@@ -109,7 +186,9 @@
     btn.setAttribute("aria-expanded", "false");
     btn.appendChild(el("span", "series-title", ser.title));
     btn.appendChild(el("span", "series-meta", num(ser.count) + " · " + dur(ser.minutes)));
-    btn.appendChild(chev());
+    var chev = el("span", "series-chev");
+    chev.innerHTML = CHEV;
+    btn.appendChild(chev);
 
     var panel = el("div", "series-body");
     panel.hidden = true;

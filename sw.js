@@ -2,22 +2,22 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v22';
+var CACHE = 'sadaqah-v23';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/', '/prayer/', '/ayah/', '/wird/', '/occasions/', '/lessons/'];
 var ASSETS = [
-  '/assets/style.css?v=28',
-  '/assets/app.js?v=28',
-  '/assets/pwa.js?v=28',
+  '/assets/style.css?v=29',
+  '/assets/app.js?v=29',
+  '/assets/pwa.js?v=29',
   '/assets/fonts.css',
   '/data/verses.json',
   '/data/quran/index.json',
   '/data/lessons.json',
-  '/assets/prayer.js?v=28',
-  '/assets/ayah.js?v=28',
-  '/assets/wird.js?v=28',
-  '/assets/occasions.js?v=28',
-  '/assets/lessons.js?v=28',
+  '/assets/prayer.js?v=29',
+  '/assets/ayah.js?v=29',
+  '/assets/wird.js?v=29',
+  '/assets/occasions.js?v=29',
+  '/assets/lessons.js?v=29',
   '/manifest.json',
   '/assets/icons/icon-192.png'
 ];

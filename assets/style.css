@@ -1628,3 +1628,21 @@ html[data-theme="dark"] .lesson-audio audio{color-scheme:dark}
 .section-settings{padding-top:clamp(26px,6vw,38px)}
 .settings-card{padding:clamp(16px,4.5vw,22px)}
 .settings-body{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+
+/* زرار تحميل الدرس */
+.lesson-row{display:flex;align-items:center;gap:6px;padding-left:10px}
+.lesson-row .lesson-btn{padding-left:4px}
+.lesson-dl{
+  flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  min-width:36px;height:34px;padding:0 9px;
+  background:none;border:1px solid var(--gold-line);border-radius:10px;
+  color:var(--gold);font:inherit;font-size:.72rem;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.lesson-dl:hover{background:rgba(184,145,47,.1)}
+.lesson-dl:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.lesson-dl[disabled]{cursor:default;opacity:.9}
+.lesson-dl.is-busy{color:var(--green);border-color:var(--gold-soft);min-width:46px}
+html[data-theme="dark"] .lesson-dl{border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .lesson-dl:hover{background:rgba(255,255,255,.06)}
