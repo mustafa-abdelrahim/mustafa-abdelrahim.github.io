@@ -27,6 +27,21 @@
     if (h) return num(h) + ":" + p2(m) + ":" + p2(r);
     return p2(m) + ":" + p2(r);
   }
+  var POS_KEY = "sadaqah-story-pos";
+  function readPositions() {
+    try { return JSON.parse(localStorage.getItem(POS_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function getPosition(url) {
+    var v = readPositions()[url];
+    return v && v > 3 ? v : 0;
+  }
+  function savePosition(url, sec) {
+    if (!url) return;
+    var all = readPositions();
+    if (!sec || sec < 3) delete all[url];
+    else all[url] = Math.round(sec);
+    try { localStorage.setItem(POS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
   function fileName(t) { return String(t || "قصة").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".mp3"; }
 
   var audio = new Audio();
@@ -39,13 +54,27 @@
   var currentBtn = null;
   var currentSeek = null;
 
-  function stopAll() {
+  function stopAll(finished) {
+    if (currentSeek && currentSeek.url) {
+      var t = audio.currentTime || 0;
+      if (!finished && t > 3) {
+        savePosition(currentSeek.url, t);
+        if (currentSeek.resume) {
+          currentSeek.resume.textContent = "توقفت عند " + fmt(t);
+          currentSeek.resume.hidden = false;
+        }
+        if (currentSeek.play) currentSeek.play.textContent = "متابعة";
+      } else {
+        savePosition(currentSeek.url, 0);
+        if (currentSeek.resume) currentSeek.resume.hidden = true;
+      }
+    }
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
     if (currentBtn) {
       currentBtn.classList.remove("is-playing");
-      currentBtn.textContent = "استمع";
+      currentBtn.textContent = getPosition(currentSeek && currentSeek.url) ? "متابعة" : "استمع";
       currentBtn = null;
     }
     if (currentSeek) {
@@ -56,8 +85,13 @@
       currentSeek = null;
     }
   }
+  var lastSaved = 0;
   function syncSeek() {
     if (!currentSeek || !audio.duration) return;
+    if (currentSeek.url && Math.abs(audio.currentTime - lastSaved) > 5) {
+      lastSaved = audio.currentTime;
+      savePosition(currentSeek.url, audio.currentTime);
+    }
     var p = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
     currentSeek.range.value = Math.round(p * 1000);
     currentSeek.range.style.setProperty("--p", (p * 100).toFixed(2) + "%");
@@ -70,8 +104,11 @@
     currentSeek.tot.textContent = fmt(audio.duration);
     syncSeek();
   });
-  audio.addEventListener("ended", stopAll);
-  audio.addEventListener("error", stopAll);
+  audio.addEventListener("ended", function () { stopAll(true); });
+  audio.addEventListener("error", function () { stopAll(); });
+  window.addEventListener("pagehide", function () {
+    if (currentSeek && currentSeek.url && audio.currentTime > 3) savePosition(currentSeek.url, audio.currentTime);
+  });
 
   function saveBlob(blob, name) {
     var url = URL.createObjectURL(blob);
@@ -145,6 +182,17 @@
       ui.range.value = 0;
       ui.range.style.setProperty("--p", "0%");
       audio.src = item.u;
+      var from = getPosition(item.u);
+      if (from) {
+        var seekTo = function () {
+          try { audio.currentTime = from; } catch (e) {}
+          audio.removeEventListener("loadedmetadata", seekTo);
+        };
+        audio.addEventListener("loadedmetadata", seekTo);
+        lastSaved = from;
+      } else {
+        lastSaved = 0;
+      }
       var p = audio.play();
       if (p && p.catch) p.catch(function () { stopAll(); });
     });
@@ -174,7 +222,17 @@
     seekWrap.appendChild(times);
     b.appendChild(seekWrap);
 
-    var ui = { wrap: seekWrap, range: range, cur: cur, tot: tot };
+    var resumeEl = el("p", "story-resume");
+    resumeEl.hidden = true;
+    var saved = getPosition(item.u);
+    if (saved) {
+      resumeEl.textContent = "توقفت عند " + fmt(saved);
+      resumeEl.hidden = false;
+      play.textContent = "متابعة";
+    }
+    b.appendChild(resumeEl);
+
+    var ui = { wrap: seekWrap, range: range, cur: cur, tot: tot, url: item.u, resume: resumeEl, play: play };
     range.addEventListener("input", function () {
       if (currentSeek !== ui || !audio.duration) return;
       audio.currentTime = (+range.value / 1000) * audio.duration;
