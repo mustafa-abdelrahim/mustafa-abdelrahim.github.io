@@ -483,8 +483,28 @@
     return { cls: "claimed", text: "محجوز" + (s.name ? " · " + s.name : "") };
   }
 
-  function completedLine() {
-    return "ختمات مكتملة: " + ar((khatma.meta && khatma.meta.completed) || 0);
+  /* مقطع من سطر الإحصاء: التسمية عربية، والرقم معزول بـ LRI/PDI حتى لا ينفصل */
+  function statSeg(label, value) {
+    return '<span class="stat">' + label + ' <bdi>\u2066' + value + '\u2069</bdi></span>';
+  }
+
+  function completedSeg() {
+    return statSeg("ختمات مكتملة", ar((khatma.meta && khatma.meta.completed) || 0));
+  }
+
+  function statsHTML(doneCount, claimedCount) {
+    var dot = '<span class="dot" aria-hidden="true">\u00b7</span>';
+    var out = [];
+    if (doneCount !== null) {
+      out.push('<span class="stat">خلص ' + ar(doneCount) + ' من ' + ar(TOTAL_JUZ) + '</span>');
+      out.push(dot);
+      out.push(statSeg("محجوز", ar(claimedCount)));
+      out.push(dot);
+      out.push(statSeg("متبقٍ", ar(TOTAL_JUZ - doneCount)));
+      out.push(dot);
+    }
+    out.push(completedSeg());
+    return out.join("");
   }
 
   function renderKhatma() {
@@ -497,7 +517,8 @@
 
     if (!khatma.ok) {
       grid.innerHTML = '<p class="loading" style="grid-column:1/-1">الختمة تحتاج اتصالًا بالإنترنت لعرض الحجوزات.</p>';
-      $("#khatma-stats").textContent = completedLine() + " · لا توجد بيانات مشتركة الآن";
+      $("#khatma-stats").innerHTML = statsHTML(null) +
+        '<span class="dot" aria-hidden="true">\u00b7</span><span class="stat">لا توجد بيانات مشتركة الآن</span>';
       renderExtras();
       $("#khatma-fill").style.width = "0%";
       return;
@@ -529,9 +550,7 @@
     var pct = Math.round((doneCount / TOTAL_JUZ) * 100);
     $("#khatma-fill").style.width = pct + "%";
     $("#khatma-bar").setAttribute("aria-valuenow", String(doneCount));
-    $("#khatma-stats").textContent = "خلص " + ar(doneCount) + " من " + ar(TOTAL_JUZ) +
-      " · محجوز " + ar(claimedCount) + " · متبقٍ " + ar(TOTAL_JUZ - doneCount) +
-      " · " + completedLine();
+    $("#khatma-stats").innerHTML = statsHTML(doneCount, claimedCount);
     $("#khatma-updated").textContent = "آخر تحديث " + new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
 
     renderExtras();

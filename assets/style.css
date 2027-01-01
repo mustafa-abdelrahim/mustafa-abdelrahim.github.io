@@ -317,6 +317,8 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
   transition:width .5s ease;
 }
 .progress-line{margin:8px 0 0;font-size:.84rem;color:var(--muted)}
+.progress-line .stat{display:inline-block;white-space:nowrap}
+.progress-line .dot{display:inline-block;margin:0 .45em;opacity:.65}
 
 .juz-grid{
   display:grid;
