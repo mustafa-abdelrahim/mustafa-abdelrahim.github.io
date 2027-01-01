@@ -1750,3 +1750,8 @@ html[data-theme="dark"] .story-lesson{background:rgba(216,178,94,.12)}
 html[data-theme="dark"] .dua-card{background:rgba(255,255,255,.03);box-shadow:none}
 html[data-theme="dark"] .dua-play{background:rgba(255,255,255,.05);color:var(--ink)}
 html[data-theme="dark"] .dua-play.is-playing{background:var(--fill);color:var(--fill-ink)}
+
+/* شريط الزرار الشفاف في الوضع الليلي */
+html[data-theme="dark"] .sheet-foot{
+  background:linear-gradient(180deg,rgba(18,26,22,0) 0%,var(--cream) 38%,var(--cream) 100%);
+}
