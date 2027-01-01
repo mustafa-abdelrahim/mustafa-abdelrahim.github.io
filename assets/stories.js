@@ -67,7 +67,7 @@
 
   fetch("/data/stories.json", { cache: "force-cache" })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function (d) { data = d; render(); })
+    .then(function (d) { data = d; setKind(kind); })
     .catch(function () {
       body.textContent = "";
       body.appendChild(el("p", "loading", "تعذّر تحميل القصص. جرّب تحديث الصفحة."));
