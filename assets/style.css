@@ -1928,3 +1928,26 @@ body[data-page="quran"] .reader-title{
 }
 body[data-page="quran"] .section-title{font-size:clamp(1.25rem,4.8vw,1.5rem)}
 body[data-page="quran"] .reader-title{font-size:1.22rem}
+
+/* ---------- صفحة الجزء في الختمة: نفس شكل خانة القرآن ---------- */
+.sheet .mushaf{
+  border:1px solid var(--gold);
+  border-radius:2px;
+  box-shadow:none;
+  position:relative;
+  padding:22px 16px 24px;
+}
+.sheet .mushaf::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid var(--gold-line);
+  border-radius:1px;
+  pointer-events:none;
+}
+html[data-theme="dark"] .sheet .mushaf{box-shadow:none;border-color:var(--gold)}
+#sheet-juz{font-family:var(--font-quran);font-weight:400;font-size:1.1rem}
+.sheet-title{min-width:0}
+.sheet-sub{overflow-wrap:anywhere}
+.sheet-close{border-radius:2px}
+.sheet-foot .primary,.sheet-foot .ghost{border-radius:2px}
