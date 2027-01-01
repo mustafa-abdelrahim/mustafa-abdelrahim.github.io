@@ -1117,6 +1117,12 @@
     }).then(done).catch(fail);
   }
 
+  function timesLabel(n) {
+    if (n === 1) return "مرة واحدة";
+    if (n === 2) return "مرتين";
+    return ar(n) + " مرات";
+  }
+
   function renderAdhkar(data) {
     var box = $("#adhkar-body");
     if (!box) return;
@@ -1129,9 +1135,9 @@
           'aria-label="اضغط لعدّ الذكر">' +
           '<p class="dhikr-text">' + esc(it.text) + '</p>' +
           '<div class="dhikr-foot">' +
-          '<span class="dhikr-times">×' + ar(it.count) + '</span>' +
+          '<span class="dhikr-times">' + timesLabel(it.count) + '</span>' +
           '<span class="dhikr-src">' + src + '</span>' +
-          '<span class="dhikr-tap" aria-live="polite">٠ / ' + ar(it.count) + '</span>' +
+          '<span class="dhikr-tap" aria-live="polite"><bdi>٠ من ' + ar(it.count) + '</bdi></span>' +
           '</div></div>';
       });
       html += "</div></div>";
@@ -1149,7 +1155,7 @@
     }
     card.setAttribute("data-done", String(n));
     var el = card.querySelector(".dhikr-tap");
-    if (el) el.textContent = (n >= target ? "تم · " : "") + ar(n) + " / " + ar(target);
+    if (el) el.innerHTML = "<bdi>" + (n >= target ? "تم · " : "") + ar(n) + " من " + ar(target) + "</bdi>";
   }
 
   function renderHadith(data) {
