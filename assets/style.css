@@ -1758,3 +1758,18 @@ html[data-theme="dark"] .dua-play.is-playing{background:var(--fill);color:var(--
 html[data-theme="dark"] .sheet-foot{
   background:linear-gradient(180deg,rgba(18,26,22,0) 0%,var(--cream) 38%,var(--cream) 100%);
 }
+
+/* صوت القصص */
+.story-dur{flex:0 0 auto;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.story-play,.story-dl{
+  padding:8px 16px;border-radius:999px;border:1px solid var(--gold-line);
+  background:rgba(184,145,47,.08);color:var(--green);
+  font:inherit;font-size:.84rem;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.story-play:hover,.story-dl:hover{background:rgba(184,145,47,.16)}
+.story-play:focus-visible,.story-dl:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.story-play.is-playing{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.story-dl[disabled]{cursor:default;opacity:.9}
+html[data-theme="dark"] .story-play,html[data-theme="dark"] .story-dl{background:rgba(255,255,255,.05);color:var(--ink)}
+html[data-theme="dark"] .story-play.is-playing{background:var(--fill);color:var(--fill-ink)}
