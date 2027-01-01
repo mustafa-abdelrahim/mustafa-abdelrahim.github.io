@@ -1774,3 +1774,11 @@ html[data-theme="dark"] .sheet-foot{
 html[data-theme="dark"] .story-play,html[data-theme="dark"] .story-dl{background:rgba(255,255,255,.05);color:var(--ink)}
 html[data-theme="dark"] .story-play.is-playing{background:var(--fill);color:var(--fill-ink)}
 
+
+/* تبويبات القصص الثلاثة + سطر الشيخ */
+.story-tabs .tab{font-size:.9rem;padding:10px 8px}
+.stories-sheikh{margin:0 0 12px;font-size:.8rem;color:var(--muted)}
+
+/* سورة الفاتحة */
+.fatiha-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.fatiha-count{margin:0;font-size:.82rem;color:var(--muted)}

@@ -127,8 +127,10 @@
     return d;
   }
 
+  var SHEIKH = { prophets: "الشيخ نبيل العوضي", quran: "الشيخ نبيل العوضي", sahaba: "الشيخ نواف السالم" };
   var data = null;
-  var kind = (location.hash.indexOf("quran") !== -1) ? "quran" : "prophets";
+  var kind = (location.hash.indexOf("quran") !== -1) ? "quran"
+    : (location.hash.indexOf("sahaba") !== -1) ? "sahaba" : "prophets";
 
   function render() {
     if (!data) return;
@@ -142,12 +144,14 @@
   function setKind(k) {
     if (k !== kind) stopAll();
     kind = k;
-    try { history.replaceState(null, "", k === "quran" ? "#quran" : "#prophets"); } catch (e) {}
+    try { history.replaceState(null, "", "#" + k); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll(".story-tabs .tab"), function (b) {
       var on = b.getAttribute("data-kind") === k;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    var sh = document.getElementById("stories-sheikh");
+    if (sh) sh.textContent = "بصوت " + (SHEIKH[k] || "");
     render();
   }
 
