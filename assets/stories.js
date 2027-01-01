@@ -57,16 +57,24 @@
   function stopAll(finished) {
     if (currentSeek && currentSeek.url) {
       var t = audio.currentTime || 0;
-      if (!finished && t > 3) {
-        savePosition(currentSeek.url, t);
+      var url = currentSeek.url;
+      if (finished) {
+        savePosition(url, 0);
+        if (currentSeek.resume) currentSeek.resume.hidden = true;
+      } else if (t > 3) {
+        savePosition(url, t);
         if (currentSeek.resume) {
           currentSeek.resume.textContent = "توقفت عند " + fmt(t);
           currentSeek.resume.hidden = false;
         }
         if (currentSeek.play) currentSeek.play.textContent = "متابعة";
       } else {
-        savePosition(currentSeek.url, 0);
-        if (currentSeek.resume) currentSeek.resume.hidden = true;
+        var prev = getPosition(url);
+        if (prev && currentSeek.resume) {
+          currentSeek.resume.textContent = "توقفت عند " + fmt(prev);
+          currentSeek.resume.hidden = false;
+          if (currentSeek.play) currentSeek.play.textContent = "متابعة";
+        }
       }
     }
     audio.pause();
@@ -105,7 +113,10 @@
     syncSeek();
   });
   audio.addEventListener("ended", function () { stopAll(true); });
-  audio.addEventListener("error", function () { stopAll(); });
+  audio.addEventListener("error", function () {
+    if (!audio.getAttribute("src") && !audio.currentSrc) return;
+    stopAll();
+  });
   window.addEventListener("pagehide", function () {
     if (currentSeek && currentSeek.url && audio.currentTime > 3) savePosition(currentSeek.url, audio.currentTime);
   });
