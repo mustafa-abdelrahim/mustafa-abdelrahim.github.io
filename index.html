@@ -38,7 +38,7 @@
 <link rel="preload" href="/assets/fonts/AmiriQuran-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=30">
+<link rel="stylesheet" href="/assets/style.css?v=31">
 <script>try{var d=document.documentElement,t=localStorage.getItem('sadaqah-theme'),f=localStorage.getItem('sadaqah-fs');if(t==='dark')d.setAttribute('data-theme','dark');if(f==='s'||f==='l')d.setAttribute('data-fs',f);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -118,7 +118,16 @@
 </header>
 
 <main>
-<section class="section section-lessons" aria-label="الدروس الصوتية">
+<section class="section" id="dua-hour" aria-labelledby="dua-hour-title">
+    <div class="card dua-card">
+      <p class="eyebrow">دعاء هذه الساعة</p>
+      <p class="dua-text" id="hourly-dua">…</p>
+      <p class="source" id="hourly-source"></p>
+      <p class="hint">يتغيّر الدعاء مع كل ساعة، ويراه الجميع في الساعة نفسها</p>
+    </div>
+  </section>
+
+  <section class="section section-lessons" aria-label="الدروس الصوتية">
     <a class="lessons-cta" href="/lessons/">
       <span class="lessons-cta-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3.2a8 8 0 0116 0V14"/><rect x="2.6" y="13" width="4.4" height="7" rx="2.2"/><rect x="17" y="13" width="4.4" height="7" rx="2.2"/></svg>
@@ -133,14 +142,6 @@
     </a>
   </section>
 
-  <section class="section" id="dua-hour" aria-labelledby="dua-hour-title">
-    <div class="card dua-card">
-      <p class="eyebrow">دعاء هذه الساعة</p>
-      <p class="dua-text" id="hourly-dua">…</p>
-      <p class="source" id="hourly-source"></p>
-      <p class="hint">يتغيّر الدعاء مع كل ساعة، ويراه الجميع في الساعة نفسها</p>
-    </div>
-  </section>
 </main>
 
 
@@ -186,7 +187,7 @@
       </svg>
     </div>
     <div class="drawer-id-row">
-      <img class="drawer-avatar" src="/assets/avatar-192.png?v=30" width="60" height="60" alt="" decoding="async">
+      <img class="drawer-avatar" src="/assets/avatar-192.png?v=31" width="60" height="60" alt="" decoding="async">
       <p class="drawer-name" id="menu-name">مصطفى أحمد موسى عبد الرحيم</p>
     </div>
   </div>
@@ -211,7 +212,7 @@
   <p class="drawer-foot">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </aside>
 
-<script src="/assets/pwa.js?v=30" defer></script>
-<script src="/assets/app.js?v=30" defer></script>
+<script src="/assets/pwa.js?v=31" defer></script>
+<script src="/assets/app.js?v=31" defer></script>
 </body>
 </html>
