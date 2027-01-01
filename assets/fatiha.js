@@ -24,7 +24,7 @@
       t.textContent = a.t;
       wrap.appendChild(t);
       var end = document.createElement("span");
-      end.className = "m-end";
+      end.className = wrap.dataset.plain === "1" ? "f-num" : "m-end";
       end.setAttribute("aria-hidden", "true");
       end.textContent = num(a.n);
       wrap.appendChild(end);

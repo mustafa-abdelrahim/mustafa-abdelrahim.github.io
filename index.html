@@ -35,10 +35,10 @@
 <meta name="twitter:title" content="صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم">
 <meta name="twitter:description" content="موقع صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم (مصطفى عبد الرحيم): القرآن الكريم كاملًا للقراءة والسماع، أدعية للميت، أذكار وأحاديث، وختمة جماعية يشترك فيها الزوار.">
 <meta name="twitter:image" content="https://mustafa-abdelrahim.github.io/assets/og.png">
-<link rel="preload" href="/assets/fonts/AmiriQuran-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=49">
+<link rel="stylesheet" href="/assets/style.css?v=50">
 <script>try{var d=document.documentElement,t=localStorage.getItem('sadaqah-theme'),f=localStorage.getItem('sadaqah-fs');if(t==='dark')d.setAttribute('data-theme','dark');if(f==='s'||f==='l')d.setAttribute('data-fs',f);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -118,7 +118,23 @@
 </header>
 
 <main>
-<section class="section" id="dua-hour" aria-labelledby="dua-hour-title">
+<section class="section" id="fatiha-card" aria-labelledby="fatiha-card-title">
+    <div class="card dua-card fatiha-card">
+      <p class="eyebrow" id="fatiha-card-title">سورة الفاتحة</p>
+      <div class="fatiha-text" id="fatiha-text" data-plain="1">
+        <p class="loading">جارٍ التحميل…</p>
+      </div>
+      <p class="source">أمّ الكتاب، تُقرأ في كل صلاة</p>
+      <div class="fatiha-foot">
+        <p class="hint-text">اقرأها له، وكل من يقرأها يزيد العدد</p>
+        <button class="primary" id="fatiha-read" type="button">قرأتها</button>
+        <p class="fatiha-count" id="fatiha-count" hidden></p>
+        <a class="fatiha-more" href="/fatiha/">صفحة الفاتحة كاملة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dua-hour" aria-labelledby="dua-hour-title">
     <div class="card dua-card">
       <p class="eyebrow">دعاء هذه الساعة</p>
       <p class="dua-text" id="hourly-dua">…</p>
@@ -191,18 +207,6 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
       </span>
     </a>
-    <a class="lessons-cta" href="/fatiha/" style="margin-top:10px">
-      <span class="lessons-cta-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.3 5.4 5.9.5-4.5 3.9 1.4 5.7L12 16.1l-5.1 3 1.4-5.7L3.8 9.5l5.9-.5z"/></svg>
-      </span>
-      <span class="lessons-cta-txt">
-        <span class="lessons-cta-title">الفاتحة</span>
-        <span class="lessons-cta-sub">اقرأها له، وكل من يقرأها يزيد العدد</span>
-      </span>
-      <span class="lessons-cta-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
-      </span>
-    </a>
   </section>
 
 </main>
@@ -250,7 +254,7 @@
       </svg>
     </div>
     <div class="drawer-id-row">
-      <img class="drawer-avatar" src="/assets/avatar-192.png?v=49" width="60" height="60" alt="" decoding="async">
+      <img class="drawer-avatar" src="/assets/avatar-192.png?v=50" width="60" height="60" alt="" decoding="async">
       <p class="drawer-name" id="menu-name">مصطفى أحمد موسى عبد الرحيم</p>
     </div>
   </div>
@@ -274,7 +278,8 @@
   <p class="drawer-foot">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </aside>
 
-<script src="/assets/pwa.js?v=49" defer></script>
-<script src="/assets/app.js?v=49" defer></script>
+<script src="/assets/pwa.js?v=50" defer></script>
+<script src="/assets/fatiha.js?v=50" defer></script>
+<script src="/assets/app.js?v=50" defer></script>
 </body>
 </html>
