@@ -1646,3 +1646,25 @@ html[data-theme="dark"] .lesson-audio audio{color-scheme:dark}
 .lesson-dl.is-busy{color:var(--green);border-color:var(--gold-soft);min-width:46px}
 html[data-theme="dark"] .lesson-dl{border-color:rgba(255,255,255,.14)}
 html[data-theme="dark"] .lesson-dl:hover{background:rgba(255,255,255,.06)}
+
+/* زرار الدروس الصوتية في الصفحة الرئيسية */
+.lessons-cta{
+  display:flex;align-items:center;gap:14px;
+  padding:clamp(14px,4vw,18px);
+  background:var(--card);border:1px solid var(--gold-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
+}
+.lessons-cta:hover{border-color:var(--gold-soft);background:rgba(184,145,47,.05)}
+.lessons-cta:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lessons-cta-ico{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(184,145,47,.12);color:var(--gold);
+}
+.lessons-cta-txt{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.lessons-cta-title{font-size:1rem;font-weight:600;color:var(--green)}
+.lessons-cta-sub{font-size:.78rem;color:var(--muted);line-height:1.6}
+.lessons-cta-arrow{flex:0 0 auto;color:var(--gold);display:flex}
+html[data-theme="dark"] .lessons-cta{background:rgba(255,255,255,.03);box-shadow:none}
+html[data-theme="dark"] .lessons-cta:hover{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .lessons-cta-ico{background:rgba(255,255,255,.07)}
