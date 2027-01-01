@@ -1723,3 +1723,30 @@ html[data-theme="dark"] .reciter-select{background:rgba(0,0,0,.25);color:var(--i
 .story-lesson-label{color:var(--gold);font-weight:600}
 html[data-theme="dark"] .story{background:rgba(255,255,255,.03);box-shadow:none}
 html[data-theme="dark"] .story-lesson{background:rgba(216,178,94,.12)}
+
+/* ---------- أدعية من القرآن والسنة ---------- */
+.duas-audio{display:grid;gap:10px}
+.dua-card{
+  background:var(--card);border:1px solid var(--gold-line);border-radius:14px;
+  box-shadow:var(--shadow);padding:14px 16px 16px;
+}
+.dua-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dua-n{
+  display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--gold-line);color:var(--gold);font-size:.75rem;line-height:1;
+}
+.dua-play{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--gold-line);
+  background:rgba(184,145,47,.08);color:var(--green);
+  font:inherit;font-size:.82rem;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.dua-play:hover{background:rgba(184,145,47,.16)}
+.dua-play:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.dua-play.is-playing{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.dua-text{margin:0;font-size:.95rem;line-height:2;color:var(--ink)}
+.dua-src{margin:10px 0 0;font-size:.76rem;color:var(--muted)}
+.dua-len{margin:4px 0 0;font-size:.72rem;color:var(--muted)}
+html[data-theme="dark"] .dua-card{background:rgba(255,255,255,.03);box-shadow:none}
+html[data-theme="dark"] .dua-play{background:rgba(255,255,255,.05);color:var(--ink)}
+html[data-theme="dark"] .dua-play.is-playing{background:var(--fill);color:var(--fill-ink)}
