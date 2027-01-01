@@ -892,3 +892,5 @@ body.sheet-open{overflow:hidden}
 }
 
 body.menu-open{overflow:hidden}
+body.menu-open .topbar{visibility:hidden}
+body.menu-open .topbar-btn{visibility:hidden}
