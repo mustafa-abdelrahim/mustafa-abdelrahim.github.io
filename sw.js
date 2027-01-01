@@ -2,13 +2,13 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v49';
+var CACHE = 'sadaqah-v50';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/', '/prayer/', '/ayah/', '/wird/', '/occasions/', '/lessons/', '/stories/', '/duas/audio/', '/fatiha/', '/khawatir/'];
 var ASSETS = [
-  '/assets/style.css?v=54',
-  '/assets/app.js?v=54',
-  '/assets/pwa.js?v=54',
+  '/assets/style.css?v=55',
+  '/assets/app.js?v=55',
+  '/assets/pwa.js?v=55',
   '/assets/fonts.css',
   '/data/verses.json',
   '/data/quran/index.json',
@@ -17,15 +17,15 @@ var ASSETS = [
   '/data/stories.json',
   '/data/duas-audio.json',
   '/data/khawatir.json',
-  '/assets/prayer.js?v=54',
-  '/assets/ayah.js?v=54',
-  '/assets/wird.js?v=54',
-  '/assets/occasions.js?v=54',
-  '/assets/lessons.js?v=54',
-  '/assets/stories.js?v=54',
-  '/assets/duas-audio.js?v=54',
-  '/assets/fatiha.js?v=54',
-  '/assets/khawatir.js?v=54',
+  '/assets/prayer.js?v=55',
+  '/assets/ayah.js?v=55',
+  '/assets/wird.js?v=55',
+  '/assets/occasions.js?v=55',
+  '/assets/lessons.js?v=55',
+  '/assets/stories.js?v=55',
+  '/assets/duas-audio.js?v=55',
+  '/assets/fatiha.js?v=55',
+  '/assets/khawatir.js?v=55',
   '/manifest.json',
   '/assets/icons/icon-192.png'
 ];

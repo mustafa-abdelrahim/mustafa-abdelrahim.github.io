@@ -117,9 +117,12 @@
     if (!audio.getAttribute("src") && !audio.currentSrc) return;
     stopAll();
   });
-  window.addEventListener("pagehide", function () {
+  function saveNow() {
     if (currentSeek && currentSeek.url && audio.currentTime > 3) savePosition(currentSeek.url, audio.currentTime);
-  });
+  }
+  window.addEventListener("pagehide", saveNow);
+  window.addEventListener("beforeunload", saveNow);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) saveNow(); });
 
   function saveBlob(blob, name) {
     var url = URL.createObjectURL(blob);
