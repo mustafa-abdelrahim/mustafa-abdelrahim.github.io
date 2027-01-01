@@ -4,7 +4,8 @@
   var FS_PROJECT = "khatma-mustafa";
   var FS_KEY = "AIzaSyAabovYNjSzPKwuyxoRdLfHcvkdFVaijAo";
   var HOST = "https://firestore.googleapis.com/v1/";
-  var DOC = HOST + "projects/" + FS_PROJECT + "/databases/(default)/documents/khatma/fatiha";
+  var DOC_PATH = "projects/" + FS_PROJECT + "/databases/(default)/documents/khatma/fatiha";
+  var DOC = HOST + DOC_PATH;
 
   var wrap = document.getElementById("fatiha-text");
   var btn = document.getElementById("fatiha-read");
@@ -53,7 +54,7 @@
       "/databases/(default)/documents:commit?key=" + FS_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ writes: [{ transform: { document: DOC, fieldTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] } }] })
+      body: JSON.stringify({ writes: [{ transform: { document: DOC_PATH, fieldTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] } }] })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.error) throw new Error(d.error.status || "commit");
       return d;
