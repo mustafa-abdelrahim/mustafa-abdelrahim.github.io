@@ -650,3 +650,56 @@ body.sheet-open{overflow:hidden}
 .archive-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .archive-list li{font-size:.84rem;color:var(--muted);line-height:1.7}
 .archive-list li b{color:var(--green);font-weight:500}
+
+/* ---------- أذكار ---------- */
+.adhkar{display:grid;gap:20px}
+.adhkar-group-title{
+  margin:0 0 12px;font-size:.95rem;color:var(--green);font-weight:500;
+  display:flex;align-items:center;gap:10px;
+}
+.adhkar-group-title::before{content:"";width:20px;height:1px;background:var(--gold);flex:0 0 auto}
+.dhikr-list{display:grid;gap:12px}
+.dhikr{
+  background:var(--card);border:1px solid var(--gold-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:clamp(14px,4vw,20px);cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.dhikr:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.dhikr:active{border-color:var(--gold-soft)}
+.dhikr.done{background:var(--cream-2);border-color:var(--gold-line)}
+.dhikr-text{
+  margin:0;font-family:var(--font-quran);font-size:clamp(1.02rem,4vw,1.18rem);
+  line-height:2.1;color:var(--green);white-space:pre-line;
+}
+.dhikr-foot{
+  margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  font-size:.76rem;color:var(--muted);
+}
+.dhikr-times{color:var(--gold);font-size:.82rem}
+.dhikr-src{color:var(--muted)}
+.dhikr-tap{margin-inline-start:auto;color:var(--green-2);font-variant-numeric:tabular-nums}
+.dhikr.done .dhikr-tap{color:var(--gold)}
+
+/* ---------- أحاديث ---------- */
+.hadith{display:grid;gap:10px}
+.hadith .h-item{
+  background:var(--card);border:1px solid var(--gold-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hadith summary{
+  cursor:pointer;list-style:none;padding:14px clamp(14px,4vw,18px);
+  display:flex;align-items:center;gap:12px;
+}
+.hadith summary::-webkit-details-marker{display:none}
+.hadith .h-n{
+  flex:0 0 auto;min-width:2.1em;text-align:center;font-size:.76rem;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:999px;padding:2px 6px;
+}
+.hadith .h-t{font-size:.94rem;color:var(--green);line-height:1.6}
+.hadith .h-item[open] summary{border-bottom:1px solid var(--gold-line)}
+.hadith .h-body{padding:clamp(14px,4vw,18px)}
+.hadith .h-text{
+  margin:0;font-family:var(--font-quran);font-size:clamp(1.02rem,4vw,1.16rem);
+  line-height:2.15;color:var(--green);white-space:pre-line;
+}
+.hadith .h-meta{margin:12px 0 0;font-size:.77rem;color:var(--muted);line-height:1.9}

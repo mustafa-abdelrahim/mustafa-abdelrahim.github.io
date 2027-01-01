@@ -1098,6 +1098,124 @@
     });
   }
 
+
+  /* ------------------------------------------------------------------ *
+   *  الأذكار والأحاديث — تُحمَّل عند الوصول إليها فقط
+   * ------------------------------------------------------------------ */
+  var lazyLoaded = {};
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function loadJSON(url, done, fail) {
+    fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(done).catch(fail);
+  }
+
+  function renderAdhkar(data) {
+    var box = $("#adhkar-body");
+    if (!box) return;
+    var html = "";
+    data.sections.forEach(function (sec) {
+      html += '<div class="adhkar-group"><h3 class="adhkar-group-title">' + esc(sec.title) + '</h3><div class="dhikr-list">';
+      sec.items.forEach(function (it) {
+        var src = (it.source ? esc(it.source) + " · " : "") + "حصن المسلم " + ar(it.hisn);
+        html += '<div class="dhikr" data-target="' + it.count + '" data-done="0" tabindex="0" role="button" ' +
+          'aria-label="اضغط لعدّ الذكر">' +
+          '<p class="dhikr-text">' + esc(it.text) + '</p>' +
+          '<div class="dhikr-foot">' +
+          '<span class="dhikr-times">×' + ar(it.count) + '</span>' +
+          '<span class="dhikr-src">' + src + '</span>' +
+          '<span class="dhikr-tap" aria-live="polite">٠ / ' + ar(it.count) + '</span>' +
+          '</div></div>';
+      });
+      html += "</div></div>";
+    });
+    box.innerHTML = html;
+  }
+
+  function tapDhikr(card) {
+    var target = Number(card.getAttribute("data-target")) || 1;
+    var n = Number(card.getAttribute("data-done")) || 0;
+    if (n >= target) { n = 0; card.classList.remove("done"); }
+    else {
+      n++;
+      if (n >= target) card.classList.add("done");
+    }
+    card.setAttribute("data-done", String(n));
+    var el = card.querySelector(".dhikr-tap");
+    if (el) el.textContent = (n >= target ? "تم · " : "") + ar(n) + " / " + ar(target);
+  }
+
+  function renderHadith(data) {
+    var box = $("#hadith-body");
+    if (!box) return;
+    var html = "";
+    data.items.forEach(function (h) {
+      var meta = [];
+      if (h.narrator) meta.push("الراوي: عن " + esc(h.narrator));
+      if (h.source) meta.push(esc(h.source));
+      meta.push("الأربعون النووية " + ar(h.n));
+      html += '<details class="h-item">' +
+        '<summary><span class="h-n">' + ar(h.n) + '</span><span class="h-t">' + esc(h.title) + '</span></summary>' +
+        '<div class="h-body"><p class="h-text">' + esc(h.text) + '</p>' +
+        '<p class="h-meta">' + meta.join(" · ") + '</p></div></details>';
+    });
+    box.innerHTML = html;
+  }
+
+  function loadLazy(name) {
+    if (lazyLoaded[name]) return;
+    lazyLoaded[name] = true;
+    var conf = {
+      adhkar: { url: "data/adhkar.json", box: "#adhkar-body", render: renderAdhkar, label: "الأذكار" },
+      hadith: { url: "data/hadith.json", box: "#hadith-body", render: renderHadith, label: "الأحاديث" }
+    }[name];
+    loadJSON(conf.url, function (data) { conf.render(data); }, function () {
+      var box = $(conf.box);
+      if (box) box.innerHTML = '<p class="loading">تعذّر تحميل ' + conf.label + '. حاول تحديث الصفحة.</p>';
+      lazyLoaded[name] = false;
+    });
+  }
+
+  function initLazy() {
+    var targets = ["adhkar", "hadith"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!targets.length) return;
+
+    var adBox = $("#adhkar-body");
+    if (adBox) {
+      adBox.addEventListener("click", function (e) {
+        var card = e.target.closest ? e.target.closest(".dhikr") : null;
+        if (card) tapDhikr(card);
+      });
+      adBox.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var card = e.target.closest ? e.target.closest(".dhikr") : null;
+        if (card) { e.preventDefault(); tapDhikr(card); }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { loadLazy(en.target.id); io.unobserve(en.target); }
+        });
+      }, { rootMargin: "500px 0px" });
+      targets.forEach(function (t) { io.observe(t); });
+    } else {
+      targets.forEach(function (t) { loadLazy(t.id); });
+    }
+
+    $$('.nav a[href="#adhkar"], .nav a[href="#hadith"]').forEach(function (a) {
+      a.addEventListener("click", function () { loadLazy(a.getAttribute("href").slice(1)); });
+    });
+  }
+
   /* ------------------------------------------------------------------ */
   function init() {
     renderHourlyDua();
@@ -1106,6 +1224,7 @@
     initKhatma();
     initTasbih();
     initShare();
+    initLazy();
   }
 
   if (document.readyState === "loading") {
