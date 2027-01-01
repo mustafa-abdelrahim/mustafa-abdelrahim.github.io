@@ -20,6 +20,12 @@
   audio.setAttribute("playsinline", "");
   var pre = new Audio();          /* بتحمّل الملف الجاي قبل ما الحالي يخلص */
   pre.preload = "auto";
+  audio.hidden = true;
+  pre.hidden = true;
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!audio.parentNode) document.body.appendChild(audio);
+    if (!pre.parentNode) document.body.appendChild(pre);
+  });
   var queue = [];                 /* ملفات الدعاء اللي بيتشغّل دلوقتي */
   var qi = 0;
   var currentBtn = null;
