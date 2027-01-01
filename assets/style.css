@@ -1306,7 +1306,7 @@ html[data-theme="dark"] body{
   content:"";
   position:absolute;
   top:-56px;left:50%;transform:translateX(-50%);
-  width:min(620px,140%);height:300px;
+  width:min(620px,100vw);height:300px;
   pointer-events:none;z-index:-1;
   background:radial-gradient(50% 50% at 50% 50%, rgba(184,145,47,.15), rgba(184,145,47,0) 72%);
 }
