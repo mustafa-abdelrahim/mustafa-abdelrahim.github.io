@@ -2,7 +2,7 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v19';
+var CACHE = 'sadaqah-v20';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/', '/prayer/', '/ayah/', '/wird/', '/occasions/'];
 var ASSETS = [
@@ -71,15 +71,27 @@ self.addEventListener('fetch', function (event) {
 
   event.respondWith((async function () {
     var cached = await caches.match(req);
-    var network = fetch(req).then(function (res) {
+    if (cached) {
+      /* حدّث النسخة المحفوظة في الخلفية */
+      fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          return caches.open(CACHE).then(function (c) { return c.put(req, res.clone()); });
+        }
+      }).catch(function () {});
+      return cached;
+    }
+    try {
+      var res = await fetch(req);
       if (res && res.ok && res.type === 'basic') {
-        caches.open(CACHE).then(function (c) { c.put(req, res.clone()); });
+        try {
+          var c = await caches.open(CACHE);
+          await c.put(req, res.clone());
+        } catch (e) {}
       }
       return res;
-    }).catch(function () { return null; });
-    if (cached) { network; return cached; }
-    var res = await network;
-    return res || new Response('', { status: 504, statusText: 'offline' });
+    } catch (e) {
+      return new Response('', { status: 504, statusText: 'offline' });
+    }
   })());
 });
 
