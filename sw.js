@@ -2,13 +2,13 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v6';
+var CACHE = 'sadaqah-v7';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/'];
 var ASSETS = [
-  '/assets/style.css?v=14',
-  '/assets/app.js?v=14',
-  '/assets/pwa.js?v=14',
+  '/assets/style.css?v=15',
+  '/assets/app.js?v=15',
+  '/assets/pwa.js?v=15',
   '/assets/fonts.css',
   '/manifest.json',
   '/assets/icons/icon-192.png'
@@ -74,5 +74,37 @@ self.addEventListener('fetch', function (event) {
     if (cached) { network; return cached; }
     var res = await network;
     return res || new Response('', { status: 504, statusText: 'offline' });
+  })());
+});
+
+/* تنبيه الأذكار اليومي: بيتبعت من غير سيرفر، والتطبيق مثبّت على الشاشة. */
+self.addEventListener('periodicsync', function (event) {
+  if (event.tag !== 'adhkar-daily') return;
+  event.waitUntil((async function () {
+    var hour = new Date().getHours();
+    var part = hour < 12 ? 'الصباح' : 'المساء';
+    await self.registration.showNotification('أذكار ' + part, {
+      body: 'حان وقت أذكار ' + part + '. افتح الموقع لتقرأها.',
+      icon: '/assets/icons/icon-192.png',
+      badge: '/assets/icons/icon-192.png',
+      tag: 'adhkar-daily',
+      data: { url: '/adhkar/' }
+    });
+  })());
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var url = (event.notification.data && event.notification.data.url) || '/adhkar/';
+  event.waitUntil((async function () {
+    var list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.location.origin) === 0) {
+        await list[i].focus();
+        if (list[i].navigate) { try { await list[i].navigate(url); } catch (e) {} }
+        return;
+      }
+    }
+    await self.clients.openWindow(url);
   })());
 });

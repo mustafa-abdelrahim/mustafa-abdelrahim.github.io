@@ -1286,6 +1286,221 @@
     });
   }
 
+  /* ------------------------------------------------------------------ *
+   *  الإعدادات: الوضع الليلي، حجم الخط، تنبيه الأذكار
+   * ------------------------------------------------------------------ */
+  var K_THEME = "sadaqah-theme", K_FS = "sadaqah-fs", K_REM = "sadaqah-reminder";
+  var REM_HOURS = [[6, "٦ صباحًا"], [9, "٩ صباحًا"], [12, "١٢ ظهرًا"], [15, "٣ عصرًا"], [18, "٦ مساءً"], [21, "٩ مساءً"]];
+
+  function storeGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function applyTheme(dark) {
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", dark ? "#121a16" : "#0f3d2e");
+  }
+  function applyFs(size) {
+    if (size === "s" || size === "l") document.documentElement.setAttribute("data-fs", size);
+    else document.documentElement.removeAttribute("data-fs");
+  }
+  function reminderState() {
+    try { var o = JSON.parse(storeGet(K_REM, "{}")); return (o && typeof o === "object") ? o : {}; }
+    catch (e) { return {}; }
+  }
+  function saveReminder(o) { storeSet(K_REM, JSON.stringify(o)); }
+  function todayKey() {
+    var n = new Date();
+    return n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
+  }
+  function partOfDay() { return new Date().getHours() < 12 ? "الصباح" : "المساء"; }
+
+  function reminderBar() {
+    var bar = document.getElementById("reminder-bar");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.className = "reminder-bar";
+    bar.id = "reminder-bar";
+    bar.setAttribute("role", "status");
+    bar.hidden = true;
+    bar.innerHTML =
+      '<span class="reminder-text"></span>' +
+      '<a class="reminder-link" href="/adhkar/">افتح الأذكار</a>' +
+      '<button class="reminder-x" type="button" aria-label="إغلاق التنبيه">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    document.body.appendChild(bar);
+    bar.querySelector(".reminder-x").addEventListener("click", function () {
+      bar.classList.remove("on");
+      setTimeout(function () { bar.hidden = true; }, 300);
+    });
+    return bar;
+  }
+
+  function showReminderBar() {
+    var bar = reminderBar();
+    bar.querySelector(".reminder-text").textContent = "حان وقت أذكار " + partOfDay() + ".";
+    bar.hidden = false;
+    requestAnimationFrame(function () { bar.classList.add("on"); });
+  }
+
+  function systemNotify() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      try {
+        reg.showNotification("أذكار " + partOfDay(), {
+          body: "حان وقت أذكار " + partOfDay() + ". افتح الموقع لتقرأها.",
+          icon: "/assets/icons/icon-192.png",
+          badge: "/assets/icons/icon-192.png",
+          tag: "adhkar-daily",
+          data: { url: "/adhkar/" }
+        });
+      } catch (e) {}
+    }).catch(function () {});
+  }
+
+  function tryPeriodic() {
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      if (reg.periodicSync && reg.periodicSync.register) {
+        reg.periodicSync.register("adhkar-daily", { minInterval: 24 * 60 * 60 * 1000 }).catch(function () {});
+      }
+    }).catch(function () {});
+  }
+
+  function checkReminder() {
+    var st = reminderState();
+    if (!st.on) return;
+    var hour = +st.hour;
+    if (!(hour >= 0 && hour <= 23)) hour = 18;
+    if (new Date().getHours() < hour) return;
+    if (st.last === todayKey()) return;
+    st.last = todayKey();
+    saveReminder(st);
+    showReminderBar();
+    systemNotify();
+  }
+
+  function initSettings() {
+    var body = document.getElementById("drawer-settings-body");
+    var section = document.getElementById("drawer-settings");
+    if (!body) return;
+
+    body.innerHTML =
+      '<div class="set-row">' +
+        '<span class="set-label" id="set-theme-label">الوضع الليلي</span>' +
+        '<button class="set-switch" id="set-theme" type="button" role="switch" aria-checked="false" aria-labelledby="set-theme-label"><span class="set-knob"></span></button>' +
+      '</div>' +
+      '<div class="set-row">' +
+        '<span class="set-label" id="set-fs-label">حجم الخط</span>' +
+        '<div class="set-seg" role="group" aria-labelledby="set-fs-label">' +
+          '<button type="button" data-fs="s" aria-pressed="false">صغير</button>' +
+          '<button type="button" data-fs="m" aria-pressed="true">عادي</button>' +
+          '<button type="button" data-fs="l" aria-pressed="false">كبير</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="set-row">' +
+        '<span class="set-label" id="set-rem-label">تنبيه الأذكار يوميًا</span>' +
+        '<button class="set-switch" id="set-rem" type="button" role="switch" aria-checked="false" aria-labelledby="set-rem-label"><span class="set-knob"></span></button>' +
+      '</div>' +
+      '<div class="set-row set-row-time" id="set-rem-time-row" hidden>' +
+        '<label class="set-label" for="set-rem-time">وقت التنبيه</label>' +
+        '<select class="set-time" id="set-rem-time"></select>' +
+      '</div>' +
+      '<p class="set-note" id="set-rem-note" hidden></p>';
+
+    section.hidden = false;
+
+    var themeBtn = document.getElementById("set-theme");
+    var fsWrap = body.querySelector(".set-seg");
+    var remBtn = document.getElementById("set-rem");
+    var timeRow = document.getElementById("set-rem-time-row");
+    var timeSel = document.getElementById("set-rem-time");
+    var note = document.getElementById("set-rem-note");
+
+    REM_HOURS.forEach(function (h) {
+      var o = document.createElement("option");
+      o.value = String(h[0]);
+      o.textContent = h[1];
+      timeSel.appendChild(o);
+    });
+
+    function paintTheme() { themeBtn.setAttribute("aria-checked", storeGet(K_THEME, "light") === "dark" ? "true" : "false"); }
+    function paintFs() {
+      var cur = storeGet(K_FS, "m");
+      Array.prototype.forEach.call(fsWrap.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-fs") === cur ? "true" : "false");
+      });
+    }
+    function paintReminder() {
+      var st = reminderState();
+      remBtn.setAttribute("aria-checked", st.on ? "true" : "false");
+      timeRow.hidden = !st.on;
+      if (st.on) {
+        var hour = +st.hour;
+        timeSel.value = String(REM_HOURS.some(function (h) { return h[0] === hour; }) ? hour : 18);
+        if ("Notification" in window && Notification.permission === "denied") {
+          note.textContent = "الإشعارات مقفولة من المتصفح. هنبّهك جوه الموقع أول ما تفتحه بعد الوقت اللي اخترته.";
+          note.hidden = false;
+        } else {
+          note.textContent = "التنبيه يوصلك والتطبيق مفتوح أو مثبّت على شاشتك. مفيش سيرفر ولا تتبّع.";
+          note.hidden = false;
+        }
+      } else {
+        note.hidden = true;
+      }
+    }
+
+    themeBtn.addEventListener("click", function () {
+      var dark = storeGet(K_THEME, "light") !== "dark";
+      storeSet(K_THEME, dark ? "dark" : "light");
+      applyTheme(dark);
+      paintTheme();
+    });
+
+    fsWrap.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-fs]") : null;
+      if (!b) return;
+      var size = b.getAttribute("data-fs");
+      storeSet(K_FS, size);
+      applyFs(size);
+      paintFs();
+    });
+
+    remBtn.addEventListener("click", function () {
+      var st = reminderState();
+      if (st.on) {
+        st.on = false;
+        saveReminder(st);
+        paintReminder();
+        return;
+      }
+      st.on = true;
+      st.hour = +timeSel.value || 18;
+      saveReminder(st);
+      paintReminder();
+      tryPeriodic();
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().then(function () { paintReminder(); }).catch(function () { paintReminder(); });
+      }
+    });
+
+    timeSel.addEventListener("change", function () {
+      var st = reminderState();
+      if (!st.on) return;
+      st.hour = +timeSel.value || 18;
+      saveReminder(st);
+    });
+
+    paintTheme();
+    paintFs();
+    paintReminder();
+
+    checkReminder();
+    setInterval(checkReminder, 60000);
+  }
+
   function init() {
     if (document.body.getAttribute("data-page") === "home") {
       var target = PAGE_BY_HASH[location.hash];
@@ -1301,6 +1516,7 @@
       } catch (e) {}
     }
     initMenu();
+    initSettings();
     renderHourlyDua();
     renderDuas();
     initQuran();
