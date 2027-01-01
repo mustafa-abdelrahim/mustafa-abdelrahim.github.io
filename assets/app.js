@@ -1558,31 +1558,6 @@
     requestAnimationFrame(function () { bar.classList.add("on"); });
   }
 
-  function systemNotify() {
-    if (!("Notification" in window) || Notification.permission !== "granted") return;
-    if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.ready.then(function (reg) {
-      try {
-        reg.showNotification("أذكار " + partOfDay(), {
-          body: "حان وقت أذكار " + partOfDay() + ". افتح الموقع لتقرأها.",
-          icon: "/assets/icons/icon-192.png",
-          badge: "/assets/icons/icon-192.png",
-          tag: "adhkar-daily",
-          data: { url: "/adhkar/" }
-        });
-      } catch (e) {}
-    }).catch(function () {});
-  }
-
-  function tryPeriodic() {
-    if (!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.ready.then(function (reg) {
-      if (reg.periodicSync && reg.periodicSync.register) {
-        reg.periodicSync.register("adhkar-daily", { minInterval: 24 * 60 * 60 * 1000 }).catch(function () {});
-      }
-    }).catch(function () {});
-  }
-
   function checkReminder() {
     var st = reminderState();
     if (!st.on) return;
@@ -1593,7 +1568,6 @@
     st.last = todayKey();
     saveReminder(st);
     showReminderBar();
-    systemNotify();
   }
 
   var SETTINGS_HTML =
@@ -1662,11 +1636,7 @@
         if (st.on) {
           var hour = +st.hour;
           timeSel.value = String(REM_HOURS.some(function (h) { return h[0] === hour; }) ? hour : 18);
-          if ("Notification" in window && Notification.permission === "denied") {
-            note.textContent = "الإشعارات مقفولة من المتصفح. هنبّهك جوه الموقع أول ما تفتحه بعد الوقت اللي اخترته.";
-          } else {
-            note.textContent = "التنبيه يوصلك والتطبيق مفتوح أو مثبّت على شاشتك. مفيش سيرفر ولا تتبّع.";
-          }
+          note.textContent = "التنبيه يظهر جوه الموقع أول ما تفتحه بعد الوقت اللي اخترته. مفيش إشعارات من المتصفح ولا سيرفر.";
           note.hidden = false;
         } else {
           note.hidden = true;
@@ -1701,10 +1671,6 @@
         st.hour = +timeSel.value || 18;
         saveReminder(st);
         paintAll();
-        tryPeriodic();
-        if ("Notification" in window && Notification.permission === "default") {
-          Notification.requestPermission().then(function () { paintAll(); }).catch(function () { paintAll(); });
-        }
       });
 
       timeSel.addEventListener("change", function () {

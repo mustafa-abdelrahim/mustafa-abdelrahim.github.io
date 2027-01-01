@@ -2,13 +2,13 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v38';
+var CACHE = 'sadaqah-v39';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/', '/prayer/', '/ayah/', '/wird/', '/occasions/', '/lessons/', '/stories/', '/duas/audio/'];
 var ASSETS = [
-  '/assets/style.css?v=43',
-  '/assets/app.js?v=43',
-  '/assets/pwa.js?v=43',
+  '/assets/style.css?v=44',
+  '/assets/app.js?v=44',
+  '/assets/pwa.js?v=44',
   '/assets/fonts.css',
   '/data/verses.json',
   '/data/quran/index.json',
@@ -16,13 +16,13 @@ var ASSETS = [
   '/data/reciters.json',
   '/data/stories.json',
   '/data/duas-audio.json',
-  '/assets/prayer.js?v=43',
-  '/assets/ayah.js?v=43',
-  '/assets/wird.js?v=43',
-  '/assets/occasions.js?v=43',
-  '/assets/lessons.js?v=43',
-  '/assets/stories.js?v=43',
-  '/assets/duas-audio.js?v=43',
+  '/assets/prayer.js?v=44',
+  '/assets/ayah.js?v=44',
+  '/assets/wird.js?v=44',
+  '/assets/occasions.js?v=44',
+  '/assets/lessons.js?v=44',
+  '/assets/stories.js?v=44',
+  '/assets/duas-audio.js?v=44',
   '/manifest.json',
   '/assets/icons/icon-192.png'
 ];
@@ -99,37 +99,5 @@ self.addEventListener('fetch', function (event) {
     } catch (e) {
       return new Response('', { status: 504, statusText: 'offline' });
     }
-  })());
-});
-
-/* تنبيه الأذكار اليومي: بيتبعت من غير سيرفر، والتطبيق مثبّت على الشاشة. */
-self.addEventListener('periodicsync', function (event) {
-  if (event.tag !== 'adhkar-daily') return;
-  event.waitUntil((async function () {
-    var hour = new Date().getHours();
-    var part = hour < 12 ? 'الصباح' : 'المساء';
-    await self.registration.showNotification('أذكار ' + part, {
-      body: 'حان وقت أذكار ' + part + '. افتح الموقع لتقرأها.',
-      icon: '/assets/icons/icon-192.png',
-      badge: '/assets/icons/icon-192.png',
-      tag: 'adhkar-daily',
-      data: { url: '/adhkar/' }
-    });
-  })());
-});
-
-self.addEventListener('notificationclick', function (event) {
-  event.notification.close();
-  var url = (event.notification.data && event.notification.data.url) || '/adhkar/';
-  event.waitUntil((async function () {
-    var list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].url.indexOf(self.location.origin) === 0) {
-        await list[i].focus();
-        if (list[i].navigate) { try { await list[i].navigate(url); } catch (e) {} }
-        return;
-      }
-    }
-    await self.clients.openWindow(url);
   })());
 });
