@@ -867,13 +867,12 @@ body.sheet-open{overflow:hidden}
   margin-top:10px;
 }
 .drawer-avatar{
-  width:44px;height:44px;
+  width:60px;height:60px;
   flex:0 0 auto;
   border-radius:50%;
   object-fit:cover;
-  object-position:50% 35%;
   border:1px solid var(--gold-line);
-  background:var(--gold-line);
+  background:var(--cream);
 }
 
 .drawer-settings{
