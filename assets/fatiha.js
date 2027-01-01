@@ -3,7 +3,8 @@
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var FS_PROJECT = "khatma-mustafa";
   var FS_KEY = "AIzaSyAabovYNjSzPKwuyxoRdLfHcvkdFVaijAo";
-  var DOC = "projects/" + FS_PROJECT + "/databases/(default)/documents/khatma/fatiha";
+  var HOST = "https://firestore.googleapis.com/v1/";
+  var DOC = HOST + "projects/" + FS_PROJECT + "/databases/(default)/documents/khatma/fatiha";
 
   var wrap = document.getElementById("fatiha-text");
   var btn = document.getElementById("fatiha-read");
@@ -48,7 +49,7 @@
   }
 
   function bump() {
-    return fetch("https://firestore.googleapis.com/v1/projects/" + FS_PROJECT +
+    return fetch(HOST + "projects/" + FS_PROJECT +
       "/databases/(default)/documents:commit?key=" + FS_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
