@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>og image builder</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  body{margin:0;background:#eee;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px}
+  canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+  button{padding:12px 22px;border-radius:999px;border:0;background:#0f3d2e;color:#fff;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="og" width="1200" height="630"></canvas>
+<button id="dl">تنزيل og.png</button>
+<script>
+(function(){
+  var c=document.getElementById("og"), ctx=c.getContext("2d");
+  var W=c.width,H=c.height;
+  Promise.all([
+    document.fonts.load('400 60px "Amiri Quran"'),
+    document.fonts.load('700 30px "Tajawal"'),
+    document.fonts.load('400 30px "Tajawal"')
+  ]).catch(function(){}).then(function(){
+    ctx.direction="rtl"; ctx.textAlign="center";
+    ctx.fillStyle="#faf7f0"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#b8912f"; ctx.lineWidth=3; ctx.strokeRect(34,34,W-68,H-68);
+    ctx.lineWidth=1; ctx.strokeStyle="rgba(184,145,47,.5)"; ctx.strokeRect(48,48,W-96,H-96);
+
+    ctx.save(); ctx.translate(W/2,120); ctx.strokeStyle="#b8912f"; ctx.lineWidth=2.2;
+    ctx.beginPath();
+    for(var i=0;i<8;i++){var a=Math.PI/4*i,r=i%2===0?26:11,x=Math.cos(a)*r,y=Math.sin(a)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.closePath(); ctx.stroke(); ctx.restore();
+
+    ctx.fillStyle="#0f3d2e"; ctx.font='400 62px "Amiri Quran", serif';
+    ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W/2, 262);
+
+    ctx.fillStyle="#b8912f"; ctx.font='500 32px "Tajawal", sans-serif';
+    ctx.fillText("صدقة جارية على روحه", W/2, 330);
+
+    ctx.strokeStyle="rgba(184,145,47,.55)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(W/2-140,372); ctx.lineTo(W/2+140,372); ctx.stroke();
+
+    ctx.fillStyle="#1a5540"; ctx.font='400 40px "Amiri Quran", serif';
+    ctx.fillText("يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً", W/2, 452);
+
+    ctx.fillStyle="#6d7b73"; ctx.font='400 24px "Tajawal", sans-serif';
+    ctx.direction="ltr";
+    ctx.fillText("mustafa-abdelrahim.github.io", W/2, 545);
+  });
+  document.getElementById("dl").addEventListener("click", function(){
+    var a=document.createElement("a");
+    a.href=c.toDataURL("image/png"); a.download="og.png"; a.click();
+  });
+})();
+</script>
+</body>
+</html>
