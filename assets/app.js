@@ -1137,7 +1137,8 @@
           '<div class="dhikr-foot">' +
           '<span class="dhikr-times">' + timesLabel(it.count) + '</span>' +
           '<span class="dhikr-src">' + src + '</span>' +
-          '<span class="dhikr-tap" aria-live="polite" title="عدد المرات التي عدّدتها"><bdi>٠</bdi></span>' +
+          '<span class="dhikr-tap" aria-live="polite" title="عدد المرات">' +
+          '<span class="c-done">٠</span><span class="c-sep">من</span><span class="c-total">' + ar(it.count) + '</span></span>' +
           '</div></div>';
       });
       html += "</div></div>";
@@ -1155,7 +1156,15 @@
     }
     card.setAttribute("data-done", String(n));
     var el = card.querySelector(".dhikr-tap");
-    if (el) el.innerHTML = "<bdi>" + ar(n) + "</bdi>" + (n >= target ? '<span class="tick"> ✓</span>' : "");
+    if (!el) return;
+    if (n >= target) {
+      el.innerHTML = '<span class="c-done">تم</span><span class="tick">✓</span>';
+    } else {
+      var d = el.querySelector(".c-done");
+      if (d) d.textContent = ar(n);
+      var tk = el.querySelector(".tick");
+      if (tk) tk.remove();
+    }
   }
 
   function renderHadith(data) {

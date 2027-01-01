@@ -677,7 +677,9 @@ body.sheet-open{overflow:hidden}
 }
 .dhikr-times{color:var(--gold);font-size:.82rem}
 .dhikr-src{color:var(--muted)}
-.dhikr-tap{margin-inline-start:auto;color:var(--green-2);font-variant-numeric:tabular-nums}
+.dhikr-tap{margin-inline-start:auto;color:var(--green-2);font-variant-numeric:tabular-nums;
+  display:inline-flex;flex-direction:row;direction:rtl;align-items:center;gap:.32em}
+.dhikr-tap>span{unicode-bidi:isolate}
 .dhikr.done .dhikr-tap{color:var(--gold)}
 .dhikr .tick{color:var(--gold);font-size:.8rem}
 .dhikr-tap bdi{unicode-bidi:isolate}
