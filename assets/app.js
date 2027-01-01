@@ -1137,7 +1137,7 @@
           '<div class="dhikr-foot">' +
           '<span class="dhikr-times">' + timesLabel(it.count) + '</span>' +
           '<span class="dhikr-src">' + src + '</span>' +
-          '<span class="dhikr-tap" aria-live="polite"><bdi>٠ من ' + ar(it.count) + '</bdi></span>' +
+          '<span class="dhikr-tap" aria-live="polite"><bdi dir="ltr">٠ / ' + ar(it.count) + '</bdi></span>' +
           '</div></div>';
       });
       html += "</div></div>";
@@ -1155,7 +1155,8 @@
     }
     card.setAttribute("data-done", String(n));
     var el = card.querySelector(".dhikr-tap");
-    if (el) el.innerHTML = "<bdi>" + (n >= target ? "تم · " : "") + ar(n) + " من " + ar(target) + "</bdi>";
+    if (el) el.innerHTML = '<bdi dir="ltr">' + ar(n) + " / " + ar(target) + "</bdi>" +
+      (n >= target ? '<span class="tick"> ✓</span>' : "");
   }
 
   function renderHadith(data) {

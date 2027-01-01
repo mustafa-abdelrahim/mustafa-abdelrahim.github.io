@@ -679,6 +679,8 @@ body.sheet-open{overflow:hidden}
 .dhikr-src{color:var(--muted)}
 .dhikr-tap{margin-inline-start:auto;color:var(--green-2);font-variant-numeric:tabular-nums}
 .dhikr.done .dhikr-tap{color:var(--gold)}
+.dhikr .tick{color:var(--gold);font-size:.8rem}
+.dhikr-tap bdi{unicode-bidi:isolate}
 
 /* ---------- أحاديث ---------- */
 .hadith{display:grid;gap:10px}
