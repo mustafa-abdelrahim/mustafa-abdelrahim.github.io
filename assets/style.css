@@ -1043,3 +1043,180 @@ html[data-fs="l"]{font-size:112.5%}
 @media (prefers-reduced-motion:reduce){
   .reminder-bar{transition:none}
 }
+
+/* ---------- لينكات إضافية في القائمة ---------- */
+.drawer-links{
+  display:flex;
+  flex-direction:column;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--gold-line);
+}
+.drawer-links-title{
+  margin:0 0 4px;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--muted);
+}
+.drawer-links a{
+  display:block;
+  padding:10px 4px;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:.98rem;
+  border-radius:10px;
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-links a+a{border-top:1px solid rgba(184,145,47,.1)}
+.drawer-links a:active{background:rgba(184,145,47,.12)}
+.drawer-links a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.drawer-links a.is-current{color:var(--green);font-weight:700}
+
+/* ---------- مواقيت الصلاة ---------- */
+.prayer-card{text-align:center}
+.prayer-date{
+  margin:0;
+  font-family:var(--font-quran);
+  font-size:1.12rem;
+  color:var(--green);
+  line-height:1.8;
+}
+.prayer-hijri{margin:2px 0 0;font-size:.84rem;color:var(--gold)}
+.prayer-next{
+  margin:16px 0 6px;
+  padding:14px 12px;
+  border-radius:16px;
+  background:rgba(184,145,47,.08);
+  border:1px solid var(--gold-line);
+}
+.prayer-next-line{margin:0;font-size:.94rem;color:var(--ink)}
+.prayer-next-time{
+  margin:4px 0 0;
+  font-family:var(--font-quran);
+  font-size:1.5rem;
+  color:var(--green);
+}
+.prayer-list{margin:14px 0 0;display:flex;flex-direction:column}
+.prayer-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 4px;
+  border-top:1px solid rgba(184,145,47,.12);
+}
+.prayer-row:first-child{border-top:0}
+.prayer-name{flex:1 1 auto;text-align:right;font-size:1rem;color:var(--ink)}
+.prayer-time{
+  font-variant-numeric:tabular-nums;
+  font-size:1rem;
+  color:var(--green);
+  letter-spacing:.01em;
+}
+.prayer-row.is-sunrise .prayer-name,
+.prayer-row.is-sunrise .prayer-time{color:var(--muted)}
+.prayer-row.is-next{background:rgba(184,145,47,.1);border-radius:12px;border-top-color:transparent}
+.prayer-row.is-next .prayer-name,
+.prayer-row.is-next .prayer-time{font-weight:700}
+.prayer-badge{
+  flex:0 0 auto;
+  font-size:.68rem;
+  color:var(--fill-ink);
+  background:var(--fill);
+  border-radius:999px;
+  padding:3px 8px;
+}
+.prayer-foot{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.prayer-place{margin:0;font-size:.8rem;color:var(--muted);line-height:1.7;max-width:34ch}
+.note-quiet{
+  margin:16px 0 0;
+  font-size:.78rem;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* ---------- صورة آية ---------- */
+.ayah-card{display:flex;flex-direction:column;gap:14px}
+.ayah-controls{display:flex;flex-direction:column;gap:10px}
+.field-label{font-size:.8rem;color:var(--muted)}
+.select{
+  font-family:inherit;
+  font-size:.94rem;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--gold-line);
+  background:var(--card);
+  color:var(--ink);
+  width:100%;
+}
+.select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ayah-nav{display:flex;gap:8px}
+.ayah-nav .ghost{flex:1 1 0;padding:9px 10px;font-size:.86rem}
+.seg{
+  display:flex;gap:4px;
+  padding:3px;border-radius:999px;
+  background:rgba(184,145,47,.1);
+  border:1px solid var(--gold-line);
+  align-self:flex-start;
+}
+.seg-btn{
+  border:0;background:none;font-family:inherit;
+  font-size:.82rem;color:var(--muted);
+  padding:6px 14px;border-radius:999px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg-btn.is-on{background:var(--fill);color:var(--fill-ink);font-weight:700}
+.seg-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.ayah-preview{
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--gold-line);
+  background:var(--cream-2);
+}
+.ayah-preview canvas{display:block;width:100%;height:auto}
+.ayah-meta{margin:0;text-align:center;font-size:.84rem;color:var(--gold)}
+
+/* ---------- الورد اليومي ---------- */
+.wird-date{
+  margin:0;
+  font-family:var(--font-quran);
+  font-size:1.1rem;
+  color:var(--green);
+  text-align:center;
+}
+.wird-hijri{margin:2px 0 18px;font-size:.82rem;color:var(--gold);text-align:center}
+.wird-card{margin-bottom:14px}
+.wird-h{
+  margin:0 0 10px;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--gold);
+  letter-spacing:.04em;
+}
+.wird-text{
+  margin:0;
+  font-size:1.02rem;
+  line-height:2.05;
+  color:var(--ink);
+}
+.wird-text.quran{
+  font-family:var(--font-quran);
+  font-size:1.16rem;
+  line-height:2.3;
+}
+.wird-meta{margin:10px 0 0;font-size:.78rem;color:var(--muted);line-height:1.7}
+.wird-link{
+  display:inline-block;
+  margin-top:6px;
+  font-size:.78rem;
+  color:var(--green-2);
+  border-bottom:1px solid var(--gold-line);
+  text-decoration:none;
+}
+.wird-foot{margin-top:6px;text-align:center}
+#wird-done.is-done{background:var(--card);color:var(--green);border-color:var(--fill)}
+.wird-streak{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+
+/* ---------- ليلي ---------- */
+html[data-theme="dark"] .prayer-next{background:rgba(216,178,94,.1)}
+html[data-theme="dark"] .prayer-row.is-next{background:rgba(216,178,94,.14)}
+html[data-theme="dark"] .ayah-preview{background:#0c1310}
