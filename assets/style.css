@@ -894,3 +894,18 @@ body.sheet-open{overflow:hidden}
 body.menu-open{overflow:hidden}
 body.menu-open .topbar{visibility:hidden}
 body.menu-open .topbar-btn{visibility:hidden}
+
+/* ---------- home: no identity block, it lives in the ☰ panel ---------- */
+.sr-only{
+  position:absolute;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.hero-home{
+  padding-top:clamp(28px,6.5vw,42px);
+  padding-bottom:clamp(10px,2vw,16px);
+}
+.hero-home .opening-dua{
+  margin-top:0;
+  font-size:clamp(1.22rem,4.8vw,1.5rem);
+}
