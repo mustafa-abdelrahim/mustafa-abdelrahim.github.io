@@ -1158,7 +1158,7 @@
     var html = "";
     data.items.forEach(function (h) {
       var meta = [];
-      if (h.narrator) meta.push("الراوي: عن " + esc(h.narrator));
+      if (h.narrator) meta.push("عن " + esc(h.narrator));
       if (h.source) meta.push(esc(h.source));
       meta.push("الأربعون النووية " + ar(h.n));
       html += '<details class="h-item">' +
