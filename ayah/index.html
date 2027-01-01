@@ -38,7 +38,7 @@
 <link rel="preload" href="/assets/fonts/AmiriQuran-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=17">
+<link rel="stylesheet" href="/assets/style.css?v=18">
 <script>try{var d=document.documentElement,t=localStorage.getItem('sadaqah-theme'),f=localStorage.getItem('sadaqah-fs');if(t==='dark')d.setAttribute('data-theme','dark');if(f==='s'||f==='l')d.setAttribute('data-fs',f);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -146,8 +146,15 @@
       <p class="ayah-meta" id="ayah-meta"></p>
       <div class="share-actions">
         <button class="primary" id="ayah-download" type="button">حفظ الصورة</button>
-        <button class="ghost" id="ayah-share" type="button">مشاركة</button>
+        <button class="ghost" id="ayah-share" type="button">مشاركة الصورة</button>
+        <button class="ghost" id="ayah-share-text" type="button">مشاركة الآية نصًّا</button>
       </div>
+
+      <div class="ayah-text-wrap">
+        <label class="field-label" for="ayah-text">الآية ومعاها لينك الموقع، جاهزة للنسخ</label>
+        <textarea class="ayah-text" id="ayah-text" rows="6" readonly dir="rtl"></textarea>
+      </div>
+
       <p class="status" id="ayah-status" role="status"></p>
     </div>
   </section>
@@ -195,25 +202,25 @@
       </svg>
     </div>
     <div class="drawer-id-row">
-      <img class="drawer-avatar" src="/assets/avatar-192.png?v=17" width="60" height="60" alt="" decoding="async">
+      <img class="drawer-avatar" src="/assets/avatar-192.png?v=18" width="60" height="60" alt="" decoding="async">
       <p class="drawer-name" id="menu-name">مصطفى أحمد موسى عبد الرحيم</p>
     </div>
   </div>
-  <section class="drawer-settings" id="drawer-settings" aria-labelledby="drawer-settings-title" hidden>
-    <h2 class="drawer-settings-title" id="drawer-settings-title">الإعدادات</h2>
-    <div class="drawer-settings-body" id="drawer-settings-body"></div>
-  </section>
   <nav class="drawer-links" aria-label="صفحات إضافية">
     <p class="drawer-links-title">صفحات</p>
     <a href="/prayer/">مواقيت الصلاة</a>
     <a href="/ayah/" class="is-current" aria-current="page">صورة آية</a>
     <a href="/wird/">الورد اليومي</a>
   </nav>
+  <section class="drawer-settings" id="drawer-settings" aria-labelledby="drawer-settings-title" hidden>
+    <h2 class="drawer-settings-title" id="drawer-settings-title">الإعدادات</h2>
+    <div class="drawer-settings-body" id="drawer-settings-body"></div>
+  </section>
   <p class="drawer-foot">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </aside>
 
-<script src="/assets/pwa.js?v=17" defer></script>
-<script src="/assets/app.js?v=17" defer></script>
-<script src="/assets/ayah.js?v=17" defer></script>
+<script src="/assets/pwa.js?v=18" defer></script>
+<script src="/assets/app.js?v=18" defer></script>
+<script src="/assets/ayah.js?v=18" defer></script>
 </body>
 </html>

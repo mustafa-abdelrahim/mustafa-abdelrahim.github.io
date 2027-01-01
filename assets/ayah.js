@@ -132,6 +132,12 @@
     });
   }
 
+  function shareTextFor(verse) {
+    return "﴿" + verse.text + "﴾\n\n" +
+      "سورة " + verse.surahName + " · الآية " + arNum(String(verse.ayah)) + "\n\n" +
+      "https://mustafa-abdelrahim.github.io/ayah/";
+  }
+
   function fileName(verse) {
     return "ayah-" + verse.surah + "-" + String(verse.ayah).replace(/[^\d٠-٩-]/g, "") + ".png";
   }
@@ -149,6 +155,8 @@
       var v = state.verses[state.index];
       if (!v) return;
       if (meta) meta.textContent = "سورة " + v.surahName + " · الآية " + arNum(String(v.ayah));
+      var box = $("#ayah-text");
+      if (box) box.value = shareTextFor(v);
       draw(canvas, v).then(function () { status.textContent = ""; });
     }
 
@@ -204,6 +212,50 @@
         paint();
       });
     });
+
+    $("#ayah-share-text").addEventListener("click", function () {
+      var v = state.verses[state.index];
+      if (!v) return;
+      var text = shareTextFor(v);
+      if (navigator.share) {
+        navigator.share({
+          title: "آية من القرآن الكريم",
+          text: text
+        }).then(function () {
+          status.textContent = "";
+        }).catch(function () {
+          copyText(text);
+        });
+      } else {
+        copyText(text);
+      }
+    });
+
+    function copyText(text) {
+      var done = function () {
+        status.textContent = "اتنسخ النص. الصقه في واتساب أو أي مكان.";
+      };
+      var fail = function () {
+        var box = $("#ayah-text");
+        if (box) { box.focus(); box.select(); }
+        status.textContent = "النص جاهز ومعلّم في الصندوق. اضغط نسخ من المتصفح.";
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          try {
+            var box = $("#ayah-text");
+            box.focus(); box.select();
+            if (document.execCommand("copy")) done(); else fail();
+          } catch (e) { fail(); }
+        });
+      } else {
+        try {
+          var box = $("#ayah-text");
+          box.focus(); box.select();
+          if (document.execCommand("copy")) done(); else fail();
+        } catch (e) { fail(); }
+      }
+    }
 
     $("#ayah-download").addEventListener("click", function () {
       canvas.toBlob(function (blob) {
