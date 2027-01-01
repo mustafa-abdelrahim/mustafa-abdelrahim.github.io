@@ -639,6 +639,7 @@ body.sheet-open{overflow:hidden}
 .mr-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .mr-list li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--ink)}
 .mr-list li .c{color:var(--muted);font-size:.84rem;white-space:nowrap}
+.mr-list li.empty,.archive-list li.empty{color:var(--muted);font-size:.84rem}
 .archive{margin-top:16px;border-top:1px solid var(--gold-line);padding-top:12px}
 .archive summary{cursor:pointer;font-size:.86rem;color:var(--green);list-style:none}
 .archive summary::-webkit-details-marker{display:none}

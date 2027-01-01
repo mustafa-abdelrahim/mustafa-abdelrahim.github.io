@@ -483,6 +483,10 @@
     return { cls: "claimed", text: "محجوز" + (s.name ? " · " + s.name : "") };
   }
 
+  function completedLine() {
+    return "ختمات مكتملة: " + ar((khatma.meta && khatma.meta.completed) || 0);
+  }
+
   function renderKhatma() {
     var grid = $("#juz-grid");
     var st = khatma.state;
@@ -493,7 +497,8 @@
 
     if (!khatma.ok) {
       grid.innerHTML = '<p class="loading" style="grid-column:1/-1">الختمة تحتاج اتصالًا بالإنترنت لعرض الحجوزات.</p>';
-      $("#khatma-stats").textContent = "لا توجد بيانات مشتركة الآن";
+      $("#khatma-stats").textContent = completedLine() + " · لا توجد بيانات مشتركة الآن";
+      renderExtras();
       $("#khatma-fill").style.width = "0%";
       return;
     }
@@ -525,7 +530,8 @@
     $("#khatma-fill").style.width = pct + "%";
     $("#khatma-bar").setAttribute("aria-valuenow", String(doneCount));
     $("#khatma-stats").textContent = "خلص " + ar(doneCount) + " من " + ar(TOTAL_JUZ) +
-      " · محجوز " + ar(claimedCount) + " · متبقٍ " + ar(TOTAL_JUZ - doneCount);
+      " · محجوز " + ar(claimedCount) + " · متبقٍ " + ar(TOTAL_JUZ - doneCount) +
+      " · " + completedLine();
     $("#khatma-updated").textContent = "آخر تحديث " + new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
 
     renderExtras();
@@ -549,9 +555,9 @@
 
     var box = $("#most-read");
     var list = $("#most-read-list");
+    box.hidden = false;
     list.innerHTML = "";
     if (rows.length) {
-      box.hidden = false;
       rows.forEach(function (e) {
         var li = document.createElement("li");
         var nm = document.createElement("span");
@@ -564,14 +570,17 @@
         list.appendChild(li);
       });
     } else {
-      box.hidden = true;
+      var e0 = document.createElement("li");
+      e0.className = "empty";
+      e0.textContent = "لسه محدش قرأ جزء";
+      list.appendChild(e0);
     }
 
     var arch = $("#khatma-archive");
     var alist = $("#archive-list");
+    arch.hidden = false;
     alist.innerHTML = "";
     if (meta.rounds.length) {
-      arch.hidden = false;
       meta.rounds.slice(0, 12).forEach(function (r) {
         var li = document.createElement("li");
         var d = new Date(r.at || Date.now());
@@ -583,7 +592,10 @@
         alist.appendChild(li);
       });
     } else {
-      arch.hidden = true;
+      var a0 = document.createElement("li");
+      a0.className = "empty";
+      a0.textContent = "لسه مفيش ختمة مكتملة";
+      alist.appendChild(a0);
     }
   }
 
