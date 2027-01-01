@@ -1501,19 +1501,29 @@
     setInterval(checkReminder, 60000);
   }
 
+  /* القسم الحالي يفضل ظاهر في شريط الأقسام، حتى بعد ما الخطوط تتحمّل */
+  function centerNav() {
+    var current = $(".nav a.is-current");
+    var navEl = $(".nav");
+    if (!current || !current.scrollIntoView) return;
+    try {
+      if (navEl) navEl.style.scrollBehavior = "auto";
+      current.scrollIntoView({ inline: "center", block: "nearest" });
+      if (navEl) navEl.style.scrollBehavior = "";
+    } catch (e) {}
+  }
+
   function init() {
     if (document.body.getAttribute("data-page") === "home") {
       var target = PAGE_BY_HASH[location.hash];
       if (target) { location.replace(target); return; }
     }
-    var current = $(".nav a.is-current");
-    var navEl = $(".nav");
-    if (current && current.scrollIntoView) {
-      try {
-        if (navEl) navEl.style.scrollBehavior = "auto";
-        current.scrollIntoView({ inline: "nearest", block: "nearest" });
-        if (navEl) navEl.style.scrollBehavior = "";
-      } catch (e) {}
+    centerNav();
+    if (window.addEventListener) {
+      window.addEventListener("load", centerNav);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(centerNav).catch(function () {});
+      }
     }
     initMenu();
     initSettings();
