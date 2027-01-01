@@ -1484,3 +1484,104 @@ body{line-height:1.9}
 }
 .drawer-rest-line{flex:1 1 auto;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line))}
 .drawer-rest-line:last-child{background:linear-gradient(90deg,var(--gold-line),transparent)}
+
+/* ---------- فهرس السور وصفحة المصحف في صفحة القرآن ---------- */
+.quran-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.index-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:6px 14px;
+  border:1px solid var(--gold-line);
+  border-radius:999px;
+  background:var(--card);
+  color:var(--green);
+  font:inherit;
+  font-size:.9rem;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.index-toggle:hover,.index-toggle:focus-visible{background:rgba(184,145,47,.13);border-color:var(--gold-soft)}
+.index-toggle[aria-expanded="true"]{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.surah-index{
+  border:1px solid var(--gold-line);
+  border-radius:16px;
+  background:var(--card);
+  padding:12px;
+  margin:0 0 16px;
+  box-shadow:0 1px 2px rgba(15,61,46,.04);
+}
+.surah-index[hidden]{display:none}
+.index-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.index-search{
+  flex:1 1 auto;
+  min-width:0;
+  font:inherit;
+  font-size:.9rem;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid var(--gold-line);
+  background:var(--cream);
+  color:var(--ink);
+}
+.index-search:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.index-count{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.index-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(102px,1fr));
+  gap:6px;
+  max-height:44vh;
+  overflow-y:auto;
+  padding:2px;
+  -webkit-overflow-scrolling:touch;
+}
+.surah-chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  justify-content:space-between;
+  min-height:40px;
+  padding:6px 9px;
+  border:1px solid var(--gold-line);
+  border-radius:10px;
+  background:var(--cream);
+  color:var(--ink);
+  font:inherit;
+  font-size:.88rem;
+  cursor:pointer;
+  text-align:right;
+  -webkit-tap-highlight-color:transparent;
+}
+.surah-chip[hidden]{display:none}
+.surah-chip:hover,.surah-chip:focus-visible{background:rgba(184,145,47,.12);border-color:var(--gold-soft)}
+.surah-chip:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.chip-n{color:var(--gold);font-size:.78rem;min-width:1.4em;text-align:center}
+.chip-name{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip-c{color:var(--muted);font-size:.72rem}
+.surah-chip.is-current{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.surah-chip.is-current .chip-n,.surah-chip.is-current .chip-c{color:var(--fill-ink);opacity:.85}
+.reader .mushaf{border:0;background:transparent;box-shadow:none;border-radius:0;padding:2px 0 6px}
+.mushaf-basmala{
+  margin:0 0 14px;
+  text-align:center;
+  font-family:var(--font-quran);
+  font-size:1.02em;
+  color:var(--gold);
+}
+.m-ayah{cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.m-ayah:hover{background:rgba(184,145,47,.1)}
+.m-ayah.is-active{background:rgba(184,145,47,.18)}
+.m-ayah:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] .index-toggle,html[data-theme="dark"] .surah-chip{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .surah-chip:hover,html[data-theme="dark"] .index-toggle:hover{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .surah-index{background:rgba(255,255,255,.03)}
+html[data-theme="dark"] .index-search{background:rgba(0,0,0,.25);color:var(--ink)}
+
+/* أدوات صفحة القرآن على الجوال: الزراير في سطر واحد، والفهرس عمودين */
+.quran-tools .tabs{margin:0;flex:1 1 220px}
+.quran-tools .tab{white-space:nowrap;text-align:center}
+@media (max-width:560px){
+  .index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quran-tools{gap:8px}
+}

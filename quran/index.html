@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القرآن الكريم — صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم</title>
-<meta name="description" content="سورتا يس والرحمن بالرسم العثماني، تُقرأ آية آية وتُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
+<meta name="description" content="القرآن الكريم كاملًا بالرسم العثماني، مع فهرس للسور، يُقرأ آية آية ويُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
 <link rel="canonical" href="https://mustafa-abdelrahim.github.io/quran/">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم">
 <meta property="og:title" content="القرآن الكريم — صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم">
-<meta property="og:description" content="سورتا يس والرحمن بالرسم العثماني، تُقرأ آية آية وتُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
+<meta property="og:description" content="القرآن الكريم كاملًا بالرسم العثماني، مع فهرس للسور، يُقرأ آية آية ويُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
 <meta property="og:url" content="https://mustafa-abdelrahim.github.io/quran/">
 <meta property="og:image" content="https://mustafa-abdelrahim.github.io/assets/og.png">
 <meta property="og:image:secure_url" content="https://mustafa-abdelrahim.github.io/assets/og.png">
@@ -33,12 +33,12 @@
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="القرآن الكريم — صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم">
-<meta name="twitter:description" content="سورتا يس والرحمن بالرسم العثماني، تُقرأ آية آية وتُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
+<meta name="twitter:description" content="القرآن الكريم كاملًا بالرسم العثماني، مع فهرس للسور، يُقرأ آية آية ويُسمع بصوت مشاري العفاسي، صدقة على روح مصطفى عبد الرحيم.">
 <meta name="twitter:image" content="https://mustafa-abdelrahim.github.io/assets/og.png">
 <link rel="preload" href="/assets/fonts/AmiriQuran-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=24">
+<link rel="stylesheet" href="/assets/style.css?v=25">
 <script>try{var d=document.documentElement,t=localStorage.getItem('sadaqah-theme'),f=localStorage.getItem('sadaqah-fs');if(t==='dark')d.setAttribute('data-theme','dark');if(f==='s'||f==='l')d.setAttribute('data-fs',f);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -128,11 +128,25 @@
 <main>
 <section class="section" id="quran" aria-labelledby="quran-title">
     <h2 class="section-title" id="quran-title"><span>القرآن الكريم</span></h2>
-    <p class="section-lead">سورتان تُقرآن له. اضغط على أي آية لتسمعها وحدها، أو شغّل السورة كاملة.</p>
+    <p class="section-lead">القرآن كاملًا، ١١٤ سورة بالرسم العثماني. اضغط على أي آية لتسمعها وحدها، أو شغّل السورة كاملة.</p>
 
-    <div class="tabs" role="tablist" aria-label="اختيار السورة">
-      <button class="tab is-active" role="tab" aria-selected="true" data-surah="36">سورة يس</button>
-      <button class="tab" role="tab" aria-selected="false" data-surah="55">سورة الرحمن</button>
+    <div class="quran-tools">
+      <div class="tabs" role="group" aria-label="سورتان للبداية">
+        <button class="tab is-active" type="button" data-surah="36">سورة يس</button>
+        <button class="tab" type="button" data-surah="55">سورة الرحمن</button>
+      </div>
+      <button class="index-toggle" id="index-toggle" type="button" aria-expanded="false" aria-controls="surah-index">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>فهرس السور</span>
+      </button>
+    </div>
+
+    <div class="surah-index" id="surah-index" hidden>
+      <div class="index-head">
+        <input class="index-search" id="index-search" type="search" placeholder="ابحث باسم السورة" aria-label="ابحث باسم السورة" autocomplete="off">
+        <span class="index-count" id="index-count">١١٤ سورة</span>
+      </div>
+      <div class="index-grid" id="index-grid"></div>
     </div>
 
     <div class="card reader">
@@ -146,8 +160,6 @@
           <span id="play-all-label">تشغيل السورة</span>
         </button>
       </div>
-
-      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
       <div id="ayahs" class="ayahs" aria-live="polite">
         <p class="loading">جارٍ تحميل السورة…</p>
@@ -200,7 +212,7 @@
       </svg>
     </div>
     <div class="drawer-id-row">
-      <img class="drawer-avatar" src="/assets/avatar-192.png?v=24" width="60" height="60" alt="" decoding="async">
+      <img class="drawer-avatar" src="/assets/avatar-192.png?v=25" width="60" height="60" alt="" decoding="async">
       <p class="drawer-name" id="menu-name">مصطفى أحمد موسى عبد الرحيم</p>
     </div>
   </div>
@@ -224,7 +236,7 @@
   <p class="drawer-foot">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </aside>
 
-<script src="/assets/pwa.js?v=24" defer></script>
-<script src="/assets/app.js?v=24" defer></script>
+<script src="/assets/pwa.js?v=25" defer></script>
+<script src="/assets/app.js?v=25" defer></script>
 </body>
 </html>
