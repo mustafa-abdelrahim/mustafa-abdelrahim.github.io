@@ -1623,3 +1623,8 @@ html[data-theme="dark"] .series{background:rgba(255,255,255,.03);box-shadow:none
 html[data-theme="dark"] .lesson{border-bottom-color:rgba(255,255,255,.07)}
 html[data-theme="dark"] .series-btn:hover,html[data-theme="dark"] .lesson-btn:hover{background:rgba(255,255,255,.05)}
 html[data-theme="dark"] .lesson-audio audio{color-scheme:dark}
+
+/* ---------- الإعدادات في الصفحة الرئيسية ---------- */
+.section-settings{padding-top:clamp(26px,6vw,38px)}
+.settings-card{padding:clamp(16px,4.5vw,22px)}
+.settings-body{display:flex;flex-direction:column;gap:8px;margin-top:4px}

@@ -1529,121 +1529,128 @@
     systemNotify();
   }
 
+  var SETTINGS_HTML =
+    '<div class="set-row">' +
+      '<span class="set-label">الوضع الليلي</span>' +
+      '<button class="set-switch set-theme" type="button" role="switch" aria-checked="false" aria-label="الوضع الليلي"><span class="set-knob"></span></button>' +
+    '</div>' +
+    '<div class="set-row">' +
+      '<span class="set-label">حجم الخط</span>' +
+      '<div class="set-seg" role="group" aria-label="حجم الخط">' +
+        '<button type="button" data-fs="s" aria-pressed="false">صغير</button>' +
+        '<button type="button" data-fs="m" aria-pressed="true">عادي</button>' +
+        '<button type="button" data-fs="l" aria-pressed="false">كبير</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="set-row">' +
+      '<span class="set-label">تنبيه الأذكار يوميًا</span>' +
+      '<button class="set-switch set-rem" type="button" role="switch" aria-checked="false" aria-label="تنبيه الأذكار يوميًا"><span class="set-knob"></span></button>' +
+    '</div>' +
+    '<div class="set-row set-row-time set-rem-time-row" hidden>' +
+      '<span class="set-label">وقت التنبيه</span>' +
+      '<select class="set-time set-rem-time" aria-label="وقت التنبيه"></select>' +
+    '</div>' +
+    '<p class="set-note set-rem-note" hidden></p>';
+
+  /* الإعدادات بتتبني في أي مكان فيه data-settings: الدرج، والصفحة الرئيسية */
   function initSettings() {
-    var body = document.getElementById("drawer-settings-body");
-    var section = document.getElementById("drawer-settings");
-    if (!body) return;
+    var bodies = Array.prototype.slice.call(document.querySelectorAll("[data-settings]"));
+    if (!bodies.length) return;
+    var drawerSection = document.getElementById("drawer-settings");
+    if (drawerSection) drawerSection.hidden = false;
 
-    body.innerHTML =
-      '<div class="set-row">' +
-        '<span class="set-label" id="set-theme-label">الوضع الليلي</span>' +
-        '<button class="set-switch" id="set-theme" type="button" role="switch" aria-checked="false" aria-labelledby="set-theme-label"><span class="set-knob"></span></button>' +
-      '</div>' +
-      '<div class="set-row">' +
-        '<span class="set-label" id="set-fs-label">حجم الخط</span>' +
-        '<div class="set-seg" role="group" aria-labelledby="set-fs-label">' +
-          '<button type="button" data-fs="s" aria-pressed="false">صغير</button>' +
-          '<button type="button" data-fs="m" aria-pressed="true">عادي</button>' +
-          '<button type="button" data-fs="l" aria-pressed="false">كبير</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="set-row">' +
-        '<span class="set-label" id="set-rem-label">تنبيه الأذكار يوميًا</span>' +
-        '<button class="set-switch" id="set-rem" type="button" role="switch" aria-checked="false" aria-labelledby="set-rem-label"><span class="set-knob"></span></button>' +
-      '</div>' +
-      '<div class="set-row set-row-time" id="set-rem-time-row" hidden>' +
-        '<label class="set-label" for="set-rem-time">وقت التنبيه</label>' +
-        '<select class="set-time" id="set-rem-time"></select>' +
-      '</div>' +
-      '<p class="set-note" id="set-rem-note" hidden></p>';
+    var parts = [];
 
-    section.hidden = false;
-
-    var themeBtn = document.getElementById("set-theme");
-    var fsWrap = body.querySelector(".set-seg");
-    var remBtn = document.getElementById("set-rem");
-    var timeRow = document.getElementById("set-rem-time-row");
-    var timeSel = document.getElementById("set-rem-time");
-    var note = document.getElementById("set-rem-note");
-
-    REM_HOURS.forEach(function (h) {
-      var o = document.createElement("option");
-      o.value = String(h[0]);
-      o.textContent = h[1];
-      timeSel.appendChild(o);
-    });
-
-    function paintTheme() { themeBtn.setAttribute("aria-checked", storeGet(K_THEME, "light") === "dark" ? "true" : "false"); }
-    function paintFs() {
-      var cur = storeGet(K_FS, "m");
-      Array.prototype.forEach.call(fsWrap.querySelectorAll("button"), function (b) {
-        b.setAttribute("aria-pressed", b.getAttribute("data-fs") === cur ? "true" : "false");
-      });
+    function paintAll() {
+      parts.forEach(function (p) { p.theme(); p.fs(); p.reminder(); });
     }
-    function paintReminder() {
-      var st = reminderState();
-      remBtn.setAttribute("aria-checked", st.on ? "true" : "false");
-      timeRow.hidden = !st.on;
-      if (st.on) {
-        var hour = +st.hour;
-        timeSel.value = String(REM_HOURS.some(function (h) { return h[0] === hour; }) ? hour : 18);
-        if ("Notification" in window && Notification.permission === "denied") {
-          note.textContent = "الإشعارات مقفولة من المتصفح. هنبّهك جوه الموقع أول ما تفتحه بعد الوقت اللي اخترته.";
+
+    bodies.forEach(function (body) {
+      body.innerHTML = SETTINGS_HTML;
+      var themeBtn = body.querySelector(".set-theme");
+      var fsWrap = body.querySelector(".set-seg");
+      var remBtn = body.querySelector(".set-rem");
+      var timeRow = body.querySelector(".set-rem-time-row");
+      var timeSel = body.querySelector(".set-rem-time");
+      var note = body.querySelector(".set-rem-note");
+
+      REM_HOURS.forEach(function (h) {
+        var o = document.createElement("option");
+        o.value = String(h[0]);
+        o.textContent = h[1];
+        timeSel.appendChild(o);
+      });
+
+      function paintTheme() { themeBtn.setAttribute("aria-checked", storeGet(K_THEME, "light") === "dark" ? "true" : "false"); }
+      function paintFs() {
+        var cur = storeGet(K_FS, "m");
+        Array.prototype.forEach.call(fsWrap.querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-fs") === cur ? "true" : "false");
+        });
+      }
+      function paintReminder() {
+        var st = reminderState();
+        remBtn.setAttribute("aria-checked", st.on ? "true" : "false");
+        timeRow.hidden = !st.on;
+        if (st.on) {
+          var hour = +st.hour;
+          timeSel.value = String(REM_HOURS.some(function (h) { return h[0] === hour; }) ? hour : 18);
+          if ("Notification" in window && Notification.permission === "denied") {
+            note.textContent = "الإشعارات مقفولة من المتصفح. هنبّهك جوه الموقع أول ما تفتحه بعد الوقت اللي اخترته.";
+          } else {
+            note.textContent = "التنبيه يوصلك والتطبيق مفتوح أو مثبّت على شاشتك. مفيش سيرفر ولا تتبّع.";
+          }
           note.hidden = false;
         } else {
-          note.textContent = "التنبيه يوصلك والتطبيق مفتوح أو مثبّت على شاشتك. مفيش سيرفر ولا تتبّع.";
-          note.hidden = false;
+          note.hidden = true;
         }
-      } else {
-        note.hidden = true;
       }
-    }
 
-    themeBtn.addEventListener("click", function () {
-      var dark = storeGet(K_THEME, "light") !== "dark";
-      storeSet(K_THEME, dark ? "dark" : "light");
-      applyTheme(dark);
-      paintTheme();
-    });
+      themeBtn.addEventListener("click", function () {
+        var dark = storeGet(K_THEME, "light") !== "dark";
+        storeSet(K_THEME, dark ? "dark" : "light");
+        applyTheme(dark);
+        paintAll();
+      });
 
-    fsWrap.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("button[data-fs]") : null;
-      if (!b) return;
-      var size = b.getAttribute("data-fs");
-      storeSet(K_FS, size);
-      applyFs(size);
-      paintFs();
-    });
+      fsWrap.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("button[data-fs]") : null;
+        if (!b) return;
+        var size = b.getAttribute("data-fs");
+        storeSet(K_FS, size);
+        applyFs(size);
+        paintAll();
+      });
 
-    remBtn.addEventListener("click", function () {
-      var st = reminderState();
-      if (st.on) {
-        st.on = false;
+      remBtn.addEventListener("click", function () {
+        var st = reminderState();
+        if (st.on) {
+          st.on = false;
+          saveReminder(st);
+          paintAll();
+          return;
+        }
+        st.on = true;
+        st.hour = +timeSel.value || 18;
         saveReminder(st);
-        paintReminder();
-        return;
-      }
-      st.on = true;
-      st.hour = +timeSel.value || 18;
-      saveReminder(st);
-      paintReminder();
-      tryPeriodic();
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().then(function () { paintReminder(); }).catch(function () { paintReminder(); });
-      }
+        paintAll();
+        tryPeriodic();
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().then(function () { paintAll(); }).catch(function () { paintAll(); });
+        }
+      });
+
+      timeSel.addEventListener("change", function () {
+        var st = reminderState();
+        if (!st.on) return;
+        st.hour = +timeSel.value || 18;
+        saveReminder(st);
+      });
+
+      parts.push({ theme: paintTheme, fs: paintFs, reminder: paintReminder });
     });
 
-    timeSel.addEventListener("change", function () {
-      var st = reminderState();
-      if (!st.on) return;
-      st.hour = +timeSel.value || 18;
-      saveReminder(st);
-    });
-
-    paintTheme();
-    paintFs();
-    paintReminder();
-
+    paintAll();
     checkReminder();
     setInterval(checkReminder, 60000);
   }
