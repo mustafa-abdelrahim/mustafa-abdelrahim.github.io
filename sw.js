@@ -2,13 +2,13 @@
    Pages are network-first, so a new deploy always wins and no visitor is
    ever locked to an old version. Pages are precached so an installed app
    can open any section offline. */
-var CACHE = 'sadaqah-v2';
+var CACHE = 'sadaqah-v3';
 
 var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/'];
 var ASSETS = [
-  '/assets/style.css?v=10',
-  '/assets/app.js?v=10',
-  '/assets/pwa.js?v=10',
+  '/assets/style.css?v=11',
+  '/assets/app.js?v=11',
+  '/assets/pwa.js?v=11',
   '/assets/fonts.css',
   '/manifest.json',
   '/assets/icons/icon-192.png'

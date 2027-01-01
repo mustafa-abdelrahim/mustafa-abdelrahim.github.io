@@ -1231,6 +1231,61 @@
     "#share": "/share/"
   };
 
+  /* ------------------------------------------------------------------ *
+   *  قائمة ☰
+   * ------------------------------------------------------------------ */
+  function initMenu() {
+    var btn = $("#menu-btn"), panel = $("#menu-panel"), scrim = $("#menu-scrim"), closeBtn = $("#menu-close");
+    if (!btn || !panel || !scrim) return;
+    var isOpen = false, lastFocus = null, hideTimer = null;
+
+    function focusables() {
+      return Array.prototype.slice.call(panel.querySelectorAll("a[href],button:not([disabled])"))
+        .filter(function (el) { return el.offsetParent !== null; });
+    }
+    function setOpen(state) {
+      if (state === isOpen) return;
+      isOpen = state;
+      btn.setAttribute("aria-expanded", state ? "true" : "false");
+      document.body.classList.toggle("menu-open", state);
+      if (state) {
+        clearTimeout(hideTimer);
+        lastFocus = document.activeElement;
+        panel.hidden = false;
+        scrim.hidden = false;
+        void panel.offsetWidth;
+        panel.classList.add("is-open");
+        scrim.classList.add("is-open");
+        try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+      } else {
+        panel.classList.remove("is-open");
+        scrim.classList.remove("is-open");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { panel.hidden = true; scrim.hidden = true; }, 260);
+        if (lastFocus && lastFocus.focus) {
+          try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+        } else { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
+
+    btn.addEventListener("click", function () { setOpen(true); });
+    closeBtn.addEventListener("click", function () { setOpen(false); });
+    scrim.addEventListener("click", function () { setOpen(false); });
+    $$(".drawer-nav a").forEach(function (a) {
+      a.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen) return;
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== "Tab") return;
+      var f = focusables();
+      if (!f.length) { e.preventDefault(); panel.focus(); return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   function init() {
     if (document.body.getAttribute("data-page") === "home") {
       var target = PAGE_BY_HASH[location.hash];
@@ -1245,6 +1300,7 @@
         if (navEl) navEl.style.scrollBehavior = "";
       } catch (e) {}
     }
+    initMenu();
     renderHourlyDua();
     renderDuas();
     initQuran();
