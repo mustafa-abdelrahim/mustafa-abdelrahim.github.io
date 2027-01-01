@@ -95,7 +95,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (!audio.parentNode) document.body.appendChild(audio);
   });
-  var playing = { surah: null, n: 0, sequential: false };
+  var playing = { surah: null, n: 0, full: false };
 
   function pad3(n) { return ("00" + n).slice(-3); }
 
@@ -125,10 +125,62 @@
       .then(function (d) { surahCache[n] = d; return d; });
   }
 
+  /* القُرّاء: التلاوة الكاملة بتيجي من ملف السورة الواحد (متصل من غير سكتات بين الآيات)،
+     وسماع آية واحدة من ملف الآية لو القارئ متاح له. */
+  var reciters = null;
+  var reciter = null;
+  var K_RECITER = "sadaqah-reciter";
+
+  function loadReciters() {
+    return fetch("/data/reciters.json")
+      .then(function (r) { if (!r.ok) throw new Error("reciters " + r.status); return r.json(); })
+      .then(function (d) {
+        reciters = d.reciters || [];
+        var saved = null;
+        try { saved = localStorage.getItem(K_RECITER); } catch (e) {}
+        reciter = reciters.filter(function (x) { return x.id === saved; })[0] || reciters[0] || null;
+        renderReciterSelect();
+        return reciters;
+      })
+      .catch(function () { return []; });
+  }
+
+  function renderReciterSelect() {
+    var sel = $("#reciter");
+    if (!sel || !reciters || !reciters.length) return;
+    sel.innerHTML = "";
+    [["مرتل", "تلاوات مرتّلة"], ["مجود", "تلاوات مجوّدة"]].forEach(function (pair) {
+      var list = reciters.filter(function (r) { return r.type === pair[0]; });
+      if (!list.length) return;
+      var og = document.createElement("optgroup");
+      og.label = pair[1];
+      list.forEach(function (r) {
+        var o = document.createElement("option");
+        o.value = r.id;
+        o.textContent = r.name;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    if (reciter) sel.value = reciter.id;
+    updateReaderFoot();
+  }
+
+  function updateReaderFoot() {
+    var f = $("#reader-foot");
+    if (f && reciter) f.textContent = "التلاوة: " + reciter.name + " · النص: مصحف المدينة (الرسم العثماني)";
+  }
+
+  function surahAudioUrl(n) {
+    if (!reciter) return "";
+    return reciter.surah + pad3(n) + ".mp3";
+  }
+
   function audioUrl(surah, n) {
     var s = surahMeta[surah];
     if (!s) return "";
-    return "https://cdn.islamic.network/quran/audio/128/ar.alafasy/" + (s.start + n - 1) + ".mp3";
+    var ed = (reciter && reciter.ayah) || "ar.alafasy";
+    return "https://cdn.islamic.network/quran/audio/128/" + ed + "/" + (s.start + n - 1) + ".mp3";
   }
 
   function normSurahName(v) {
@@ -272,33 +324,38 @@
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
-    playing = { surah: null, n: 0, sequential: false };
+    playing = { surah: null, n: 0, full: false };
     clearHighlight();
     setPlayAllState(false);
   }
 
-  function playAyah(surah, n, sequential) {
+  function playAyah(surah, n) {
     var s = surahCache[surah];
     if (!s) return;
     var ayah = s.ayat[n - 1];
     var url = audioUrl(surah, n);
     if (!ayah || !url) return;
-    playing = { surah: surah, n: n, sequential: !!sequential };
+    playing = { surah: surah, n: n, full: false };
     audio.src = url;
     var p = audio.play();
     if (p && p.catch) p.catch(function () { setPlayAllState(false); });
     highlight(n);
-    setPlayAllState(!!sequential);
+    setPlayAllState(false);
+  }
+
+  /* السورة كلها من ملف واحد: الصوت متصل من غير سكتة بين الآيات */
+  function playSurah() {
+    var url = surahAudioUrl(currentSurah);
+    if (!url) return;
+    playing = { surah: currentSurah, n: 0, full: true };
+    clearHighlight();
+    audio.src = url;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setPlayAllState(false); playing.full = false; });
+    setPlayAllState(true);
   }
 
   audio.addEventListener("ended", function () {
-    if (playing.sequential && playing.surah) {
-      var s = surahCache[playing.surah];
-      if (s && playing.n < s.ayat.length) {
-        playAyah(playing.surah, playing.n + 1, true);
-        return;
-      }
-    }
     stopAudio();
   });
 
@@ -308,6 +365,7 @@
 
   function initQuran() {
     if (!$("#ayahs")) return;
+    loadReciters();
 
     $$(".tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
@@ -357,7 +415,7 @@
         stopAudio();
         return;
       }
-      playAyah(currentSurah, n, false);
+      playAyah(currentSurah, n);
     });
 
     $("#ayahs").addEventListener("keydown", function (e) {
@@ -365,20 +423,29 @@
       var el = e.target.closest(".m-ayah");
       if (!el) return;
       e.preventDefault();
-      playAyah(currentSurah, +el.dataset.n, false);
+      playAyah(currentSurah, +el.dataset.n);
     });
 
     $("#play-all").addEventListener("click", function () {
-      if (playing.sequential && !audio.paused) {
+      if (playing.full && !audio.paused) {
         stopAudio();
         return;
       }
-      if (playing.surah === currentSurah && playing.n && !audio.paused) {
-        playAyah(currentSurah, playing.n, true);
-        return;
-      }
-      playAyah(currentSurah, 1, true);
+      playSurah();
     });
+
+    var sel = $("#reciter");
+    if (sel) {
+      sel.addEventListener("change", function () {
+        var id = sel.value;
+        reciter = reciters.filter(function (r) { return r.id === id; })[0] || reciter;
+        try { localStorage.setItem(K_RECITER, id); } catch (e) {}
+        updateReaderFoot();
+        var wasPlaying = playing.full && !audio.paused;
+        stopAudio();
+        if (wasPlaying) playSurah();
+      });
+    }
 
     var section = $("#quran");
     if ("IntersectionObserver" in window) {

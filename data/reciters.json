@@ -1,0 +1,17 @@
+{"reciters":[
+{"id":"alafasy","name":"مشاري العفاسي","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/","ayah":"ar.alafasy"},
+{"id":"sudais","name":"عبد الرحمن السديس","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/","ayah":""},
+{"id":"shuraim","name":"سعود الشريم","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/saud-shuraim/r1/","ayah":""},
+{"id":"muaiqly","name":"ماهر المعيقلي","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/maher-muaiqly/r1/","ayah":"ar.mahermuaiqly"},
+{"id":"dosari","name":"ياسر الدوسري","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/yasser-dosari/r1/","ayah":""},
+{"id":"ayyoub","name":"محمد أيوب","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/","ayah":"ar.muhammadayyoub"},
+{"id":"husary","name":"محمود خليل الحصري","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/","ayah":"ar.husary"},
+{"id":"minshawi","name":"محمد صديق المنشاوي","type":"مرتل","surah":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/","ayah":"ar.minshawi"},
+{"id":"basit-muj","name":"عبد الباسط عبد الصمد (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/","ayah":""},
+{"id":"minshawi-muj","name":"محمد صديق المنشاوي (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/","ayah":""},
+{"id":"husary-muj","name":"محمود خليل الحصري (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/mahmoud-husary/r2/","ayah":"ar.husarymujawwad"},
+{"id":"ismail-muj","name":"مصطفى إسماعيل (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/mustafa-ismail/r2/","ayah":""},
+{"id":"banna-muj","name":"محمود علي البنا (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/mahmoud-banna/r2/","ayah":""},
+{"id":"tablawi-muj","name":"محمد الطبلاوي (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/","ayah":""},
+{"id":"muaiqly-muj","name":"ماهر المعيقلي (مجوّد)","type":"مجود","surah":"https://cdn.mp3quran.net/audio/maher-muaiqly/r3/","ayah":""}
+]}
