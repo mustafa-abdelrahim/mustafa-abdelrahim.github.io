@@ -33,7 +33,7 @@
   }
 
   function showCount(v) {
-    if (!countEl || !v) return;
+    if (!countEl || !v || Number(v) === 0) return;
     countEl.textContent = "قرأها " + num(v) + " مرة";
     countEl.hidden = false;
   }
