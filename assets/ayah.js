@@ -135,7 +135,7 @@
   function shareTextFor(verse) {
     return "﴿" + verse.text + "﴾\n\n" +
       "سورة " + verse.surahName + " · الآية " + arNum(String(verse.ayah)) + "\n\n" +
-      "https://mustafa-abdelrahim.github.io/ayah/";
+      "https://mustafa-abdelrahim.github.io/ayah/\u200E";
   }
 
   function fileName(verse) {

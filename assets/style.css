@@ -785,16 +785,17 @@ body.sheet-open{overflow:hidden}
   backdrop-filter:saturate(140%) blur(10px);
   border-bottom:1px solid var(--gold-line);
 }
+.topbar-actions{display:flex;align-items:center;gap:2px}
 .topbar-btn{
   width:40px;height:40px;
   display:grid;place-items:center;
   border:0;background:none;color:var(--green);
-  border-radius:12px;cursor:pointer;
+  border-radius:12px;cursor:pointer;text-decoration:none;
   -webkit-tap-highlight-color:transparent;
 }
 .topbar-btn:active{background:rgba(184,145,47,.14)}
 .topbar-btn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.topbar-mark{color:var(--gold);display:grid;place-items:center;opacity:.85}
+.topbar-mark{color:var(--gold);display:grid;place-items:center;opacity:.85;position:absolute;left:50%;transform:translateX(-50%)}
 .topbar-spacer{width:40px;height:40px}
 
 .nav{top:var(--bar-h)}
@@ -1234,3 +1235,19 @@ html[data-fs="l"]{font-size:112.5%}
 html[data-theme="dark"] .prayer-next{background:rgba(216,178,94,.1)}
 html[data-theme="dark"] .prayer-row.is-next{background:rgba(216,178,94,.14)}
 html[data-theme="dark"] .ayah-preview{background:#0c1310}
+
+/* ---------- المناسبات الإسلامية ---------- */
+.occ-card{margin-bottom:14px}
+.occ-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.occ-name{margin:0;font-size:1.04rem;font-weight:600;color:var(--green);line-height:1.6}
+.occ-when{
+  flex:none;font-size:.72rem;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:999px;
+  padding:1px 9px;white-space:nowrap;line-height:1.9;
+}
+.occ-when.is-now{background:rgba(184,145,47,.13)}
+.occ-dates{margin:7px 0 0;font-size:.82rem;color:var(--muted);line-height:1.9}
+.occ-sep{margin:0 6px;color:var(--gold-soft)}
+.occ-virtue{margin:10px 0 0;font-size:.97rem;line-height:2;color:var(--ink)}
+.occ-src{margin:8px 0 0;font-size:.76rem;color:var(--muted);line-height:1.9}
+.occ-src a{color:var(--green-2);text-decoration:none;border-bottom:1px solid var(--gold-line)}
