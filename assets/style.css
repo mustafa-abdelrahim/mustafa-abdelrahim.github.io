@@ -855,24 +855,26 @@ body.sheet-open{overflow:hidden}
   font-size:1.3rem;
   line-height:1.6;
   color:var(--green);
-  margin:8px 0 2px;
+  margin:0;
 }
 .drawer-sub{margin:0;color:var(--gold);font-size:.92rem}
 
-.drawer-nav{display:flex;flex-direction:column}
-.drawer-nav a{
-  display:block;
-  padding:10px 12px;
-  border-radius:12px;
-  color:var(--ink);
-  text-decoration:none;
-  font-size:1.02rem;
-  -webkit-tap-highlight-color:transparent;
+.drawer-id-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
 }
-.drawer-nav a+a{border-top:1px solid rgba(184,145,47,.12)}
-.drawer-nav a:active{background:rgba(184,145,47,.12)}
-.drawer-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.drawer-nav a.is-current{background:rgba(184,145,47,.16);color:var(--green);font-weight:700}
+.drawer-avatar{
+  width:44px;height:44px;
+  flex:0 0 auto;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 35%;
+  border:1px solid var(--gold-line);
+  background:var(--gold-line);
+}
 
 .drawer-settings{
   padding-top:12px;
