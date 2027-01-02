@@ -2368,6 +2368,7 @@ html[data-theme="dark"] .pager-btn:hover:not(:disabled){background:rgba(255,255,
 /* خط العناوين والأزرار الرئيسية — أقرب بديل مجاني لخط ثمانية */
 h1,h2,h3,h4,h5,h6,.section-title,.eyebrow,.card-title,.story-title,.lesson-title,
 button,.tab,.pager-btn,.play-all,.sheet-action,.drawer-name,.install-go,.index-toggle,
-.story-t,.lesson-name,.story summary,.card h3,.card h2,.dua-card h3{
+.story-t,.lesson-name,.story summary,.card h3,.card h2,.dua-card h3,
+.nav a,.section-title,h3.sec,.sec-title,.index-title,.drawer-links-title,.drawer-settings-title{
   font-family:var(--font-head);
 }
