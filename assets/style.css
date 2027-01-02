@@ -17,6 +17,7 @@
   --bar:rgba(250,247,240,.94);
   --scrim:rgba(15,61,46,.34);
   --font-ui:"Tajawal","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-head:"IBM Plex Sans Arabic","Tajawal","Segoe UI",system-ui,sans-serif;
   --font-quran:"Amiri","Amiri Quran","Traditional Arabic",serif;
 }
 
@@ -2363,3 +2364,10 @@ body[data-page="quran"] .reciter-select{border-radius:999px}
 html[data-theme="dark"] .pager-btn{background:rgba(255,255,255,.05);color:var(--ink)}
 html[data-theme="dark"] .pager-btn:hover:not(:disabled){background:rgba(255,255,255,.09)}
 #juz-sheet .pager{margin:0;padding:8px 18px 6px;flex:0 0 auto;max-width:720px;width:100%;margin:0 auto}
+
+/* خط العناوين والأزرار الرئيسية — أقرب بديل مجاني لخط ثمانية */
+h1,h2,h3,h4,h5,h6,.section-title,.eyebrow,.card-title,.story-title,.lesson-title,
+button,.tab,.pager-btn,.play-all,.sheet-action,.drawer-name,.install-go,.index-toggle,
+.story-t,.lesson-name,.story summary,.card h3,.card h2,.dua-card h3{
+  font-family:var(--font-head);
+}
