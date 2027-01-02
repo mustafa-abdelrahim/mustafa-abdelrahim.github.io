@@ -2373,7 +2373,12 @@ button,.tab,.pager-btn,.play-all,.sheet-action,.drawer-name,.install-go,.index-t
   font-family:var(--font-head);
 }
 
-/* النص القرآني والحديثي والدعائي بس هو اللي بيفضل بخط أميري */
-.dua-text,.bismillah,.ayah,.dua-item .text,.dhikr,.dhikr-text,.hadith .h-text,.mushaf,.m-end,
-.wird-text.quran,.mushaf-basmala,.fatiha-card .fatiha-text,.drawer-deen-ayah,.hero-deen-ayah,
-.maarif-text,.opening-dua{font-family:"Amiri","Amiri Quran","Traditional Arabic",serif}
+/* النص القرآني والحديثي والدعائي والذكري بس هو اللي بيفضل بخط أميري */
+.ayah,.bismillah,.mushaf,.mushaf-basmala,.m-end,.hadith .h-text,.dua-text,.dua-item .text,
+.dhikr,.dhikr-text,.fatiha-text,.wird-text.quran,.drawer-deen-ayah,.hero-deen-ayah
+{font-family:"Amiri","Amiri Quran","Traditional Arabic",serif}
+
+/* المصدر والعدّاد والوقت اللي جوه كارت الذكر بخط الواجهة */
+.dhikr .dhikr-foot,.dhikr .dhikr-foot *,.dhikr .dhikr-times,.dhikr .dhikr-times *,
+.dhikr .dhikr-src,.dhikr .dhikr-src *,.dhikr .dhikr-tap,.dhikr .dhikr-tap *,
+.dhikr .c-sep,.dhikr .c-total,.dhikr .tick{font-family:var(--font-ui)}
