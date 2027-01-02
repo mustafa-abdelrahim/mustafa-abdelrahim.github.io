@@ -4,7 +4,7 @@
    every page, every surah, every juz, every data file, the fonts and the
    styles, so the whole text of the site opens with no connection after one
    visit. NOTE: the ?v= numbers below must match the ones in the HTML. */
-var CACHE = 'sadaqah-v98';
+var CACHE = 'sadaqah-v99';
 
 var PAGES = [
   '/', '/adhkar/', '/duas/', '/duas/audio/', '/fatiha/', '/hadith/', '/khatma/', '/khawatir/',
@@ -13,10 +13,10 @@ var PAGES = [
 ];
 
 var ASSETS = [
-  '/assets/app.js?v=98', '/assets/suggest.js?v=98', '/assets/duas-audio.js?v=98', '/assets/fatiha.js?v=98',
-  '/assets/khawatir.js?v=98', '/assets/lessons.js?v=98', '/assets/occasions.js?v=98',
-  '/assets/prayer.js?v=98', '/assets/pwa.js?v=98', '/assets/stories.js?v=98',
-  '/assets/style.css?v=98', '/assets/wird.js?v=98', '/assets/search.js?v=98',
+  '/assets/app.js?v=99', '/assets/suggest.js?v=99', '/assets/duas-audio.js?v=99', '/assets/fatiha.js?v=99',
+  '/assets/khawatir.js?v=99', '/assets/lessons.js?v=99', '/assets/occasions.js?v=99',
+  '/assets/prayer.js?v=99', '/assets/pwa.js?v=99', '/assets/stories.js?v=99',
+  '/assets/style.css?v=99', '/assets/wird.js?v=99', '/assets/search.js?v=99',
   '/assets/fonts.css', '/assets/fonts/IBMPlexSansArabic-400-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-500-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-600-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-700-arabic.woff2', '/manifest.json',
   '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
   '/assets/icons/apple-touch-icon.png', '/assets/icons/maskable-512.png'
@@ -107,6 +107,7 @@ self.addEventListener('fetch', function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/app/') === 0) return; /* ملف التطبيق: من الشبكة على طول، مش للكاش */
 
   if (req.mode === 'navigate') {
     event.respondWith((async function () {

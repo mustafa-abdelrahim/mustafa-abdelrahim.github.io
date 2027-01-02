@@ -2444,3 +2444,11 @@ body.menu-open .topbar-suggest{visibility:hidden}
 .sg-foot .sg-send:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
 .sg-foot .sg-send:disabled{background:var(--gold);opacity:.55}
 .sg-status{margin:8px 4px 0;min-height:1.1em;font-size:.78rem;color:var(--gold);text-align:center}
+
+/* سطر تثبيت التطبيق في الدرج */
+.drawer-links a.drawer-install{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-weight:600;color:var(--green);
+}
+.drawer-links a.drawer-install svg{flex:0 0 auto}
+.drawer-links a.drawer-install[hidden]{display:none}

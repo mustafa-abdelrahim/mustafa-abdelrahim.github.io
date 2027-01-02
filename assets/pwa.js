@@ -93,3 +93,12 @@
     }
   }
 })();
+
+/* سطر تثبيت التطبيق في الدرج: أندرويد بس — iOS مش بيثبّت APK */
+(function () {
+  var a = document.getElementById('drawer-install');
+  if (!a) return;
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) a.hidden = true;
+})();
