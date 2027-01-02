@@ -375,7 +375,9 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
   white-space:nowrap;
   line-height:1.4;
 }
-.juz.claimed{background:rgba(184,145,47,.1);border-color:var(--gold-soft)}
+.juz.claimed{background:rgba(184,145,47,.20);border:1px dashed var(--gold)}
+.juz.claimed .n{color:var(--gold)}
+.juz.claimed .who{color:var(--gold)}
 .juz.done{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
 .juz.done .who{color:rgba(247,241,226,.78)}
 .juz.mine{box-shadow:0 0 0 2px rgba(184,145,47,.45) inset}
@@ -1023,7 +1025,8 @@ html[data-theme="dark"] .tab{background:rgba(255,255,255,.05)}
 html[data-theme="dark"] .tab:hover{background:rgba(255,255,255,.09)}
 html[data-theme="dark"] .tab.is-active{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
 html[data-theme="dark"] .juz{background:rgba(255,255,255,.03)}
-html[data-theme="dark"] .juz.claimed{background:rgba(216,178,94,.14)}
+html[data-theme="dark"] .juz.claimed{background:rgba(216,178,94,.20)}
+html[data-theme="dark"] .juz.claimed .n,html[data-theme="dark"] .juz.claimed .who{color:var(--gold-soft)}
 html[data-theme="dark"] .juz.done{background:var(--fill)}
 html[data-theme="dark"] .ayah:hover{background:rgba(216,178,94,.08)}
 html[data-theme="dark"] .ayah.is-active{background:rgba(216,178,94,.16)}

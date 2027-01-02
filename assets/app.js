@@ -641,9 +641,16 @@
       .replace(/\s+/g, " ")
       .trim();
   }
+  function nameHash(v) {
+    var h = 5381;
+    for (var i = 0; i < v.length; i++) h = ((h << 5) + h + v.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  /* الاسم المطبَّع + بصمة قصيرة من الاسم الأصلي، عشان اسمين مختلفين ما يندمجوش في عدّاد واحد */
   function nameSlug(v) {
-    var n = normName(v).replace(/[^\u0600-\u06FF\p{L}\p{N}]+/gu, "_").toLowerCase();
-    return n || "zaer";
+    var raw = String(v == null ? "" : v).trim();
+    var n = normName(raw).replace(/[^\u0600-\u06FF\p{L}\p{N}]+/gu, "_").toLowerCase();
+    return (n || "zaer") + "~" + nameHash(raw);
   }
   function pluralTimes(n) {
     if (n === 1) return "مرة واحدة";
@@ -740,11 +747,16 @@
     });
   }
 
+  var RESERVE_MS = 3 * 24 * 60 * 60 * 1000;
+  function isExpired(s) {
+    return !!(s && !s.done && s.ts && (Date.now() - s.ts > RESERVE_MS));
+  }
   function cellLabel(juz) {
     var s = khatma.state[juz];
     var myMap = mine();
     if (!s) return { cls: "", text: "متاح" };
     if (s.done) return { cls: "done", text: "خلص" + (s.name ? " · " + s.name : "") };
+    if (isExpired(s)) return { cls: "", text: "متاح" };
     if (myMap[juz]) return { cls: "claimed mine", text: "كمّل قراءتك" };
     return { cls: "claimed", text: "محجوز" + (s.name ? " · " + s.name : "") };
   }
@@ -797,9 +809,8 @@
       b.type = "button";
       b.className = "juz" + (info.cls ? " " + info.cls : "");
       b.dataset.juz = j;
-      if (s) {
-        claimedCount++;
-        if (s.done) doneCount++;
+      if (s && !isExpired(s)) {
+        if (s.done) doneCount++; else claimedCount++;
       }
       var n = document.createElement("span");
       n.className = "n";
@@ -1006,36 +1017,41 @@
     var myMap = mine();
     var action = $("#sheet-action");
     var release = $("#sheet-release");
+    var reserveBtn = $("#sheet-reserve");
     var stateEl = $("#sheet-state");
 
-    release.hidden = !(s && (myMap[juz] || !s.done));
+    release.hidden = !(s && (myMap[juz] || isExpired(s)));
 
     if (!khatma.ok) {
       stateEl.textContent = "لا اتصال بالخادم المشترك الآن";
       action.disabled = true;
       action.textContent = "خلصت القراءة";
       release.hidden = true;
+      reserveBtn.hidden = true;
       return;
     }
     action.disabled = false;
+    reserveBtn.hidden = true;
 
     if (s && s.done) {
       stateEl.textContent = "خلص" + (s.name ? " — " + s.name : "");
       action.textContent = "تمّت القراءة";
       action.disabled = true;
       release.hidden = !myMap[juz];
-    } else if (s && myMap[juz]) {
+    } else if (s && !isExpired(s) && myMap[juz]) {
       stateEl.textContent = "محجوز باسمك — كمّل قراءتك";
       action.textContent = "كمّل قراءتك";
       release.hidden = false;
-    } else if (s) {
+    } else if (s && !isExpired(s)) {
       stateEl.textContent = "محجوز" + (s.name ? " — " + s.name : "");
       action.textContent = "خلصت القراءة";
+      action.disabled = true;
       release.hidden = true;
     } else {
-      stateEl.textContent = "متاح";
+      stateEl.textContent = s ? "الحجز اتفضّى — متاح" : "متاح";
       action.textContent = "خلصت القراءة";
-      release.hidden = true;
+      release.hidden = !s;
+      reserveBtn.hidden = false;
     }
   }
 
@@ -1096,6 +1112,26 @@
     });
   }
 
+  function reserve(juz, name) {
+    var payload = { done: false, name: name || "زائر", ts: Date.now() };
+
+    khatma.state[juz] = { name: payload.name, done: false, ts: payload.ts };
+    khatma.ok = true;
+    var m = mine(); m[juz] = payload.name; setMine(m);
+    saveCache();
+    renderKhatma();
+    updateSheetFoot();
+    setKhatmaStatus("الجزء " + ar(juz) + " محجوز باسمك. اقرأه وبعدين اضغط «خلصت القراءة».");
+
+    return fsWrite(juz, payload).then(function () {
+      closeSheet();
+    }).catch(function () {
+      queueOp({ t: "done", juz: juz, payload: payload });
+      setKhatmaStatus("الحجز اتحفظ على جهازك، وهيتزامن أول ما النت يرجع.");
+      closeSheet();
+    });
+  }
+
   function initKhatma() {
     var grid = $("#juz-grid");
     if (!grid) return;
@@ -1118,6 +1154,10 @@
       if (!khatma.ok) { sheetMsg("لا اتصال بالخادم المشترك الآن.", true); return; }
       var s = khatma.state[juz];
       if (s && s.done) return;
+      if (s && !isExpired(s) && !mine()[juz]) {
+        sheetMsg("الجزء ده محجوز" + (s.name ? " باسم " + s.name : "") + ". استنى لحد ما يتفضّى.", true);
+        return;
+      }
       var myMap = mine();
       if (s && (myMap[juz] || s.name)) {
         markDone(juz, null);
@@ -1144,6 +1184,27 @@
       updateSheetFoot();
       sheetMsg("أُلغي حجز الجزء " + ar(juz) + ".");
       fsDelete(juz).catch(function () { queueOp({ t: "del", juz: juz }); });
+    });
+
+    $("#sheet-reserve").addEventListener("click", function () {
+      var juz = openJuz;
+      if (!juz) return;
+      if (!khatma.ok) { sheetMsg("لا اتصال بالخادم المشترك الآن.", true); return; }
+      var s = khatma.state[juz];
+      if (s && s.done) return;
+      if (s && !isExpired(s) && !mine()[juz]) {
+        sheetMsg("الجزء ده محجوز" + (s.name ? " باسم " + s.name : "") + ".", true);
+        return;
+      }
+      modal({
+        title: "حجز الجزء " + ar(juz),
+        text: "اكتب اسمك، وبيظهر مع الجزء لحد ما تخلصه.",
+        input: "اسمك (اختياري)",
+        buttons: [
+          { label: "احجزه", primary: true, onClick: function (name) { reserve(juz, name || "زائر"); } },
+          { label: "إلغاء", onClick: function () { sheetMsg(""); } }
+        ]
+      });
     });
 
     $("#khatma-refresh").addEventListener("click", function () {
