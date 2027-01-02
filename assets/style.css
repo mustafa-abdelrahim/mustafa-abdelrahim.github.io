@@ -2331,3 +2331,9 @@ html[data-theme="dark"] .tab.is-active{
 html[data-theme="dark"] .juz.done{
   background:var(--active-fill);border-color:var(--active-fill);color:var(--active-ink);
 }
+
+/* أزرار خانة القرآن: حواف منحنية زي بيلات الأقسام */
+body[data-page="quran"] .tab,
+body[data-page="quran"] .index-toggle,
+body[data-page="quran"] .play-all,
+body[data-page="quran"] .reciter-select{border-radius:999px}
