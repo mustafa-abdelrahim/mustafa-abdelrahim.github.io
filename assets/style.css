@@ -1991,7 +1991,6 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
 .topbar-brand{
   display:flex;align-items:center;gap:6px;
   padding-inline-start:8px;
-  margin-inline-end:auto;
 }
 .topbar-mark{
   position:static;left:auto;transform:none;
