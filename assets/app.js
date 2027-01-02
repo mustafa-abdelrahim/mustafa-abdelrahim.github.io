@@ -117,6 +117,25 @@
     return quranIndexPromise;
   }
 
+  /* أرقام صفحات مصحف المدينة (٦٠٤ صفحة) لكل آية — من بيانات تنزيل */
+  var pagesData = null, pagesPromise = null;
+  function loadPages() {
+    if (pagesData) return Promise.resolve(pagesData);
+    if (pagesPromise) return pagesPromise;
+    pagesPromise = fetch("/data/pages.json", { cache: "force-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("pages " + r.status);
+        return r.json();
+      })
+      .then(function (d) { pagesData = d; return d; })
+      .catch(function () { pagesPromise = null; pagesData = null; return null; });
+    return pagesPromise;
+  }
+  function pageOf(s, n) {
+    var arr = pagesData && pagesData[String(s)];
+    return (arr && arr[n - 1]) || 0;
+  }
+
   function loadSurah(n) {
     if (surahCache[n]) return Promise.resolve(surahCache[n]);
     return fetch("/data/quran/" + pad3(n) + ".json")
@@ -293,27 +312,49 @@
       });
       w.remove();
     });
-    var budget = Math.max(120, st.budget());
-    var baseTop = mushaf.getBoundingClientRect().top;
-    st.units.forEach(function (u) {
-      u.top = null; u.bottom = null;
-      if (!u.el) return;
-      var rects = u.el.getClientRects(), t = Infinity, b = -Infinity;
-      for (var i = 0; i < rects.length; i++) {
-        if (!rects[i].height) continue;
-        if (rects[i].top < t) t = rects[i].top;
-        if (rects[i].bottom > b) b = rects[i].bottom;
-      }
-      if (!isFinite(t) || !isFinite(b)) return;
-      u.top = t - baseTop; u.bottom = b - baseTop;
+    var pages = [], page = [];
+
+    /* لو كل آية معاها رقم صفحتها في مصحف المدينة، نقسّم على أرقام المصحف نفسها.
+       الرؤوس (اسم السورة/البسملة) بتاخد رقم صفحة أول آية بعدها. */
+    var keys = st.units.map(function (u) {
+      return (u.el && u.el.getAttribute && u.el.getAttribute("data-page")) || null;
     });
-    var pages = [], page = [], pageTop = 0;
-    st.units.forEach(function (u) {
-      if (u.bottom == null) { page.push(u); return; }
-      if (page.length && (u.bottom - pageTop) > budget) { pages.push(page); page = []; pageTop = u.top; }
-      page.push(u);
-    });
-    if (page.length) pages.push(page);
+    var carry = null, i;
+    for (i = keys.length - 1; i >= 0; i--) { if (keys[i]) carry = keys[i]; else keys[i] = carry; }
+    carry = null;
+    for (i = 0; i < keys.length; i++) { if (keys[i]) carry = keys[i]; else keys[i] = carry; }
+
+    if (keys.some(Boolean)) {
+      var curKey = null;
+      st.units.forEach(function (u, k) {
+        if (page.length && keys[k] !== curKey) { pages.push(page); page = []; }
+        curKey = keys[k];
+        page.push(u);
+      });
+      if (page.length) pages.push(page);
+    } else {
+      var budget = Math.max(120, st.budget());
+      var baseTop = mushaf.getBoundingClientRect().top;
+      st.units.forEach(function (u) {
+        u.top = null; u.bottom = null;
+        if (!u.el) return;
+        var rects = u.el.getClientRects(), t = Infinity, b = -Infinity;
+        for (var i = 0; i < rects.length; i++) {
+          if (!rects[i].height) continue;
+          if (rects[i].top < t) t = rects[i].top;
+          if (rects[i].bottom > b) b = rects[i].bottom;
+        }
+        if (!isFinite(t) || !isFinite(b)) return;
+        u.top = t - baseTop; u.bottom = b - baseTop;
+      });
+      var pageTop = 0;
+      st.units.forEach(function (u) {
+        if (u.bottom == null) { page.push(u); return; }
+        if (page.length && (u.bottom - pageTop) > budget) { pages.push(page); page = []; pageTop = u.top; }
+        page.push(u);
+      });
+      if (page.length) pages.push(page);
+    }
 
     var wrap = document.createElement("div");
     wrap.className = "mpages";
@@ -327,20 +368,66 @@
     });
     mushaf.appendChild(wrap);
     if (st.cur > st.pages.length - 1) st.cur = Math.max(0, st.pages.length - 1);
+    fitPages(st);
     showPage(st, st.cur, false);
+  }
+
+  function measurePagesMax(st) {
+    var cur = st.pages.map(function (p) { return p.hidden; });
+    st.pages.forEach(function (p) { p.hidden = false; });
+    var max = 0;
+    st.pages.forEach(function (p) {
+      var h = p.getBoundingClientRect().height;
+      if (h > max) max = h;
+    });
+    st.pages.forEach(function (p, i) { p.hidden = cur[i]; });
+    return max;
+  }
+
+  /* صفحة المصحف ثابتة المحتوى، فب نصّغر الخط بالقدر اللي يخلي أطول صفحة تدخل الشاشة
+     من غير سكرول — وباقي الصفحات تفضل بنفس المقاس وفراغها تحت زي المصحف. */
+  function fitPages(st) {
+    var m = st.mushaf;
+    if (!m || !st.pages.length) return;
+    if (!st.baseFont) {
+      if (m.style.fontSize) m.style.fontSize = "";
+      st.baseFont = parseFloat(window.getComputedStyle(m).fontSize) || 0;
+    }
+    if (!st.baseFont) return;
+    var budget = Math.max(120, st.budget());
+    function setK(k) { m.style.fontSize = k >= 0.999 ? "" : (st.baseFont * k).toFixed(2) + "px"; }
+    setK(1);
+    if (measurePagesMax(st) <= budget) { st.appliedK = 1; return; }
+    var lo = 0.62, hi = 1, k = 1, i;
+    for (i = 0; i < 4; i++) {
+      k = (lo + hi) / 2;
+      setK(k);
+      if (measurePagesMax(st) > budget) hi = k; else lo = k;
+    }
+    st.appliedK = lo;
+    setK(lo);
   }
 
   function showPage(st, i, byUser) {
     if (!st.pages.length) return;
-    st.cur = Math.max(0, Math.min(i, st.pages.length - 1));
-    st.pages.forEach(function (p, k) { p.hidden = k !== st.cur; });
-    if (st.ui) {
-      st.ui.bar.hidden = st.pages.length < 2;
-      st.ui.num.textContent = "صفحة " + ar(st.cur + 1) + " من " + ar(st.pages.length);
-      st.ui.prev.disabled = st.cur === 0;
-      st.ui.next.disabled = st.cur === st.pages.length - 1;
+    var n = st.pages.length;
+    var idx = Math.max(0, Math.min(Math.round(Number(i) || 0), n - 1));
+    var prev = st.cur;
+    st.cur = idx;
+    st.pages.forEach(function (p, k) { p.hidden = k !== idx; });
+    var shown = st.pages[idx];
+    if (shown && byUser) {
+      shown.classList.remove("turn-next", "turn-prev");
+      void shown.offsetWidth;
+      shown.classList.add(idx >= prev ? "turn-next" : "turn-prev");
     }
-    if (st.onShow) st.onShow(st.cur, !!byUser);
+    if (st.ui) {
+      st.ui.bar.hidden = n < 2;
+      st.ui.num.textContent = "صفحة " + ar(idx + 1) + " من " + ar(n);
+      st.ui.prev.disabled = idx === 0;
+      st.ui.next.disabled = idx === n - 1;
+    }
+    if (st.onShow) st.onShow(idx, !!byUser);
   }
 
   function setupSwipe(st, el) {
@@ -425,7 +512,7 @@
     var wrap = $("#ayahs");
     if (!wrap) return;
     wrap.innerHTML = '<p class="loading">جارٍ تحميل السورة…</p>';
-    return Promise.all([loadIndex(), loadSurah(num)]).then(function (res) {
+    return Promise.all([loadIndex(), loadSurah(num), loadPages()]).then(function (res) {
       if (currentSurah !== num) return;
       var s = res[1];
       $("#surah-title").textContent = "سورة " + s.name;
@@ -443,6 +530,7 @@
         var t = document.createElement("span");
         t.className = "m-ayah";
         t.dataset.n = a.n;
+        t.dataset.page = pageOf(num, a.n) || "";
         t.setAttribute("role", "button");
         t.setAttribute("tabindex", "0");
         t.setAttribute("aria-label", "الآية " + ar(a.n));
@@ -1189,6 +1277,7 @@
       a.className = "m-ayah";
       a.setAttribute("data-s", it.s);
       a.setAttribute("data-n", it.n);
+      a.setAttribute("data-page", pageOf(it.s, it.n) || "");
       a.textContent = it.t;
       page.appendChild(a);
       var end = document.createElement("span");
@@ -1273,7 +1362,10 @@
     updateSheetFoot();
     loadJuz(juz).then(function (d) {
       if (openJuz !== juz) return;
-      renderJuzBody(d);
+      return loadPages().then(function () {
+        if (openJuz !== juz) return;
+        renderJuzBody(d);
+      });
     }).catch(function () {
       if (openJuz !== juz) return;
       $("#sheet-body").innerHTML = '<p class="loading">تعذّر تحميل نص الجزء. تحقّق من الاتصال وأعد المحاولة.</p>';
