@@ -2375,7 +2375,7 @@ button,.tab,.pager-btn,.play-all,.sheet-action,.drawer-name,.install-go,.index-t
 
 /* النص القرآني والحديثي والدعائي والذكري بس هو اللي بيفضل بخط أميري */
 .ayah,.bismillah,.mushaf,.mushaf-basmala,.m-end,.hadith .h-text,.dua-text,.dua-item .text,
-.dhikr,.dhikr-text,.fatiha-text,.wird-text.quran,.drawer-deen-ayah,.hero-deen-ayah
+.dhikr,.dhikr-text,.fatiha-card .fatiha-text,.fatiha-text,.wird-text.quran,.drawer-deen-ayah,.hero-deen-ayah
 {font-family:"Amiri","Amiri Quran","Traditional Arabic",serif}
 
 /* المصدر والعدّاد والوقت اللي جوه كارت الذكر بخط الواجهة */
