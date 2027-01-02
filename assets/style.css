@@ -2339,8 +2339,9 @@ body[data-page="quran"] .play-all,
 body[data-page="quran"] .reciter-select{border-radius:999px}
 
 /* ---------- صفحات المصحف ---------- */
-.mpages{display:block}
+.mpages{display:block;touch-action:pan-y}
 .mpage[hidden]{display:none}
+.mpage{touch-action:pan-y}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px}
 .pager[hidden]{display:none}
 .pager-btn{
