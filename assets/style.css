@@ -52,7 +52,7 @@ a{color:var(--green-2)}
 .ornament.small{opacity:.7;margin-bottom:10px}
 
 .name{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-weight:400;
   font-size:calc(clamp(1.65rem,6.4vw,2.55rem) * var(--fs-scale,1));
   line-height:1.7;
@@ -68,7 +68,7 @@ a{color:var(--green-2)}
   letter-spacing:.04em;
 }
 .opening-dua{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.15rem,4.6vw,1.45rem) * var(--fs-scale,1));
   line-height:2.1;
   color:var(--green-2);
@@ -172,7 +172,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
 /* ---------- hourly dua ---------- */
 .dua-card{text-align:center}
 .dua-text{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.1rem,4.4vw,1.4rem) * var(--fs-scale,1));
   line-height:2.15;
   margin:0;
@@ -243,7 +243,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
 .play-all.is-playing{background:var(--fill);color:var(--fill-ink)}
 
 .bismillah{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   text-align:center;
   font-size:calc(clamp(1.05rem,4vw,1.25rem) * var(--fs-scale,1));
   color:var(--gold);
@@ -261,7 +261,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
   padding:10px 8px;
   margin:0;
   cursor:pointer;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.22rem,5vw,1.5rem) * var(--fs-scale,1));
   line-height:2.35;
   color:var(--ink);
@@ -310,7 +310,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
 }
 .dua-item p{margin:0}
 .dua-item .text{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.05rem,4.2vw,1.25rem) * var(--fs-scale,1));
   line-height:2.15;
   color:var(--green);
@@ -422,7 +422,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
 /* ---------- tasbih ---------- */
 .tasbih{text-align:center}
 .dhikr{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.3rem,5.4vw,1.6rem) * var(--fs-scale,1));
   color:var(--gold);
   margin:0 0 16px;
@@ -493,7 +493,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px}
   border-top:1px solid var(--gold-line);
   color:var(--green);
 }
-.footer p{margin:0;font-family:var(--font-quran);font-size:1.05rem;line-height:2}
+.footer p{margin:0;font-family:var(--font-ui);font-size:1.05rem;line-height:2}
 .footer .footer-small{
   font-family:var(--font-ui);
   font-size:.78rem;
@@ -602,7 +602,7 @@ body.sheet-open{overflow:hidden}
 .sheet-body .mushaf{flex:1 1 auto}
 
 .surah-head{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   text-align:center;
   color:var(--gold);
   font-size:calc(clamp(1.05rem,4vw,1.25rem) * var(--fs-scale,1));
@@ -614,7 +614,7 @@ body.sheet-open{overflow:hidden}
 
 /* ---------- صفحة مصحف: الآيات متصلة في سطور مضبوطة ---------- */
 .mushaf{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.14rem,4.6vw,1.38rem) * var(--fs-scale,1));
   line-height:2.2;
   color:var(--ink);
@@ -652,7 +652,7 @@ body.sheet-open{overflow:hidden}
   line-height:1.5em;
   margin:0 .18em;
   padding:0 .1em;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:.58em;
   text-align:center;
   color:var(--gold);
@@ -744,7 +744,7 @@ html[data-theme="dark"] .m-end{box-shadow:inset 0 0 0 2px rgba(0,0,0,.45), inset
 .dhikr:active{border-color:var(--gold-soft)}
 .dhikr.done{background:var(--cream-2);border-color:var(--gold-line)}
 .dhikr-text{
-  margin:0;font-family:var(--font-quran);font-size:calc(clamp(1.02rem,4vw,1.18rem) * var(--fs-scale,1));
+  margin:0;font-family:var(--font-ui);font-size:calc(clamp(1.02rem,4vw,1.18rem) * var(--fs-scale,1));
   line-height:2.1;color:var(--green);white-space:pre-line;
 }
 .dhikr-foot{
@@ -779,7 +779,7 @@ html[data-theme="dark"] .m-end{box-shadow:inset 0 0 0 2px rgba(0,0,0,.45), inset
 .hadith .h-item[open] summary{border-bottom:1px solid var(--gold-line)}
 .hadith .h-body{padding:clamp(14px,4vw,18px)}
 .hadith .h-text{
-  margin:0;font-family:var(--font-quran);font-size:calc(clamp(1.02rem,4vw,1.16rem) * var(--fs-scale,1));
+  margin:0;font-family:var(--font-ui);font-size:calc(clamp(1.02rem,4vw,1.16rem) * var(--fs-scale,1));
   line-height:2.15;color:var(--green);white-space:pre-line;
 }
 .hadith .h-meta{margin:12px 0 0;font-size:.77rem;color:var(--muted);line-height:1.9}
@@ -933,7 +933,7 @@ html[data-theme="dark"] .nav a.is-current,html[data-theme="dark"] .nav a.is-curr
   border-bottom:1px solid var(--gold-line);
 }
 .drawer-name{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-weight:400;
   font-size:1.3rem;
   line-height:1.6;
@@ -1160,7 +1160,7 @@ html[data-fs="l"]{font-size:112.5%;--fs-scale:1.125}
 .prayer-card{text-align:center}
 .prayer-date{
   margin:0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:1.12rem;
   color:var(--green);
   line-height:1.8;
@@ -1176,7 +1176,7 @@ html[data-fs="l"]{font-size:112.5%;--fs-scale:1.125}
 .prayer-next-line{margin:0;font-size:.94rem;color:var(--ink)}
 .prayer-next-time{
   margin:4px 0 0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:1.5rem;
   color:var(--green);
 }
@@ -1276,7 +1276,7 @@ html[data-fs="l"]{font-size:112.5%;--fs-scale:1.125}
 /* ---------- الورد اليومي ---------- */
 .wird-date{
   margin:0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:1.1rem;
   color:var(--green);
   text-align:center;
@@ -1297,7 +1297,7 @@ html[data-fs="l"]{font-size:112.5%;--fs-scale:1.125}
   color:var(--ink);
 }
 .wird-text.quran{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:1.16rem;
   line-height:2.3;
 }
@@ -1573,7 +1573,7 @@ body{line-height:1.9}
 .mushaf-basmala{
   margin:0 0 14px;
   text-align:center;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:1.02em;
   color:var(--gold);
 }
@@ -1790,7 +1790,7 @@ html[data-theme="dark"] .story-play.is-playing{background:var(--fill);color:var(
 
 /* ---------- بطاقة الفاتحة في الصفحة الرئيسية ---------- */
 .fatiha-card .fatiha-text{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.1rem,4.4vw,1.32rem) * var(--fs-scale,1));
   line-height:2.15;
   color:var(--ink);
@@ -1928,7 +1928,7 @@ body[data-page="quran"] .play-all,
 body[data-page="quran"] .reciter-select{border-radius:2px}
 body[data-page="quran"] .section-title,
 body[data-page="quran"] .reader-title{
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-weight:400;
 }
 body[data-page="quran"] .section-title{font-size:calc(clamp(1.25rem,4.8vw,1.5rem) * var(--fs-scale,1))}
@@ -1951,7 +1951,7 @@ body[data-page="quran"] .reader-title{font-size:1.22rem}
   pointer-events:none;
 }
 html[data-theme="dark"] .sheet .mushaf{box-shadow:none;border-color:var(--gold)}
-#sheet-juz{font-family:var(--font-quran);font-weight:400;font-size:1.1rem}
+#sheet-juz{font-family:var(--font-ui);font-weight:400;font-size:1.1rem}
 .sheet-title{min-width:0}
 .sheet-sub{overflow-wrap:anywhere}
 .sheet-close{border-radius:2px}
@@ -2028,7 +2028,7 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
 }
 .drawer-deen-ayah{
   margin:0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:.92rem;
   line-height:1.95;
   color:var(--green);
@@ -2069,7 +2069,7 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
 }
 .hero-deen-ayah{
   margin:0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1.06rem,4.4vw,1.24rem) * var(--fs-scale,1));
   line-height:2.1;
   color:var(--green);
@@ -2143,7 +2143,7 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
 .maarif-row-body{padding:0 0 14px}
 .maarif-text{
   margin:0;
-  font-family:var(--font-quran);
+  font-family:var(--font-ui);
   font-size:calc(clamp(1rem,4vw,1.12rem) * var(--fs-scale,1));
   line-height:2.15;
   color:var(--green);
@@ -2223,7 +2223,7 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
   border:1px solid var(--gold-line);color:var(--gold);background:rgba(184,145,47,.07);
 }
 .s-title{font-size:.95rem;font-weight:700;color:var(--green);line-height:1.65}
-.s-text{display:block;margin-top:5px;font-family:var(--font-quran);font-size:.92rem;line-height:1.95;color:var(--muted)}
+.s-text{display:block;margin-top:5px;font-family:var(--font-ui);font-size:.92rem;line-height:1.95;color:var(--muted)}
 .s-text mark{background:rgba(184,145,47,.26);color:inherit;border-radius:4px;padding:0 2px}
 html[data-theme="dark"] .search-clear{background:rgba(216,178,94,.16)}
 html[data-theme="dark"] .s-kind{background:rgba(216,178,94,.09)}
@@ -2239,7 +2239,7 @@ body.is-searching main > h1.sr-only{display:none}
 .footer-id .ornament{margin-bottom:8px;opacity:.9}
 .footer-id .ornament svg{width:84px;height:28px}
 .footer-id .name{
-  font-family:var(--font-quran);font-weight:400;
+  font-family:var(--font-ui);font-weight:400;
   font-size:calc(clamp(1.22rem,4.9vw,1.5rem) * var(--fs-scale,1));line-height:1.85;
   margin:0;color:var(--green);
 }
@@ -2372,3 +2372,8 @@ button,.tab,.pager-btn,.play-all,.sheet-action,.drawer-name,.install-go,.index-t
 .nav a,.section-title,h3.sec,.sec-title,.index-title,.drawer-links-title,.drawer-settings-title{
   font-family:var(--font-head);
 }
+
+/* النص القرآني والحديثي والدعائي بس هو اللي بيفضل بخط أميري */
+.dua-text,.bismillah,.ayah,.dua-item .text,.dhikr,.dhikr-text,.hadith .h-text,.mushaf,.m-end,
+.wird-text.quran,.mushaf-basmala,.fatiha-card .fatiha-text,.drawer-deen-ayah,.hero-deen-ayah,
+.maarif-text,.opening-dua{font-family:"Amiri","Amiri Quran","Traditional Arabic",serif}
