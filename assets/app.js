@@ -285,36 +285,33 @@
     return units;
   }
 
-  function linesOf(el, lh) {
-    var rects = el.getClientRects(), top = Infinity, bot = -Infinity;
-    for (var i = 0; i < rects.length; i++) {
-      if (!rects[i].height) continue;
-      if (rects[i].top < top) top = rects[i].top;
-      if (rects[i].bottom > bot) bot = rects[i].bottom;
-    }
-    if (!isFinite(top) || !isFinite(bot)) return 1;
-    return Math.max(1, Math.round((bot - top) / lh));
-  }
-
   function layoutPages(st) {
     var mushaf = st.mushaf;
-    var lh = parseFloat(getComputedStyle(mushaf).lineHeight) || 40;
     Array.prototype.slice.call(mushaf.querySelectorAll(".mpages")).forEach(function (w) {
       Array.prototype.slice.call(w.childNodes).forEach(function (p) {
         Array.prototype.slice.call(p.childNodes).forEach(function (nd) { mushaf.appendChild(nd); });
       });
       w.remove();
     });
-    var budget = Math.max(4, Math.floor(st.budget() / lh));
-    var pages = [], page = [], used = 0;
+    var budget = Math.max(120, st.budget());
+    var baseTop = mushaf.getBoundingClientRect().top;
     st.units.forEach(function (u) {
-      var cost = 0;
-      if (u.el) {
-        cost = u.block ? Math.max(2, Math.round((u.el.getBoundingClientRect().height + 10) / lh))
-                       : linesOf(u.el, lh);
+      u.top = null; u.bottom = null;
+      if (!u.el) return;
+      var rects = u.el.getClientRects(), t = Infinity, b = -Infinity;
+      for (var i = 0; i < rects.length; i++) {
+        if (!rects[i].height) continue;
+        if (rects[i].top < t) t = rects[i].top;
+        if (rects[i].bottom > b) b = rects[i].bottom;
       }
-      if (page.length && used + cost > budget) { pages.push(page); page = []; used = 0; }
-      page.push(u); used += cost;
+      if (!isFinite(t) || !isFinite(b)) return;
+      u.top = t - baseTop; u.bottom = b - baseTop;
+    });
+    var pages = [], page = [], pageTop = 0;
+    st.units.forEach(function (u) {
+      if (u.bottom == null) { page.push(u); return; }
+      if (page.length && (u.bottom - pageTop) > budget) { pages.push(page); page = []; pageTop = u.top; }
+      page.push(u);
     });
     if (page.length) pages.push(page);
 
@@ -384,11 +381,11 @@
 
   function quranBudget() {
     var h = 0;
-    [".topbar", ".nav", ".reader-head", ".reciter-row", ".reader .pager", ".reader-foot"].forEach(function (sel) {
+    [".topbar", ".nav", ".reader-head", ".reciter-row", ".reader .pager"].forEach(function (sel) {
       var el = document.querySelector(sel);
       if (el) h += el.offsetHeight + (sel === ".topbar" || sel === ".nav" ? 0 : 12);
     });
-    return Math.max(300, window.innerHeight - h - 40);
+    return Math.max(300, window.innerHeight - h - 60);
   }
 
   function juzBudget() {
