@@ -2260,3 +2260,46 @@ body.is-searching main > h1.sr-only{display:none}
 @media (prefers-reduced-motion:reduce){
   .is-target{animation:none}
 }
+
+/* ============ تحديث الشكل: شريط علوي مستدير + خط جانبي + ظل أنضف ============ */
+/* ظل أهدى: كان هالة غامقة كبيرة تحت كل كارت */
+:root{
+  --accent:var(--gold);
+  --shadow:0 1px 2px rgba(31,48,42,.05), 0 3px 10px -6px rgba(31,48,42,.16);
+}
+html[data-theme="dark"]{
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 3px 10px -6px rgba(0,0,0,.7);
+}
+.card,.hadith .h-item,.story,.dua-item{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), var(--shadow);
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .hadith .h-item,
+html[data-theme="dark"] .story,
+html[data-theme="dark"] .dua-item{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), var(--shadow);
+}
+
+/* الخط الجانبي على الكروت */
+.card,.hadith .h-item,.story,.dua-item{position:relative}
+.card::after,.hadith .h-item::after,.story::after,.dua-item::after{
+  content:"";position:absolute;z-index:2;
+  inset-block:14px;inset-inline-start:0;width:3px;
+  background:var(--accent);border-radius:999px;pointer-events:none;
+}
+
+/* الشريط العلوي المستدير + خط فاصل رفيع تحته */
+:root{--bar-h:53px}
+.topbar{
+  height:auto;padding:6px 10px;background:transparent;border:0;
+  border-bottom:1px solid var(--gold-line);
+  backdrop-filter:none;
+}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--cream)}
+.topbar::after{
+  content:"";position:absolute;inset:6px 10px;z-index:-1;
+  border-radius:14px;background:var(--card);border:1px solid var(--gold-line);
+  box-shadow:0 1px 2px rgba(31,48,42,.06);
+}
+html[data-theme="dark"] .topbar::after{box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.topbar-btn{width:38px;height:38px}
