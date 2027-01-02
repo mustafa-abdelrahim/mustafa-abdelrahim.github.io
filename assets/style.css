@@ -2280,13 +2280,11 @@ html[data-theme="dark"] .dua-item{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.04), var(--shadow);
 }
 
-/* الخط الجانبي على الكروت */
-.card,.hadith .h-item,.story,.dua-item{position:relative}
-.card::after,.hadith .h-item::after,.story::after,.dua-item::after{
-  content:"";position:absolute;z-index:2;
-  inset-block:14px;inset-inline-start:0;width:3px;
-  background:var(--accent);border-radius:999px;pointer-events:none;
+/* الخط الجانبي: حد سميك على الحرف بينحني مع الحواف */
+.card,.hadith .h-item,.story,.dua-item{
+  border-inline-start:4px solid var(--accent);
 }
+.card::after,.hadith .h-item::after,.story::after,.dua-item::after{content:none}
 
 /* الشريط العلوي المستدير + خط فاصل رفيع تحته */
 :root{--bar-h:53px}
