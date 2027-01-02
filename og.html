@@ -14,46 +14,75 @@
 </head>
 <body>
 <canvas id="og" width="1200" height="630"></canvas>
-<button id="dl">تنزيل og.png</button>
+<button id="dl">تنزيل og-share.png</button>
 <script>
 (function(){
   var c=document.getElementById("og"), ctx=c.getContext("2d");
   var W=c.width,H=c.height;
-  Promise.all([
-    document.fonts.load('400 60px "Amiri Quran"'),
-    document.fonts.load('700 30px "Tajawal"'),
-    document.fonts.load('400 30px "Tajawal"')
-  ]).catch(function(){}).then(function(){
+
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x,y,w,h,r); return; }
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+
+  function draw(icon){
     ctx.direction="rtl"; ctx.textAlign="center";
+
+    /* الخلفية: نفس كريم الموقع مع هالة ذهبية خفيفة */
     ctx.fillStyle="#faf7f0"; ctx.fillRect(0,0,W,H);
+    var g=ctx.createRadialGradient(W/2,H*0.36,40,W/2,H*0.36,520);
+    g.addColorStop(0,"rgba(184,145,47,.10)"); g.addColorStop(1,"rgba(184,145,47,0)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+    /* الإطار الذهبي المزدوج زي الموقع */
     ctx.strokeStyle="#b8912f"; ctx.lineWidth=3; ctx.strokeRect(34,34,W-68,H-68);
     ctx.lineWidth=1; ctx.strokeStyle="rgba(184,145,47,.5)"; ctx.strokeRect(48,48,W-96,H-96);
 
-    ctx.save(); ctx.translate(W/2,120); ctx.strokeStyle="#b8912f"; ctx.lineWidth=2.2;
-    ctx.beginPath();
-    for(var i=0;i<8;i++){var a=Math.PI/4*i,r=i%2===0?26:11,x=Math.cos(a)*r,y=Math.sin(a)*r; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    ctx.closePath(); ctx.stroke(); ctx.restore();
+    /* الأيقونة: كبيرة وفي النص */
+    var S=286, X=(W-S)/2, Y=56, R=64;
+    if (icon && icon.width) {
+      ctx.save();
+      ctx.shadowColor="rgba(15,61,46,.34)"; ctx.shadowBlur=48; ctx.shadowOffsetY=18;
+      roundRect(X,Y,S,S,R); ctx.fillStyle="#0a2f31"; ctx.fill();
+      ctx.restore();
+      ctx.save(); roundRect(X,Y,S,S,R); ctx.clip();
+      ctx.drawImage(icon,X,Y,S,S); ctx.restore();
+      ctx.save(); roundRect(X,Y,S,S,R); ctx.strokeStyle="rgba(255,255,255,.10)"; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+    }
 
-    ctx.fillStyle="#0f3d2e"; ctx.font='400 52px "Amiri Quran", serif';
-    ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W/2, 232);
-    ctx.fillText("وشيرين محمد موسى عبد الرحيم", W/2, 298);
+    /* الاسم */
+    ctx.fillStyle="#0f3d2e"; ctx.font='400 44px "Amiri Quran", serif';
+    ctx.fillText("مصطفى أحمد موسى عبد الرحيم", W/2, 428);
+    ctx.fillText("وشيرين محمد موسى عبد الرحيم", W/2, 486);
 
-    ctx.fillStyle="#b8912f"; ctx.font='500 32px "Tajawal", sans-serif';
-    ctx.fillText("صدقة جارية على روحهما", W/2, 360);
+    /* السطر الذهبي */
+    ctx.fillStyle="#b8912f"; ctx.font='500 27px "Tajawal", sans-serif';
+    ctx.fillText("صدقة جارية على روحهما", W/2, 532);
 
-    ctx.strokeStyle="rgba(184,145,47,.55)"; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.moveTo(W/2-140,396); ctx.lineTo(W/2+140,396); ctx.stroke();
-
-    ctx.fillStyle="#1a5540"; ctx.font='400 40px "Amiri Quran", serif';
-    ctx.fillText("يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً", W/2, 470);
-
-    ctx.fillStyle="#6d7b73"; ctx.font='400 24px "Tajawal", sans-serif';
+    /* العنوان */
+    ctx.fillStyle="#6d7b73"; ctx.font='400 21px "Tajawal", sans-serif';
     ctx.direction="ltr";
-    ctx.fillText("mustafa-abdelrahim.github.io", W/2, 556);
-  });
+    ctx.fillText("mustafa-abdelrahim.github.io", W/2, 568);
+  }
+
+  var img=new Image();
+  img.onload=function(){
+    Promise.all([
+      document.fonts.load('400 44px "Amiri Quran"'),
+      document.fonts.load('500 27px "Tajawal"'),
+      document.fonts.load('400 21px "Tajawal"')
+    ]).catch(function(){}).then(function(){ draw(img); });
+  };
+  img.onerror=function(){ draw(null); };
+  img.src="assets/icons/icon-512.png";
+
   document.getElementById("dl").addEventListener("click", function(){
     var a=document.createElement("a");
-    a.href=c.toDataURL("image/png"); a.download="og.png"; a.click();
+    a.href=c.toDataURL("image/png"); a.download="og-share.png"; a.click();
   });
 })();
 </script>
