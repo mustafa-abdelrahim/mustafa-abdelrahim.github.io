@@ -4,7 +4,7 @@
    every page, every surah, every juz, every data file, the fonts and the
    styles, so the whole text of the site opens with no connection after one
    visit. NOTE: the ?v= numbers below must match the ones in the HTML. */
-var CACHE = 'sadaqah-v67';
+var CACHE = 'sadaqah-v68';
 
 var PAGES = [
   '/', '/adhkar/', '/duas/', '/duas/audio/', '/fatiha/', '/hadith/', '/khatma/', '/khawatir/',
@@ -13,16 +13,17 @@ var PAGES = [
 ];
 
 var ASSETS = [
-  '/assets/app.js?v=72', '/assets/duas-audio.js?v=72', '/assets/fatiha.js?v=72',
-  '/assets/khawatir.js?v=72', '/assets/lessons.js?v=72', '/assets/occasions.js?v=72',
-  '/assets/prayer.js?v=72', '/assets/pwa.js?v=72', '/assets/stories.js?v=72',
-  '/assets/style.css?v=72', '/assets/wird.js?v=72', '/assets/fonts.css', '/manifest.json',
+  '/assets/app.js?v=73', '/assets/duas-audio.js?v=73', '/assets/fatiha.js?v=73',
+  '/assets/khawatir.js?v=73', '/assets/lessons.js?v=73', '/assets/occasions.js?v=73',
+  '/assets/prayer.js?v=73', '/assets/pwa.js?v=73', '/assets/stories.js?v=73',
+  '/assets/style.css?v=73', '/assets/wird.js?v=73', '/assets/search.js?v=73',
+  '/assets/fonts.css', '/manifest.json',
   '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
   '/assets/icons/apple-touch-icon.png', '/assets/icons/maskable-512.png'
 ];
 
 var DATA = [
-  '/data/adhkar.json', '/data/duas-audio.json', '/data/hadith.json', '/data/khawatir.json',
+  '/data/search.json', '/data/adhkar.json', '/data/duas-audio.json', '/data/hadith.json', '/data/khawatir.json',
   '/data/lessons.json', '/data/quran.json', '/data/reciters.json', '/data/stories.json',
   '/data/verses.json', '/data/quran/001.json', '/data/quran/002.json', '/data/quran/003.json',
   '/data/quran/004.json', '/data/quran/005.json', '/data/quran/006.json',

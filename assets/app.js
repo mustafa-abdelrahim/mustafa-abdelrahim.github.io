@@ -65,9 +65,10 @@
   function renderDuas() {
     var wrap = $("#duas-list");
     if (!wrap) return;
-    DUAS.forEach(function (d) {
+    DUAS.forEach(function (d, i) {
       var el = document.createElement("article");
       el.className = "dua-item";
+      el.id = "dua-" + (i + 1);
       var p = document.createElement("p");
       p.className = "text";
       p.textContent = d.t;
@@ -78,6 +79,7 @@
       el.appendChild(s);
       wrap.appendChild(el);
     });
+    openTarget();
   }
 
   /* ------------------------------------------------------------------ *
@@ -258,7 +260,7 @@
     var wrap = $("#ayahs");
     if (!wrap) return;
     wrap.innerHTML = '<p class="loading">جارٍ تحميل السورة…</p>';
-    Promise.all([loadIndex(), loadSurah(num)]).then(function (res) {
+    return Promise.all([loadIndex(), loadSurah(num)]).then(function (res) {
       if (currentSurah !== num) return;
       var s = res[1];
       $("#surah-title").textContent = "سورة " + s.name;
@@ -445,6 +447,26 @@
         stopAudio();
         if (wasPlaying) playSurah();
       });
+    }
+
+    /* رابط من البحث: /quran/#s2:152 يفتح السورة على الآية نفسها */
+    var hm = /^#s(\d{1,3})(?::(\d{1,3}))?$/.exec(location.hash || "");
+    if (hm && +hm[1] >= 1 && +hm[1] <= 114) {
+      var sn = +hm[1], an = hm[2] ? +hm[2] : 0;
+      renderSurah(sn).then(function () {
+        if (currentSurah !== sn) return;
+        var qsec = $("#quran");
+        if (qsec) window.scrollTo({ top: qsec.offsetTop - 60, behavior: "instant" });
+        if (!an) return;
+        highlight(an);
+        var ay = $('.m-ayah[data-n="' + an + '"]');
+        if (ay) {
+          ay.scrollIntoView({ block: "center", behavior: "instant" });
+          ay.classList.add("is-target");
+          setTimeout(function () { ay.classList.remove("is-target"); }, 2600);
+        }
+      }).catch(function () {});
+      return;
     }
 
     var section = $("#quran");
@@ -1467,6 +1489,23 @@
     }).then(done).catch(fail);
   }
 
+  /* الانتقال لهدف من رابط البحث (#h5، #zk-wake-2، #dua-3…) */
+  function openTarget() {
+    var id = String(location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.closest ? el.closest("details") : null;
+    if (d) d.open = true;
+    setTimeout(function () {
+      var t = (el.tagName === "DETAILS" && el.querySelector("summary")) || el;
+      var y = t.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "instant" });
+      el.classList.add("is-target");
+      setTimeout(function () { el.classList.remove("is-target"); }, 2600);
+    }, 90);
+  }
+
   function timesLabel(n) {
     if (n === 1) return "مرة واحدة";
     if (n === 2) return "مرتين";
@@ -1478,10 +1517,10 @@
     if (!box) return;
     var html = "";
     data.sections.forEach(function (sec) {
-      html += '<div class="adhkar-group"><h3 class="adhkar-group-title">' + esc(sec.title) + '</h3><div class="dhikr-list">';
-      sec.items.forEach(function (it) {
+      html += '<div class="adhkar-group" id="zk-' + esc(sec.id) + '"><h3 class="adhkar-group-title">' + esc(sec.title) + '</h3><div class="dhikr-list">';
+      sec.items.forEach(function (it, i) {
         var src = (it.source ? esc(it.source) + " · " : "") + "حصن المسلم " + ar(it.hisn);
-        html += '<div class="dhikr" data-target="' + it.count + '" data-done="0" tabindex="0" role="button" ' +
+        html += '<div class="dhikr" id="zk-' + esc(sec.id) + '-' + i + '" data-target="' + it.count + '" data-done="0" tabindex="0" role="button" ' +
           'aria-label="اضغط لعدّ الذكر">' +
           '<p class="dhikr-text">' + esc(it.text) + '</p>' +
           '<div class="dhikr-foot">' +
@@ -1494,6 +1533,7 @@
       html += "</div></div>";
     });
     box.innerHTML = html;
+    openTarget();
   }
 
   function tapDhikr(card) {
@@ -1526,12 +1566,13 @@
       if (h.narrator) meta.push("عن " + esc(h.narrator));
       if (h.source) meta.push(esc(h.source));
       meta.push("الأربعون النووية " + ar(h.n));
-      html += '<details class="h-item">' +
+      html += '<details class="h-item" id="h' + h.n + '">' +
         '<summary><span class="h-n">' + ar(h.n) + '</span><span class="h-t">' + esc(h.title) + '</span></summary>' +
         '<div class="h-body"><p class="h-text">' + esc(h.text) + '</p>' +
         '<p class="h-meta">' + meta.join(" · ") + '</p></div></details>';
     });
     box.innerHTML = html;
+    openTarget();
   }
 
   function loadLazy(name) {
@@ -1870,6 +1911,14 @@
       }
     }
     initMenu();
+    /* زر الرئيسية في الشريط: في الرئيسية نفسها يرجّع لأول الصفحة */
+    var homeBtn = document.querySelector('.topbar a[href="/"]');
+    if (homeBtn && document.body.getAttribute("data-page") === "home") {
+      homeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); }
+      });
+    }
     initSettings();
     renderHourlyDua();
     renderDuas();

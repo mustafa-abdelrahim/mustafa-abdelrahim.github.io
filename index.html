@@ -38,7 +38,7 @@
 <link rel="preload" href="/assets/fonts/Amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=72">
+<link rel="stylesheet" href="/assets/style.css?v=73">
 <script>try{var d=document.documentElement,t=localStorage.getItem('sadaqah-theme'),f=localStorage.getItem('sadaqah-fs');if(t==='dark')d.setAttribute('data-theme','dark');if(f==='s'||f==='l')d.setAttribute('data-fs',f);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -88,9 +88,14 @@
 <body data-page="home">
 
 <div class="topbar">
+  <div class="topbar-actions">
   <button class="topbar-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
+  <a class="topbar-btn" href="/" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.1 12 4.4l8 6.7"/><path d="M6.7 9.9V19.6h10.6V9.9"/><path d="M10.3 19.6v-4.2h3.4v4.2"/></svg>
+  </a>
+  </div>
   <span class="topbar-brand">
     <span class="topbar-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
@@ -109,16 +114,25 @@
   <a href="/share/">المشاركة</a>
 </nav>
 
-<header class="hero hero-home" id="top">
-  <h1 class="sr-only">صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم</h1>
-  <p class="intro">
-    هذه الصفحة صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم. يُقرأ فيها القرآن الكريم،
-    ويُدعى لهما، ويشترك الزوار في ختمة جماعية تُهدى إليهما.
-  </p>
-  <p class="opening-note">هذا الموقع صدقة لهما، ولكل من قرأ فيه ودعا</p>
-</header>
+<main id="top">
+<h1 class="sr-only">صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم</h1>
+<section class="search-sec" id="search-sec" aria-label="البحث في الموقع">
+  <form class="search-bar" id="search-form" role="search" autocomplete="off">
+    <span class="search-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16.1 16.1L21 21"/></svg>
+    </span>
+    <input class="search-input" id="search-input" type="search" name="q" inputmode="search" enterkeyhint="search"
+      placeholder="ابحث في الموقع…" aria-label="ابحث في الموقع" autocomplete="off">
+    <button class="search-clear" id="search-clear" type="button" aria-label="مسح البحث" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </form>
+</section>
 
-<main>
+<section class="section search-results" id="search-results-sec" hidden aria-live="polite" aria-label="نتائج البحث">
+  <p class="search-count" id="search-count"></p>
+  <ul class="search-list" id="search-list"></ul>
+</section>
 <section class="section" id="fatiha-card" aria-labelledby="fatiha-card-title">
     <div class="card dua-card fatiha-card">
       <p class="eyebrow" id="fatiha-card-title">سورة الفاتحة</p>
@@ -255,6 +269,11 @@
     </svg>
   </div>
   <p>اللهم تقبلهما واجعلهما في ميزان حسناتهما</p>
+  <p class="intro footer-intro">
+    هذه الصفحة صدقة جارية على روح مصطفى أحمد موسى عبد الرحيم وشيرين محمد موسى عبد الرحيم. يُقرأ فيها القرآن الكريم،
+    ويُدعى لهما، ويشترك الزوار في ختمة جماعية تُهدى إليهما.
+  </p>
+  <p class="opening-note footer-note">هذا الموقع صدقة لهما، ولكل من قرأ فيه ودعا</p>
   <p class="footer-small">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </footer>
 
@@ -289,7 +308,7 @@
       </svg>
     </div>
     <div class="drawer-id-row">
-      <img class="drawer-avatar" src="/assets/avatar-192.png?v=72" width="60" height="60" alt="" decoding="async">
+      <img class="drawer-avatar" src="/assets/avatar-192.png?v=73" width="60" height="60" alt="" decoding="async">
       <p class="drawer-name" id="menu-name" dir="ltr">Mostafa Abdelrahim</p>
     </div>
   </div>
@@ -312,8 +331,9 @@
   <p class="drawer-foot">موقع خيرٍ بلا إعلانات ولا تتبّع ولا تسجيل دخول</p>
 </aside>
 
-<script src="/assets/pwa.js?v=72" defer></script>
-<script src="/assets/fatiha.js?v=72" defer></script>
-<script src="/assets/app.js?v=72" defer></script>
+<script src="/assets/pwa.js?v=73" defer></script>
+<script src="/assets/fatiha.js?v=73" defer></script>
+<script src="/assets/app.js?v=73" defer></script>
+<script src="/assets/search.js?v=73" defer></script>
 </body>
 </html>

@@ -159,9 +159,10 @@
       .catch(function () { btn.textContent = "تعذّر"; setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2600); });
   }
 
-  function card(item, i) {
+  function card(item, i, kd) {
     var d = document.createElement("details");
     d.className = "story";
+    d.id = "st-" + kd + "-" + (i + 1);
 
     var s = document.createElement("summary");
     s.appendChild(el("span", "story-n", num(i + 1)));
@@ -259,6 +260,7 @@
   }
 
   var SHEIKH = { prophets: "الشيخ نبيل العوضي", quran: "الشيخ نبيل العوضي", sahaba: "الشيخ نواف السالم" };
+  var HASH0 = location.hash || "";
   var data = null;
   var kind = (location.hash.indexOf("quran") !== -1) ? "quran"
     : (location.hash.indexOf("sahaba") !== -1) ? "sahaba" : "prophets";
@@ -268,8 +270,25 @@
     var list = data[kind] || [];
     body.textContent = "";
     var wrap = el("div", "story-list");
-    list.forEach(function (item, i) { wrap.appendChild(card(item, i)); });
+    list.forEach(function (item, i) { wrap.appendChild(card(item, i, kind)); });
     body.appendChild(wrap);
+    openHashStory();
+  }
+
+  /* رابط من البحث: /stories/#prophets:3 يفتح القصة نفسها */
+  function openHashStory() {
+    var m = /^#(prophets|quran|sahaba):(\d+)$/.exec(HASH0);
+    if (!m) return;
+    var d = document.getElementById("st-" + m[1] + "-" + m[2]);
+    if (!d) return;
+    d.open = true;
+    setTimeout(function () {
+      var t = d.querySelector("summary") || d;
+      var y = t.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "instant" });
+      d.classList.add("is-target");
+      setTimeout(function () { d.classList.remove("is-target"); }, 2600);
+    }, 140);
   }
 
   function setKind(k) {

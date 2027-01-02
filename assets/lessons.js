@@ -122,8 +122,9 @@
       });
   }
 
-  function lessonRow(lesson, index) {
+  function lessonRow(lesson, index, sid) {
     var li = el("li", "lesson");
+    if (sid) li.id = sid + "-" + (index + 1);
     var row = el("div", "lesson-row");
 
     var btn = el("button", "lesson-btn");
@@ -179,8 +180,9 @@
     return li;
   }
 
-  function seriesBlock(ser) {
+  function seriesBlock(ser, sheikhId) {
     var wrap = el("div", "series");
+    wrap.id = "ls-" + sheikhId + "-" + ser.id;
     var btn = el("button", "series-btn");
     btn.type = "button";
     btn.setAttribute("aria-expanded", "false");
@@ -201,7 +203,7 @@
       if (!open && !built) {
         built = true;
         var ol = el("ol", "lesson-list");
-        ser.lessons.forEach(function (l, i) { ol.appendChild(lessonRow(l, i)); });
+        ser.lessons.forEach(function (l, i) { ol.appendChild(lessonRow(l, i, wrap.id)); });
         panel.appendChild(ol);
         var src = el("a", "series-src", "المصدر على أرشيف الإنترنت");
         src.href = ser.source;
@@ -225,10 +227,30 @@
       head.appendChild(el("p", "sheikh-meta", num(s.count) + " درسًا · " + dur(s.minutes)));
       sec.appendChild(head);
       var list = el("div", "series-list");
-      (s.series || []).forEach(function (ser) { list.appendChild(seriesBlock(ser)); });
+      (s.series || []).forEach(function (ser) { list.appendChild(seriesBlock(ser, s.id)); });
       sec.appendChild(list);
       body.appendChild(sec);
     });
+    openHashSeries();
+  }
+
+  /* رابط من البحث: /lessons/#ls-samir-seerah-12 يفتح السلسلة على الدرس */
+  function openHashSeries() {
+    var m = /^#ls-([A-Za-z0-9]+)-([A-Za-z0-9]+)(?:-(\d+))?$/.exec(location.hash || "");
+    if (!m) return;
+    var wrap = document.getElementById("ls-" + m[1] + "-" + m[2]);
+    if (!wrap) return;
+    var btn = wrap.querySelector(".series-btn");
+    if (btn && btn.getAttribute("aria-expanded") !== "true") btn.click();
+    setTimeout(function () {
+      var row = m[3] && document.getElementById(wrap.id + "-" + m[3]);
+      var target = row || wrap;
+      var head = row || btn || wrap;
+      var y = head.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "instant" });
+      target.classList.add("is-target");
+      setTimeout(function () { target.classList.remove("is-target"); }, 2600);
+    }, 300);
   }
 
   fetch("/data/lessons.json", { cache: "force-cache" })

@@ -246,6 +246,7 @@
   function group(g, gi) {
     var d = document.createElement("details");
     d.className = "story kh-group";
+    d.id = "kh-g" + (gi + 1);
     var s = document.createElement("summary");
     s.appendChild(el("span", "story-n", num(gi + 1)));
     s.appendChild(el("span", "story-t", (g.s ? "سورة " : "") + g.name));
@@ -272,6 +273,23 @@
     body2.appendChild(wrap);
     var c = document.getElementById("khawatir-count");
     if (c) c.textContent = num(total) + " حلقة بصوت الشيخ محمد متولي الشعراوي";
+    openHashGroup();
+  }
+
+  /* رابط من البحث: /khawatir/#kh-g12 يفتح السورة المطلوبة */
+  function openHashGroup() {
+    var m = /^#kh-g(\d+)$/.exec(location.hash || "");
+    if (!m) return;
+    var d = document.getElementById("kh-g" + m[1]);
+    if (!d) return;
+    d.open = true;
+    setTimeout(function () {
+      var t = d.querySelector("summary") || d;
+      var y = t.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "instant" });
+      d.classList.add("is-target");
+      setTimeout(function () { d.classList.remove("is-target"); }, 2600);
+    }, 140);
   }
 
   fetch("/data/khawatir.json", { cache: "force-cache" })

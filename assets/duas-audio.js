@@ -72,6 +72,7 @@
 
   function card(item, i, kind) {
     var wrap = el("article", "dua-card");
+    wrap.id = (kind === "quran" ? "qa-" : "sa-") + (i + 1);
     var head = el("div", "dua-head");
     head.appendChild(el("span", "dua-n", num(i + 1)));
     var btn = el("button", "dua-play");
@@ -93,13 +94,30 @@
   }
 
   var data = null;
-  var kind = (location.hash.indexOf("quran") !== -1) ? "quran" : "sunnah";
+  var HASH0 = location.hash || "";
+  var kind = /^#qa-/.test(HASH0) ? "quran"
+    : (HASH0.indexOf("quran") !== -1) ? "quran" : "sunnah";
 
   function render() {
     if (!data) return;
     var list = data[kind] || [];
     body.textContent = "";
     list.forEach(function (item, i) { body.appendChild(card(item, i, kind)); });
+    openHashDua();
+  }
+
+  /* رابط من البحث: /duas/audio/#qa-3 أو #sa-2 */
+  function openHashDua() {
+    var m = /^#(qa|sa)-(\d+)$/.exec(HASH0);
+    if (!m) return;
+    var el2 = document.getElementById(m[1] + "-" + m[2]);
+    if (!el2) return;
+    setTimeout(function () {
+      var y = el2.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "instant" });
+      el2.classList.add("is-target");
+      setTimeout(function () { el2.classList.remove("is-target"); }, 2600);
+    }, 140);
   }
 
   function setKind(k) {
