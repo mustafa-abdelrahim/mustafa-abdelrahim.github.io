@@ -2176,7 +2176,7 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
 .maarif-item .maarif-text{margin:0}
 
 /* ---------- البحث في الرئيسية ---------- */
-.search-sec{max-width:720px;margin:0 auto;padding:14px 20px 0}
+.search-sec{max-width:720px;margin:0 auto;padding:12px 20px 10px}
 .search-bar{
   display:flex;align-items:center;gap:10px;
   height:50px;padding:0 15px;
@@ -2231,6 +2231,20 @@ html[data-theme="dark"] .s-text mark{background:rgba(216,178,94,.28)}
 body.is-searching main > .section:not(#search-results-sec){display:none}
 body.is-searching .hero-home{display:none}
 body.is-searching main > h1.sr-only{display:none}
+
+/* ---------- الأسماء في آخر كل صفحة ---------- */
+.footer-id{max-width:720px;margin:0 auto;padding:0;text-align:center}
+.footer-id .ornament{margin-bottom:8px;opacity:.9}
+.footer-id .ornament svg{width:84px;height:28px}
+.footer-id .name{
+  font-family:var(--font-quran);font-weight:400;
+  font-size:clamp(1.22rem,4.9vw,1.5rem);line-height:1.85;
+  margin:0;color:var(--green);
+}
+.footer-id .name a{color:inherit;text-decoration:none}
+.footer-id .name a:hover,.footer-id .name a:focus-visible{color:var(--green-2)}
+.footer-id .subtitle{margin:6px 0 0;font-size:clamp(.85rem,3vw,.95rem);color:var(--gold);letter-spacing:.04em}
+.footer-id + p{margin-top:16px}
 
 /* ---------- تعريف الصفحة في الآخر ---------- */
 .footer .footer-intro{font-family:var(--font-ui);font-size:.9rem;color:var(--muted);max-width:46ch;margin:18px auto 0;line-height:1.95}
