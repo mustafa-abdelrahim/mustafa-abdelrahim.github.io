@@ -4,7 +4,7 @@
    every page, every surah, every juz, every data file, the fonts and the
    styles, so the whole text of the site opens with no connection after one
    visit. NOTE: the ?v= numbers below must match the ones in the HTML. */
-var CACHE = 'sadaqah-v70';
+var CACHE = 'sadaqah-v72';
 
 var PAGES = [
   '/', '/adhkar/', '/duas/', '/duas/audio/', '/fatiha/', '/hadith/', '/khatma/', '/khawatir/',

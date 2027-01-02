@@ -1395,7 +1395,7 @@
 
       ctx.fillStyle = "#6d7b73";
       ctx.font = '400 30px "Tajawal", sans-serif';
-      ctx.fillText("سورة الفجر ٢٧–٣٠", W / 2, 1010);
+      ctx.fillText("سورة الفجر من ٢٧ إلى ٣٠", W / 2, 1010);
 
       // دعاء
       ctx.fillStyle = "#b8912f";
