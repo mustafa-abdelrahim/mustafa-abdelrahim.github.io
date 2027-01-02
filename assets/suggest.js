@@ -1,52 +1,27 @@
-/* اقتراحات الزوار — شريط في الشريط العلوي، وشيت فيه رسائل مشتركة بين كل الزوار.
+/* اقتراحات الزوار — بيل في الشريط العلوي، والرسالة بتتحفظ لصاحب الصفحة بس.
    التخزين: نفس قاعدة بيانات الختمة (Firestore REST) — document واحد
-   khatma/suggestions جواه array الرسائل، وكل رسالة بتتضاف بشكل atomic. */
+   khatma/suggestions جواه array الرسائل. الموقع مبيعملش أي قراءة للرسائل:
+   مفيش أي شاشة بتعرضها لأي زائر. */
 (function () {
   "use strict";
 
   var FS_KEY = "AIzaSyAabovYNjSzPKwuyxoRdLfHcvkdFVaijAo";
   var DOC = "projects/khatma-mustafa/databases/(default)/documents/khatma/suggestions";
-  var HOST = "https://firestore.googleapis.com/v1/";
+  var COMMIT = "https://firestore.googleapis.com/v1/projects/khatma-mustafa" +
+    "/databases/(default)/documents:commit?key=" + FS_KEY;
   var MAX_CHARS = 240;
-  var GAP_MS = 120 * 1000;
-  var SHOW = 40;
+  var GAP_MS = 60 * 1000;
 
   var openBtn = document.getElementById("suggest-open");
   if (!openBtn) return;
 
-  var sheet = null, listEl = null, formEl = null, inputEl = null, statusEl = null,
+  var sheet = null, formEl = null, inputEl = null, statusEl = null,
       micEl = null, sendEl = null;
-  var loaded = false, loading = false, sending = false;
+  var sending = false, closeTimer = 0;
   var recog = null, listening = false;
 
   function ar(s) {
     return String(s).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
-  }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
-    "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-
-  function rel(ts) {
-    var d = Math.floor((Date.now() - ts) / 1000);
-    if (d < 90) return "الآن";
-    if (d < 3600) {
-      var m = Math.floor(d / 60);
-      return "قبل " + (m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : ar(m) + " دقايق");
-    }
-    if (d < 86400) {
-      var h = Math.floor(d / 3600);
-      return "قبل " + (h === 1 ? "ساعة" : h === 2 ? "ساعتين" : ar(h) + " ساعات");
-    }
-    if (d < 7 * 86400) {
-      var dd = Math.floor(d / 86400);
-      return "قبل " + (dd === 1 ? "يوم" : dd === 2 ? "يومين" : ar(dd) + " أيام");
-    }
-    var dt = new Date(ts);
-    return ar(dt.getDate()) + " " + MONTHS[dt.getMonth()] + " " + ar(dt.getFullYear());
   }
 
   /* ---------------- الشيت ---------------- */
@@ -62,13 +37,15 @@
       '<div class="sheet-head">' +
         '<div class="sheet-title">' +
           '<span id="suggest-title">اقتراحات</span>' +
-          '<span class="sheet-sub">رسائل الزوار — بتظهر للجميع</span>' +
+          '<span class="sheet-sub">رسالتك بتوصل لصاحب الصفحة بس</span>' +
         '</div>' +
         '<button class="sheet-close" id="suggest-close" type="button" aria-label="إغلاق">' +
           '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
         '</button>' +
       '</div>' +
-      '<div class="sheet-body sg-body" id="suggest-list"><p class="loading">بيتم التحميل…</p></div>' +
+      '<div class="sheet-body sg-body" id="suggest-list">' +
+        '<p class="sg-empty">اكتب اقتراحك أو ملاحظتك.<br>الرسالة مش هتظهر لأي زائر تاني.</p>' +
+      '</div>' +
       '<form class="sheet-foot sg-foot" id="suggest-form" autocomplete="off">' +
         '<div class="sg-box">' +
           '<button class="sg-mic" id="suggest-mic" type="button" aria-label="إدخال صوتي" hidden>' +
@@ -84,7 +61,6 @@
 
     document.body.appendChild(sheet);
 
-    listEl = sheet.querySelector("#suggest-list");
     formEl = sheet.querySelector("#suggest-form");
     inputEl = sheet.querySelector("#suggest-text");
     statusEl = sheet.querySelector("#suggest-status");
@@ -112,15 +88,18 @@
 
   function open() {
     if (!sheet) build();
+    clearTimeout(closeTimer);
     sheet.hidden = false;
     document.body.classList.add("sheet-open");
     openBtn.setAttribute("aria-expanded", "true");
     setStatus("");
-    load();
+    sendEl.disabled = false;
     try { sheet.querySelector("#suggest-close").focus({ preventScroll: true }); } catch (e) {}
   }
+
   function close() {
     if (!sheet) return;
+    clearTimeout(closeTimer);
     stopMic();
     sheet.hidden = true;
     document.body.classList.remove("sheet-open");
@@ -132,72 +111,13 @@
     if (e.key === "Escape" && sheet && !sheet.hidden) close();
   });
 
-  /* ---------------- القراءة ---------------- */
-  function render() {
-    if (!listEl) return;
-    if (!loaded) return;
-    if (!msgs.length) {
-      listEl.innerHTML = '<p class="sg-empty">لسه مفيش اقتراحات.<br>كن أول واحد يكتب.</p>';
-      return;
-    }
-    var out = "";
-    msgs.slice(0, SHOW).forEach(function (m) {
-      out += '<article class="sg-item">' +
-        '<p class="sg-text">' + esc(m.t) + '</p>' +
-        '<p class="sg-time">' + rel(m.ts) + '</p>' +
-        '</article>';
-    });
-    if (msgs.length > SHOW) {
-      out += '<p class="sg-empty">بيتم عرض آخر ' + ar(SHOW) + ' رسالة.</p>';
-    }
-    listEl.innerHTML = out;
-  }
-
-  var msgs = [];
-
-  function load() {
-    if (loading) return;
-    loading = true;
-    if (!loaded) listEl.innerHTML = '<p class="loading">بيتم التحميل…</p>';
-    fetch(HOST + DOC + "?key=" + FS_KEY, { cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 404) return { fields: {} };
-        if (!r.ok) throw new Error("read " + r.status);
-        return r.json();
-      })
-      .then(function (d) {
-        var arr = (d && d.fields && d.fields.m && d.fields.m.arrayValue &&
-                   d.fields.m.arrayValue.values) || [];
-        msgs = arr.map(function (v) {
-          var f = (v.mapValue && v.mapValue.fields) || {};
-          return {
-            t: (f.t && f.t.stringValue) || "",
-            ts: Number((f.ts && f.ts.integerValue) || 0)
-          };
-        }).filter(function (m) { return m.t; })
-          .sort(function (a, b) { return b.ts - a.ts; });
-        loaded = true;
-        loading = false;
-        render();
-      })
-      .catch(function () {
-        loading = false;
-        if (!loaded) {
-          listEl.innerHTML = '<p class="sg-empty">مش قادر أحمّل الاقتراحات دلوقتي.<br>جرّب تاني بعد شوية.</p>';
-        }
-      });
-  }
-
   /* ---------------- الإرسال ---------------- */
   function send() {
     if (sending) return;
     var text = String(inputEl.value || "").replace(/\s+/g, " ").trim();
     if (!text) { setStatus("اكتب حاجة الأول"); inputEl.focus(); return; }
     if (text.length > MAX_CHARS) { setStatus("أقصى طول " + ar(MAX_CHARS) + " حرف"); return; }
-    if (/(https?:\/\/|www\.|\bt\.me\b)/i.test(text)) {
-      setStatus("معلش، اللينكات مش مسموحة هنا");
-      return;
-    }
+
     var now = Date.now();
     var last = 0;
     try { last = Number(localStorage.getItem("suggest-last") || 0); } catch (e) {}
@@ -228,22 +148,18 @@
       }]
     };
 
-    fetch(HOST + "documents:commit?key=" + FS_KEY, {
+    fetch(COMMIT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     }).then(function (r) { return r.json(); }).then(function (d) {
       sending = false;
-      sendEl.disabled = false;
       if (d && d.error) throw new Error(d.error.status || "commit");
       try { localStorage.setItem("suggest-last", String(now)); } catch (e) {}
-      msgs.unshift({ t: text, ts: now });
-      loaded = true;
-      render();
       inputEl.value = "";
       inputEl.style.height = "auto";
       setStatus("تم الإرسال. شكرًا لك.");
-      if (listEl) listEl.scrollTop = 0;
+      closeTimer = setTimeout(close, 1900);
     }).catch(function () {
       sending = false;
       sendEl.disabled = false;
@@ -273,7 +189,7 @@
     recog.onend = function () {
       listening = false;
       micEl.classList.remove("on");
-      setStatus("");
+      if (statusEl && statusEl.textContent === "بتسمع… اتكلم") setStatus("");
       inputEl.focus();
     };
     try { recog.start(); } catch (e) { listening = false; }
