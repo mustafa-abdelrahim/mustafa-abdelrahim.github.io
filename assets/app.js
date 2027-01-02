@@ -1843,7 +1843,7 @@
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#121a16" : "#0f3d2e");
+    if (m) m.setAttribute("content", "#232429");
   }
   function applyFs(size) {
     if (size === "s" || size === "l") document.documentElement.setAttribute("data-fs", size);
