@@ -343,6 +343,31 @@
     if (st.onShow) st.onShow(st.cur, !!byUser);
   }
 
+  function setupSwipe(st, el) {
+    if (!el) return;
+    var x0 = 0, y0 = 0, t0 = 0, live = false, swipedAt = 0;
+    el.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { live = false; return; }
+      live = true;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    el.addEventListener("touchcancel", function () { live = false; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (!live) return;
+      live = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t || st.pages.length < 2) return;
+      if (Date.now() - t0 > 900) return;
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      swipedAt = Date.now();
+      showPage(st, st.cur + (dx > 0 ? 1 : -1), true);
+    }, { passive: true });
+    el.addEventListener("click", function (e) {
+      if (Date.now() - swipedAt < 500) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+  }
+
   function setupPages(mushaf, opts) {
     if (opts.scope) {
       Array.prototype.slice.call(document.querySelectorAll(opts.scope + " .pager")).forEach(function (el) { el.remove(); });
@@ -353,6 +378,7 @@
                budget: opts.budget, onShow: opts.onShow, ui: ui };
     ui.prev.addEventListener("click", function () { showPage(st, st.cur - 1, true); });
     ui.next.addEventListener("click", function () { showPage(st, st.cur + 1, true); });
+    setupSwipe(st, mushaf);
     layoutPages(st);
     return st;
   }
