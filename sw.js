@@ -4,7 +4,7 @@
    every page, every surah, every juz, every data file, the fonts and the
    styles, so the whole text of the site opens with no connection after one
    visit. NOTE: the ?v= numbers below must match the ones in the HTML. */
-var CACHE = 'sadaqah-v94';
+var CACHE = 'sadaqah-v95';
 
 var PAGES = [
   '/', '/adhkar/', '/duas/', '/duas/audio/', '/fatiha/', '/hadith/', '/khatma/', '/khawatir/',
@@ -13,10 +13,10 @@ var PAGES = [
 ];
 
 var ASSETS = [
-  '/assets/app.js?v=94', '/assets/suggest.js?v=94', '/assets/duas-audio.js?v=94', '/assets/fatiha.js?v=94',
-  '/assets/khawatir.js?v=94', '/assets/lessons.js?v=94', '/assets/occasions.js?v=94',
-  '/assets/prayer.js?v=94', '/assets/pwa.js?v=94', '/assets/stories.js?v=94',
-  '/assets/style.css?v=94', '/assets/wird.js?v=94', '/assets/search.js?v=94',
+  '/assets/app.js?v=95', '/assets/suggest.js?v=95', '/assets/duas-audio.js?v=95', '/assets/fatiha.js?v=95',
+  '/assets/khawatir.js?v=95', '/assets/lessons.js?v=95', '/assets/occasions.js?v=95',
+  '/assets/prayer.js?v=95', '/assets/pwa.js?v=95', '/assets/stories.js?v=95',
+  '/assets/style.css?v=95', '/assets/wird.js?v=95', '/assets/search.js?v=95',
   '/assets/fonts.css', '/assets/fonts/IBMPlexSansArabic-400-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-500-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-600-arabic.woff2', '/assets/fonts/IBMPlexSansArabic-700-arabic.woff2', '/manifest.json',
   '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
   '/assets/icons/apple-touch-icon.png', '/assets/icons/maskable-512.png'
