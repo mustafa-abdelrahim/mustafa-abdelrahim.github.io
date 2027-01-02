@@ -2303,3 +2303,33 @@ html[data-theme="dark"] .dua-item{
 }
 html[data-theme="dark"] .topbar::after{box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .topbar-btn{width:38px;height:38px}
+
+/* ============ لون الخط الجانبي + لون التظليل الغامق ============ */
+:root{
+  --accent:#A6402A;          /* أحمر طوبي دافئ للخط الجانبي */
+  --active-fill:#1a1a18;     /* درجة أسود للبيل النشط ومربعات الختمة المكتملة */
+  --active-fill-2:#2b2b27;
+  --active-ink:#f7f1e2;
+}
+html[data-theme="dark"]{
+  --accent:#C05C40;
+  --active-fill:#2c2c29;
+  --active-fill-2:#3a3a36;
+  --active-ink:#f4efe6;
+}
+.nav a.is-current,
+.tab.is-active{
+  background:var(--active-fill);border-color:var(--active-fill);color:var(--active-ink);
+}
+.nav a.is-current{box-shadow:0 2px 10px -6px rgba(0,0,0,.55)}
+.nav a.is-current:hover,
+.nav a.is-current:focus-visible{background:var(--active-fill-2);border-color:var(--active-fill-2)}
+html[data-theme="dark"] .nav a.is-current,
+html[data-theme="dark"] .nav a.is-current:hover,
+html[data-theme="dark"] .tab.is-active{
+  background:var(--active-fill);border-color:var(--active-fill);color:var(--active-ink);
+}
+.juz.done,
+html[data-theme="dark"] .juz.done{
+  background:var(--active-fill);border-color:var(--active-fill);color:var(--active-ink);
+}
