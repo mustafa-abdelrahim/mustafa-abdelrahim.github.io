@@ -1986,3 +1986,61 @@ html[data-theme="dark"] .sheet .mushaf{box-shadow:none;border-color:var(--gold)}
   opacity:.85;
 }
 html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
+
+/* ---------- الشريط العلوي: اسم التطبيق والنجمة على أقصى اليسار ---------- */
+.topbar-brand{
+  display:flex;align-items:center;gap:6px;
+  padding-inline-start:8px;
+  margin-inline-end:auto;
+}
+.topbar-mark{
+  position:static;left:auto;transform:none;
+  color:var(--gold);display:grid;place-items:center;opacity:.85;
+}
+.topbar-name{
+  font-family:var(--font-quran);
+  font-size:.95rem;
+  line-height:1;
+  color:var(--green);
+  opacity:.9;
+  white-space:nowrap;
+}
+
+/* ---------- معلومات اليوم في القائمة الجانبية ---------- */
+.drawer-deen{
+  margin:2px 0 4px;
+  padding:10px 12px 11px;
+  border:1px solid var(--gold-line);
+  border-radius:6px;
+  background:var(--card);
+  text-align:center;
+}
+.drawer-deen-date{
+  margin:0 0 7px;
+  font-size:.72rem;
+  line-height:1.6;
+  color:var(--gold);
+  letter-spacing:0;
+}
+.drawer-deen-ayah{
+  margin:0;
+  font-family:var(--font-quran);
+  font-size:.92rem;
+  line-height:1.95;
+  color:var(--green);
+}
+.drawer-deen-dhikr{
+  margin:9px 0 0;
+  padding-top:8px;
+  border-top:1px solid var(--gold-line);
+  font-size:.8rem;
+  line-height:1.85;
+  color:var(--ink);
+  opacity:.9;
+}
+.drawer-deen-src{
+  margin:4px 0 0;
+  font-size:.66rem;
+  line-height:1.6;
+  color:var(--muted);
+}

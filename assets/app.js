@@ -1825,3 +1825,67 @@
     init();
   }
 })();
+
+/* ------------------------------------------------------------------ *
+ *  معلومات اليوم في القائمة الجانبية: التاريخ الهجري وآية وذكر
+ *  كلها من ملفات الموقع المحفوظة، فتشتغل من غير نت.
+ * ------------------------------------------------------------------ */
+(function () {
+  var box = document.getElementById("drawer-deen");
+  if (!box) return;
+
+  var dateEl = document.getElementById("deen-date");
+  var ayahEl = document.getElementById("deen-ayah");
+  var ayahSrc = document.getElementById("deen-ayah-src");
+  var dhikrEl = document.getElementById("deen-dhikr");
+  var dhikrSrc = document.getElementById("deen-dhikr-src");
+
+  function arabicNum(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+
+  var now = new Date();
+  var dayNo = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000) + now.getFullYear() * 400;
+
+  try {
+    var hij = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",
+      { day: "numeric", month: "long", year: "numeric" }).format(now);
+    dateEl.textContent = hij.replace(/\s*هـ\s*$/, "") + " هـ";
+  } catch (e) {
+    dateEl.textContent = "";
+  }
+
+  function loadJSON(url, key, cb) {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+    if (cached) { try { cb(cached); } catch (e) {} }
+    fetch(url, { cache: "force-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {}
+        cb(d);
+      })
+      .catch(function () {});
+  }
+
+  loadJSON("/data/verses.json", "deen-verses", function (d) {
+    var list = (d && d.verses) || [];
+    if (!list.length) return;
+    var v = list[dayNo % list.length];
+    ayahEl.textContent = "﴿ " + v.text + " ﴾";
+    ayahSrc.textContent = "سورة " + v.surahName + " · الآية " + arabicNum(v.ayah);
+  });
+
+  loadJSON("/data/adhkar.json", "deen-adhkar", function (d) {
+    var items = [];
+    ((d && d.sections) || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) {
+        if (it && it.text && it.source && it.text.length <= 110) items.push(it);
+      });
+    });
+    if (!items.length) return;
+    var pick = items[(dayNo * 7 + 3) % items.length];
+    dhikrEl.textContent = pick.text;
+    dhikrSrc.textContent = pick.source;
+  });
+})();
