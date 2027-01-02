@@ -465,7 +465,7 @@
                budget: opts.budget, onShow: opts.onShow, ui: ui };
     ui.prev.addEventListener("click", function () { showPage(st, st.cur - 1, true); });
     ui.next.addEventListener("click", function () { showPage(st, st.cur + 1, true); });
-    setupSwipe(st, mushaf);
+    setupSwipe(st, opts.swipeTarget || mushaf);
     layoutPages(st);
     return st;
   }
@@ -547,6 +547,7 @@
       wrap.appendChild(page);
       quranState = setupPages(page, {
         scope: ".reader",
+        swipeTarget: document.querySelector(".reader"),
         anchor: document.querySelector(".reciter-row") || document.querySelector(".reader-head"),
         budget: quranBudget,
         onShow: function (i, byUser) {
@@ -1294,6 +1295,7 @@
     var sheet = $("#juz-sheet");
     juzState = setupPages(page, {
       scope: "#juz-sheet",
+      swipeTarget: body,
       anchor: sheet.querySelector(".sheet-head"),
       budget: juzBudget,
       onShow: function () { body.scrollTop = 0; }
