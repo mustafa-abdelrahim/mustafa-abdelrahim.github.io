@@ -2337,3 +2337,21 @@ body[data-page="quran"] .tab,
 body[data-page="quran"] .index-toggle,
 body[data-page="quran"] .play-all,
 body[data-page="quran"] .reciter-select{border-radius:999px}
+
+/* ---------- صفحات المصحف ---------- */
+.mpages{display:block}
+.mpage[hidden]{display:none}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px}
+.pager[hidden]{display:none}
+.pager-btn{
+  flex:0 0 auto;padding:7px 16px;border:1px solid var(--gold-line);border-radius:999px;
+  background:var(--card);color:var(--green);font:inherit;font-size:.84rem;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s ease,border-color .15s ease;
+}
+.pager-btn:hover:not(:disabled){background:rgba(184,145,47,.12);border-color:var(--gold-soft)}
+.pager-btn:disabled{opacity:.42;cursor:default;background:transparent}
+.pager-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pager-num{font-size:.78rem;color:var(--muted);white-space:nowrap}
+html[data-theme="dark"] .pager-btn{background:rgba(255,255,255,.05);color:var(--ink)}
+html[data-theme="dark"] .pager-btn:hover:not(:disabled){background:rgba(255,255,255,.09)}
+#juz-sheet .pager{margin:0;padding:8px 18px 6px;flex:0 0 auto;max-width:720px;width:100%;margin:0 auto}
