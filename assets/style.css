@@ -2043,3 +2043,131 @@ html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
   line-height:1.6;
   color:var(--muted);
 }
+
+/* ---------- معلومات اليوم في الرئيسية ---------- */
+.hero-home .intro{margin-top:0}
+.hero-deen{
+  margin:clamp(20px,5vw,28px) auto 0;
+  max-width:44ch;
+  padding:clamp(15px,4.2vw,21px) clamp(15px,4.2vw,21px) clamp(17px,4.6vw,23px);
+  border:1px solid var(--gold-line);
+  border-radius:var(--radius);
+  background:var(--card);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.hero-deen-date{
+  margin:0 0 10px;
+  font-size:.76rem;
+  line-height:1.6;
+  color:var(--gold);
+}
+.hero-deen-ayah{
+  margin:0;
+  font-family:var(--font-quran);
+  font-size:clamp(1.06rem,4.4vw,1.24rem);
+  line-height:2.1;
+  color:var(--green);
+}
+.hero-deen-src{
+  margin:6px 0 0;
+  font-size:.7rem;
+  line-height:1.6;
+  color:var(--muted);
+}
+.hero-deen-dhikr{
+  margin:14px 0 0;
+  padding-top:12px;
+  border-top:1px solid var(--gold-line);
+  font-size:.86rem;
+  line-height:1.95;
+  color:var(--ink);
+  opacity:.9;
+}
+
+/* ---------- معلومات دينية ---------- */
+.maarif-card{margin-bottom:16px}
+.maarif-card:last-child{margin-bottom:0}
+.maarif-h{
+  margin:0;
+  font-size:clamp(1.06rem,4.2vw,1.2rem);
+  font-weight:700;
+  color:var(--green);
+  line-height:1.6;
+}
+.maarif-sub{margin:6px 0 0;font-size:.82rem;line-height:1.85;color:var(--muted)}
+.maarif-group{
+  margin:18px 0 0;
+  font-size:.78rem;
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.maarif-group::after{
+  content:"";
+  flex:1 1 auto;
+  height:1px;
+  background:var(--gold-line);
+}
+.maarif-list{display:grid;gap:0;margin-top:2px}
+.maarif-row{border-bottom:1px solid var(--gold-line)}
+.maarif-row:last-child{border-bottom:0}
+.maarif-row summary{
+  cursor:pointer;
+  list-style:none;
+  padding:11px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  line-height:1.7;
+  color:var(--green);
+}
+.maarif-row summary::-webkit-details-marker{display:none}
+.maarif-row summary::after{
+  content:"+";
+  margin-inline-start:auto;
+  flex:0 0 auto;
+  font-size:.95rem;
+  line-height:1;
+  color:var(--gold);
+}
+.maarif-row[open] summary::after{content:"−"}
+.maarif-row-t{min-width:0}
+.maarif-row-body{padding:0 0 14px}
+.maarif-text{
+  margin:0;
+  font-family:var(--font-quran);
+  font-size:clamp(1rem,4vw,1.12rem);
+  line-height:2.15;
+  color:var(--green);
+  white-space:pre-line;
+}
+.maarif-meta{margin:9px 0 0;font-size:.74rem;line-height:1.8;color:var(--muted)}
+.maarif-meta a{color:var(--gold)}
+.maarif-note{margin:12px 0 0;font-size:.8rem;line-height:1.9;color:var(--muted)}
+.maarif-count{margin:8px 0 0;font-size:.76rem;color:var(--gold)}
+.maarif-foot{margin:14px 0 0}
+.maarif-link{
+  display:inline-block;
+  padding:9px 16px;
+  border:1px solid var(--gold-line);
+  border-radius:999px;
+  font-size:.86rem;
+  color:var(--green);
+  text-decoration:none;
+}
+.maarif-link:hover,.maarif-link:focus-visible{border-color:var(--gold-soft)}
+.maarif-eps{
+  margin:0;
+  padding-inline-start:20px;
+  font-size:.84rem;
+  line-height:2;
+  color:var(--ink);
+}
+.maarif-eps li{padding-inline-start:2px}
+.maarif-ep-m{color:var(--muted);font-size:.78rem}
+.maarif-item{padding:12px 0;border-bottom:1px solid var(--gold-line)}
+.maarif-item:last-child{border-bottom:0}
+.maarif-item .maarif-text{margin:0}
