@@ -39,27 +39,59 @@
     countEl.hidden = false;
   }
 
+  /* ---------- عدّاد محلي أولًا: يشتغل من غير نت ويتزامن لما يرجع ---------- */
+  var K_LOCAL = "fatiha-local";
+  function localState() {
+    try {
+      var o = JSON.parse(localStorage.getItem(K_LOCAL) || "{}");
+      return { n: Number(o.n) || 0, p: Number(o.p) || 0 };
+    } catch (e) { return { n: 0, p: 0 }; }
+  }
+  function setLocalState(o) { try { localStorage.setItem(K_LOCAL, JSON.stringify(o)); } catch (e) {} }
+  function showLocal() {
+    var L = localState();
+    var total = (L.n || 0) + (L.p || 0);
+    if (total > 0) showCount(total);
+  }
+
   function readCount() {
     return fetch(DOC + "?key=" + FS_KEY + "&mask.fieldPaths=n", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var v = d && d.fields && d.fields.n && d.fields.n.integerValue;
-        if (v) showCount(v);
+        var L = localState();
+        if (v) { L.n = Number(v) || 0; setLocalState(L); }
+        var total = (L.n || 0) + (L.p || 0);
+        if (total > 0) showCount(total);
       })
-      .catch(function () {});
+      .catch(function () { showLocal(); });
   }
 
-  function bump() {
+  function bump(by) {
+    var step = Number(by) > 0 ? Number(by) : 1;
     return fetch(HOST + "projects/" + FS_PROJECT +
       "/databases/(default)/documents:commit?key=" + FS_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ writes: [{ transform: { document: DOC_PATH, fieldTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] } }] })
+      body: JSON.stringify({ writes: [{ transform: { document: DOC_PATH, fieldTransforms: [{ fieldPath: "n", increment: { integerValue: String(step) } }] } }] })
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.error) throw new Error(d.error.status || "commit");
       return d;
     });
   }
+
+  function flushPending() {
+    var L = localState();
+    if (!L.p) return Promise.resolve();
+    return bump(L.p).then(function () {
+      var L2 = localState();
+      L2.p = 0;
+      setLocalState(L2);
+      return readCount();
+    }).catch(function () {});
+  }
+
+  window.addEventListener("online", function () { flushPending(); });
 
   fetch("/data/quran/001.json", { cache: "force-cache" })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
@@ -68,7 +100,8 @@
       wrap.innerHTML = '<p class="loading">تعذّر تحميل السورة. جرّب تحديث الصفحة.</p>';
     });
 
-  readCount();
+  showLocal();
+  flushPending().then(readCount, readCount);
 
   var done = false;
   try { done = sessionStorage.getItem("sadaqah-fatiha") === "1"; } catch (e) {}
@@ -77,14 +110,20 @@
   btn.addEventListener("click", function () {
     if (btn.disabled) return;
     btn.disabled = true;
-    btn.textContent = "…";
-    bump().then(function () {
-      try { sessionStorage.setItem("sadaqah-fatiha", "1"); } catch (e) {}
-      btn.textContent = "تم";
+
+    /* العدّ على الجهاز فورًا، والتزامن بعد كده */
+    var L = localState();
+    L.p = (L.p || 0) + 1;
+    setLocalState(L);
+    showCount((L.n || 0) + L.p);
+    try { sessionStorage.setItem("sadaqah-fatiha", "1"); } catch (e) {}
+    btn.textContent = "تم";
+
+    bump(1).then(function () {
+      var L2 = localState();
+      L2.p = Math.max(0, (L2.p || 0) - 1);
+      setLocalState(L2);
       return readCount();
-    }).catch(function () {
-      btn.disabled = false;
-      btn.textContent = "قرأتها";
-    });
+    }).catch(function () {});
   });
 })();

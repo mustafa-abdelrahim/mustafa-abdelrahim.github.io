@@ -1,41 +1,93 @@
 /* Service worker for صدقة جارية.
    Pages are network-first, so a new deploy always wins and no visitor is
-   ever locked to an old version. Pages are precached so an installed app
-   can open any section offline. */
-var CACHE = 'sadaqah-v53';
+   ever locked to an old version. Everything else is precached on install:
+   every page, every surah, every juz, every data file, the fonts and the
+   styles, so the whole text of the site opens with no connection after one
+   visit. NOTE: the ?v= numbers below must match the ones in the HTML. */
+var CACHE = 'sadaqah-v54';
 
-var PAGES = ['/', '/quran/', '/duas/', '/adhkar/', '/hadith/', '/khatma/', '/tasbih/', '/share/', '/prayer/', '/ayah/', '/wird/', '/occasions/', '/lessons/', '/stories/', '/duas/audio/', '/fatiha/', '/khawatir/'];
-var ASSETS = [
-  '/assets/style.css?v=55',
-  '/assets/app.js?v=55',
-  '/assets/pwa.js?v=55',
-  '/assets/fonts.css',
-  '/data/verses.json',
-  '/data/quran/index.json',
-  '/data/lessons.json',
-  '/data/reciters.json',
-  '/data/stories.json',
-  '/data/duas-audio.json',
-  '/data/khawatir.json',
-  '/assets/prayer.js?v=55',
-  '/assets/ayah.js?v=55',
-  '/assets/wird.js?v=55',
-  '/assets/occasions.js?v=55',
-  '/assets/lessons.js?v=55',
-  '/assets/stories.js?v=55',
-  '/assets/duas-audio.js?v=55',
-  '/assets/fatiha.js?v=55',
-  '/assets/khawatir.js?v=55',
-  '/manifest.json',
-  '/assets/icons/icon-192.png'
+var PAGES = [
+  '/', '/adhkar/', '/ayah/', '/duas/', '/duas/audio/', '/fatiha/', '/hadith/', '/khatma/',
+  '/khawatir/', '/lessons/', '/occasions/', '/prayer/', '/quran/', '/share/', '/stories/',
+  '/tasbih/', '/wird/'
 ];
+
+var ASSETS = [
+  '/assets/app.js?v=59', '/assets/ayah.js?v=59', '/assets/duas-audio.js?v=59',
+  '/assets/fatiha.js?v=59', '/assets/khawatir.js?v=59', '/assets/lessons.js?v=59',
+  '/assets/occasions.js?v=59', '/assets/prayer.js?v=59', '/assets/pwa.js?v=59',
+  '/assets/stories.js?v=59', '/assets/style.css?v=59', '/assets/wird.js?v=59',
+  '/assets/fonts.css', '/manifest.json', '/assets/icons/icon-192.png',
+  '/assets/icons/icon-512.png', '/assets/icons/apple-touch-icon.png',
+  '/assets/icons/maskable-512.png'
+];
+
+var DATA = [
+  '/data/adhkar.json', '/data/duas-audio.json', '/data/hadith.json', '/data/khawatir.json',
+  '/data/lessons.json', '/data/quran.json', '/data/reciters.json', '/data/stories.json',
+  '/data/verses.json', '/data/quran/001.json', '/data/quran/002.json', '/data/quran/003.json',
+  '/data/quran/004.json', '/data/quran/005.json', '/data/quran/006.json',
+  '/data/quran/007.json', '/data/quran/008.json', '/data/quran/009.json',
+  '/data/quran/010.json', '/data/quran/011.json', '/data/quran/012.json',
+  '/data/quran/013.json', '/data/quran/014.json', '/data/quran/015.json',
+  '/data/quran/016.json', '/data/quran/017.json', '/data/quran/018.json',
+  '/data/quran/019.json', '/data/quran/020.json', '/data/quran/021.json',
+  '/data/quran/022.json', '/data/quran/023.json', '/data/quran/024.json',
+  '/data/quran/025.json', '/data/quran/026.json', '/data/quran/027.json',
+  '/data/quran/028.json', '/data/quran/029.json', '/data/quran/030.json',
+  '/data/quran/031.json', '/data/quran/032.json', '/data/quran/033.json',
+  '/data/quran/034.json', '/data/quran/035.json', '/data/quran/036.json',
+  '/data/quran/037.json', '/data/quran/038.json', '/data/quran/039.json',
+  '/data/quran/040.json', '/data/quran/041.json', '/data/quran/042.json',
+  '/data/quran/043.json', '/data/quran/044.json', '/data/quran/045.json',
+  '/data/quran/046.json', '/data/quran/047.json', '/data/quran/048.json',
+  '/data/quran/049.json', '/data/quran/050.json', '/data/quran/051.json',
+  '/data/quran/052.json', '/data/quran/053.json', '/data/quran/054.json',
+  '/data/quran/055.json', '/data/quran/056.json', '/data/quran/057.json',
+  '/data/quran/058.json', '/data/quran/059.json', '/data/quran/060.json',
+  '/data/quran/061.json', '/data/quran/062.json', '/data/quran/063.json',
+  '/data/quran/064.json', '/data/quran/065.json', '/data/quran/066.json',
+  '/data/quran/067.json', '/data/quran/068.json', '/data/quran/069.json',
+  '/data/quran/070.json', '/data/quran/071.json', '/data/quran/072.json',
+  '/data/quran/073.json', '/data/quran/074.json', '/data/quran/075.json',
+  '/data/quran/076.json', '/data/quran/077.json', '/data/quran/078.json',
+  '/data/quran/079.json', '/data/quran/080.json', '/data/quran/081.json',
+  '/data/quran/082.json', '/data/quran/083.json', '/data/quran/084.json',
+  '/data/quran/085.json', '/data/quran/086.json', '/data/quran/087.json',
+  '/data/quran/088.json', '/data/quran/089.json', '/data/quran/090.json',
+  '/data/quran/091.json', '/data/quran/092.json', '/data/quran/093.json',
+  '/data/quran/094.json', '/data/quran/095.json', '/data/quran/096.json',
+  '/data/quran/097.json', '/data/quran/098.json', '/data/quran/099.json',
+  '/data/quran/100.json', '/data/quran/101.json', '/data/quran/102.json',
+  '/data/quran/103.json', '/data/quran/104.json', '/data/quran/105.json',
+  '/data/quran/106.json', '/data/quran/107.json', '/data/quran/108.json',
+  '/data/quran/109.json', '/data/quran/110.json', '/data/quran/111.json',
+  '/data/quran/112.json', '/data/quran/113.json', '/data/quran/114.json',
+  '/data/quran/index.json', '/data/juz/01.json', '/data/juz/02.json', '/data/juz/03.json',
+  '/data/juz/04.json', '/data/juz/05.json', '/data/juz/06.json', '/data/juz/07.json',
+  '/data/juz/08.json', '/data/juz/09.json', '/data/juz/10.json', '/data/juz/11.json',
+  '/data/juz/12.json', '/data/juz/13.json', '/data/juz/14.json', '/data/juz/15.json',
+  '/data/juz/16.json', '/data/juz/17.json', '/data/juz/18.json', '/data/juz/19.json',
+  '/data/juz/20.json', '/data/juz/21.json', '/data/juz/22.json', '/data/juz/23.json',
+  '/data/juz/24.json', '/data/juz/25.json', '/data/juz/26.json', '/data/juz/27.json',
+  '/data/juz/28.json', '/data/juz/29.json', '/data/juz/30.json',
+  '/assets/fonts/Amiri-400-arabic.woff2', '/assets/fonts/Amiri-400-latin.woff2',
+  '/assets/fonts/Tajawal-400-arabic.woff2', '/assets/fonts/Tajawal-400-latin.woff2',
+  '/assets/fonts/Tajawal-500-arabic.woff2', '/assets/fonts/Tajawal-500-latin.woff2',
+  '/assets/fonts/Tajawal-700-arabic.woff2', '/assets/fonts/Tajawal-700-latin.woff2'
+];
+
+var ALL = PAGES.concat(ASSETS, DATA);
 
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     var c = await caches.open(CACHE);
-    await Promise.all(PAGES.concat(ASSETS).map(function (u) {
-      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
-    }));
+    /* بنحمّل على دفعات عشان الراوتر والموبايل ما يتخنقوش */
+    for (var i = 0; i < ALL.length; i += 8) {
+      await Promise.all(ALL.slice(i, i + 8).map(function (u) {
+        return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+      }));
+    }
     await self.skipWaiting();
   })());
 });
@@ -66,7 +118,8 @@ self.addEventListener('fetch', function (event) {
         }
         return fresh;
       } catch (e) {
-        var cached = await caches.match(req) || await caches.match(url.pathname) || await caches.match('/');
+        var cached = await caches.match(req) || await caches.match(url.pathname) ||
+          await caches.match(url.pathname + '/') || await caches.match('/');
         if (cached) return cached;
         return new Response(
           '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
@@ -82,7 +135,6 @@ self.addEventListener('fetch', function (event) {
   event.respondWith((async function () {
     var cached = await caches.match(req);
     if (cached) {
-      /* حدّث النسخة المحفوظة في الخلفية */
       fetch(req).then(function (res) {
         if (res && res.ok && res.type === 'basic') {
           return caches.open(CACHE).then(function (c) { return c.put(req, res.clone()); });

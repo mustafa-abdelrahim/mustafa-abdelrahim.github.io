@@ -472,9 +472,60 @@
     "/databases/(default)/documents/khatma";
   var TOTAL_JUZ = 30;
 
-  var khatma = { state: {}, meta: { completed: 0, totals: {}, rounds: [] }, ok: false, lastLoad: 0, archiving: false };
+  var khatma = { state: {}, meta: { completed: 0, totals: {}, rounds: [] }, ok: false, lastLoad: 0, archiving: false, stale: false };
   var juzCache = {};
   var openJuz = 0;
+
+  /* ---------- نسخة محلية من الختمة: الصفحة تفتح وتتحفظ من غير نت ---------- */
+  var K_CACHE = "khatma-cache", K_PENDING = "khatma-pending";
+
+  function saveCache() {
+    try {
+      localStorage.setItem(K_CACHE, JSON.stringify({ state: khatma.state, meta: khatma.meta, at: Date.now() }));
+    } catch (e) {}
+  }
+  function loadCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(K_CACHE) || "null");
+      if (o && o.state && typeof o.state === "object") {
+        khatma.state = o.state;
+        if (o.meta) khatma.meta = o.meta;
+        khatma.ok = true;
+        khatma.stale = true;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function pendingList() {
+    try { var l = JSON.parse(localStorage.getItem(K_PENDING) || "[]"); return Array.isArray(l) ? l : []; }
+    catch (e) { return []; }
+  }
+  function setPending(l) { try { localStorage.setItem(K_PENDING, JSON.stringify(l)); } catch (e) {} }
+  function queueOp(op) {
+    op.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    var l = pendingList(); l.push(op); setPending(l);
+  }
+  function dropPending(id) {
+    setPending(pendingList().filter(function (x) { return x.id !== id; }));
+  }
+  function flushPending() {
+    var l = pendingList();
+    if (!l.length) return Promise.resolve();
+    return l.reduce(function (chain, op) {
+      return chain.then(function () {
+        var p;
+        if (op.t === "done") p = fsWrite(op.juz, op.payload);
+        else if (op.t === "del") p = fsDelete(op.juz);
+        else if (op.t === "credit") p = creditReader(op.name);
+        else p = Promise.resolve();
+        return p.then(function () { dropPending(op.id); });
+      });
+    }, Promise.resolve()).catch(function () {});
+  }
+  function syncKhatma() {
+    return flushPending().then(function () { return fsLoad(); });
+  }
 
   var clientId = (function () {
     try {
@@ -538,7 +589,9 @@
         khatma.state = st;
         khatma.meta = meta;
         khatma.ok = true;
+        khatma.stale = false;
         khatma.lastLoad = Date.now();
+        saveCache();
         renderKhatma();
         if (openJuz) updateSheetFoot();
       });
@@ -1013,19 +1066,23 @@
   function markDone(juz, name) {
     var payload = { done: true, doneTs: Date.now() };
     if (name) payload.name = name;
-    sheetMsg("جارٍ الحفظ…");
+
+    /* الحفظ على الجهاز الأول، عشان يشتغل من غير نت */
+    var prev = khatma.state[juz] || {};
+    khatma.state[juz] = { name: prev.name || name || "", done: true, ts: payload.doneTs };
+    khatma.ok = true;
+    if (name) { var m = mine(); m[juz] = name; setMine(m); }
+    saveCache();
+    renderKhatma();
+    updateSheetFoot();
+    closeSheet();
+    var grid = $("#khatma");
+    if (grid) window.scrollTo({ top: grid.offsetTop - 60, behavior: "smooth" });
+    setKhatmaStatus("تمّ الجزء " + ar(juz) + ". تقبّل الله.");
+
+    var who = prev.name || name || "زائر";
     return fsWrite(juz, payload).then(function () {
-      if (name) {
-        var m = mine(); m[juz] = name; setMine(m);
-      }
-      var who = (khatma.state[juz] && khatma.state[juz].name) || name || "زائر";
       creditReader(who).then(function () { fsLoad().catch(function () {}); });
-      renderKhatma();
-      updateSheetFoot();
-      closeSheet();
-      var grid = $("#khatma");
-      if (grid) window.scrollTo({ top: grid.offsetTop - 60, behavior: "smooth" });
-      setKhatmaStatus("تمّ الجزء " + ar(juz) + ". تقبّل الله.");
       return archiveRoundIfComplete().then(function (archived) {
         if (archived) {
           fsLoad().catch(function () {});
@@ -1033,13 +1090,17 @@
         }
       }).catch(function () {});
     }).catch(function () {
-      sheetMsg("تعذّر الحفظ. تحقّق من الاتصال وحاول مرة أخرى.", true);
+      queueOp({ t: "done", juz: juz, payload: payload });
+      queueOp({ t: "credit", name: who });
+      setKhatmaStatus("تمّ الجزء " + ar(juz) + " على جهازك، وهيتزامن مع الختمة أول ما النت يرجع.");
     });
   }
 
   function initKhatma() {
     var grid = $("#juz-grid");
     if (!grid) return;
+
+    if (loadCache()) renderKhatma();
     grid.addEventListener("click", function (e) {
       var el = e.target.closest(".juz");
       if (!el) return;
@@ -1076,28 +1137,35 @@
     $("#sheet-release").addEventListener("click", function () {
       var juz = openJuz;
       if (!juz) return;
-      sheetMsg("جارٍ الإلغاء…");
-      fsDelete(juz).then(function () {
-        var m = mine(); delete m[juz]; setMine(m);
-        renderKhatma();
-        updateSheetFoot();
-        sheetMsg("أُلغي حجز الجزء " + ar(juz) + ".");
-      }).catch(function () { sheetMsg("تعذّر الإلغاء. تحقّق من الاتصال.", true); });
+      delete khatma.state[juz];
+      var m = mine(); delete m[juz]; setMine(m);
+      saveCache();
+      renderKhatma();
+      updateSheetFoot();
+      sheetMsg("أُلغي حجز الجزء " + ar(juz) + ".");
+      fsDelete(juz).catch(function () { queueOp({ t: "del", juz: juz }); });
     });
 
     $("#khatma-refresh").addEventListener("click", function () {
       setKhatmaStatus("جارٍ التحديث…");
-      fsLoad().then(function () { setKhatmaStatus(""); })
+      syncKhatma().then(function () { setKhatmaStatus(""); })
         .catch(function () {
           khatma.ok = false; renderKhatma();
           setKhatmaStatus("تعذّر الاتصال بخادم الختمة المشترك. الحجوزات محفوظة على الخادم، والمشكلة في الاتصال الآن.", true);
         });
     });
 
-    fsLoad().catch(function () {
-      khatma.ok = false;
+    syncKhatma().catch(function () {
       renderKhatma();
-      setKhatmaStatus("تعذّر الاتصال بخادم الختمة المشترك الآن. أعد المحاولة بعد قليل.", true);
+      if (khatma.ok) {
+        setKhatmaStatus("بتشوف آخر نسخة محفوظة على جهازك. هتتحدّث أول ما النت يرجع.", true);
+      } else {
+        setKhatmaStatus("الختمة محتاجة نت أول مرة. بعد كده بتفتح من جهازك.", true);
+      }
+    });
+
+    window.addEventListener("online", function () {
+      syncKhatma().then(function () { setKhatmaStatus(""); }).catch(function () {});
     });
 
     var section = $("#khatma");

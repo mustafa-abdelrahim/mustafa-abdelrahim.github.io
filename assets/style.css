@@ -1955,3 +1955,34 @@ html[data-theme="dark"] .sheet .mushaf{box-shadow:none;border-color:var(--gold)}
 /* ---------- دعاء البداية: أسطر ثابتة من غير كسر كلمة ---------- */
 .opening-dua{text-wrap:balance}
 .opening-dua .dua-line{display:block}
+
+/* ---------- علامات العمل بدون إنترنت ---------- */
+.off-chip{
+  margin-inline-start:6px;
+  font-size:9px;line-height:1;
+  padding:2px 5px;
+  border-radius:2px;
+  background:rgba(184,145,47,.14);
+  color:var(--gold-soft);
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.off-flag{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:7px;
+  font-size:10px;line-height:1.4;
+  color:var(--gold-soft);
+  letter-spacing:0;
+}
+.off-flag::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:var(--gold-soft);flex:0 0 auto;opacity:.85;
+}
+.off-note{
+  display:block;
+  margin-top:2px;
+  font-size:9.5px;line-height:1.5;
+  color:var(--muted);
+  opacity:.85;
+}
+html[data-theme="dark"] .off-chip{background:rgba(216,178,94,.16)}
